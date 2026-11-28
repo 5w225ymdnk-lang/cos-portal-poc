@@ -2,24 +2,10 @@
 <html>
 
 <head>
+    <meta charset="UTF-8">
     <title>Application</title>
 
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        #error {
-            color: red;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-    </style>
+    <link rel="stylesheet" href="/css/styles.css">
 
 </head>
 
@@ -35,138 +21,245 @@
 
     <div id="error"></div>
 
-    <form
-        id="memberForm"
-        enctype="multipart/form-data">
+    <div class="card">
 
-        <h2>Add Member</h2>
+        <h2>Creative Worker Visa Information</h2>
 
-        <input
-            name="fullName"
-            placeholder="Full Name"
-            required>
+        <p>
+            Please complete all fields accurately.
+            The information supplied will be used to
+            support a UK Creative Worker visa application.
+        </p>
 
-        <br><br>
+    </div>
 
-        <input
-            name="nationality"
-            placeholder="Nationality"
-            required>
+    <div class="card">
+        <form
+            id="memberForm"
+            enctype="multipart/form-data">
 
-        <br><br>
+            <h2>Add Member</h2>
 
-        <input
-            name="placeOfBirth"
-            placeholder="Place Of Birth">
+            <label for="fullName">
+                Full name of applicant
+            </label>
 
-        <br><br>
+            <input
+                id="fullName"
+                name="fullName"
+                required>
 
-        <input
-            name="countryOfBirth"
-            placeholder="Country Of Birth">
+            <br><br>
 
-        <br><br>
+            <label for="nationality">
+                Nationality
+            </label>
 
-        <textarea
-            name="homeAddress"
-            placeholder="Home Address"></textarea>
+            <input
+                id="nationality"
+                name="nationality"
+                required>
 
-        <br><br>
+            <br><br>
 
-        <label>First Entry Date</label>
-        <br>
-        <input
-            type="date"
-            name="firstEntryDate">
+            <label for="placeOfBirth">
+                Place of birth
+            </label>
 
-        <br><br>
+            <input
+                id="placeOfBirth"
+                name="placeOfBirth"
+                required>
 
-        <label>Final Exit Date</label>
-        <br>
-        <input
-            type="date"
-            name="finalExitDate">
+            <br><br>
 
-        <br><br>
+            <label for="countryOfBirth">
+                Country of birth
+            </label>
 
-        <input
-            type="number"
-            name="showCount"
-            placeholder="Number Of Shows">
+            <select
+                id="countryOfBirth"
+                name="countryOfBirth"
+                required>
 
-        <br><br>
+                <option value="">Select country</option>
+                <option>United Kingdom</option>
+                <option>Ireland</option>
+                <option>United States</option>
+            </select>
 
-        <input
-            name="earnings"
-            placeholder="Earnings">
+            <br><br>
 
-        <br><br>
+            <label for="homeAddress">
+                Full home address, including postcode
+            </label>
 
-        <input
-            name="jobTitle"
-            placeholder="Job Title">
+            <textarea
+                id="homeAddress"
+                name="homeAddress"
+                required>
+            </textarea>
 
-        <br><br>
+            <br><br>
 
-        <select name="travellingFromIreland">
-            <option>No</option>
-            <option>Yes</option>
-        </select>
+            <div class="card">
 
-        <br><br>
+                <h3>Travel Dates</h3>
 
-        <select name="reEnteringUk">
-            <option>No</option>
-            <option>Yes</option>
-        </select>
+                <p>
+                    Please provide the dates the applicant expects
+                    to enter and leave the UK under this Certificate
+                    of Sponsorship.
+                </p>
 
-        <br><br>
+                <label for="firstEntryDate">
+                    First date entering UK
+                </label>
 
-        <label>First Exit Date</label>
-        <br>
-        <input
-            type="date"
-            name="firstExitDate">
+                <input
+                    id="firstEntryDate"
+                    type="date"
+                    name="firstEntryDate"
+                    required>
+                
+                <label for="finalExitDate">
+                    Final date exiting UK
+                </label>
 
-        <br><br>
+                <input
+                    id="finalExitDate"
+                    type="date"
+                    name="finalExitDate">
 
-        <label>Re-entry Date</label>
-        <br>
-        <input
-            type="date"
-            name="reEntryDate">
+                <br><br>
 
-        <br><br>
+                <label for="travellingFromIreland">
+                    Will you be travelling into the UK from Ireland on your first entry date?
+                </label>
 
-        <input
-            name="passportNumber"
-            placeholder="Passport Number">
+                <select
+                    id="travellingFromIreland"
+                    name="travellingFromIreland">
 
-        <br><br>
+                    <option>No</option>
+                    <option>Yes</option>
 
-        <label>Passport Expiry</label>
-        <br>
-        <input
-            type="date"
-            name="passportExpiry">
+                </select>
 
-        <br><br>
+                <br><br>
 
-        <label>Passport Upload</label>
-        <br>
-        <input
-            type="file"
-            name="passport"
-            required>
+                <label for="reEnteringUk">
+                    Will you need to leave and re-enter the UK during the entering and exiting dates mentioned above?
+                </label>
 
-        <br><br>
+                <select
+                    id="reEnteringUk"
+                    name="reEnteringUk">
 
-        <button type="submit">
-            Save Member
-        </button>
+                    <option>No</option>
+                    <option>Yes</option>
 
-    </form>
+                </select>
 
+                <br><br>
+
+                <div id="reEntryFields" class="hidden">
+
+                    <label for="travelNotes">
+                        Additional UK entry and exit dates
+                    </label>
+
+                    <textarea
+                        id="travelNotes"
+                        name="travelNotes"
+                        rows="6"></textarea>
+
+                    <small>
+                        If you will leave and re-enter the UK during this engagement,
+                        please provide all travel dates.
+
+                        Example:
+
+                        01/05/2027 - Enter UK
+                        15/05/2027 - Exit UK
+                        18/05/2027 - Re-enter UK
+                        30/06/2027 - Final Exit UK
+                    </small>
+
+                </div>
+
+
+            </div>
+
+            <br><br>
+
+            <label for="showCount">
+                Number of UK shows
+            </label>
+
+            <input
+                id="showCount"
+                type="number"
+                name="showCount"
+                required>
+
+            <br><br>
+
+            <label for="earnings">
+                Earnings for all shows per person
+            </label>
+
+            <input
+                id="earnings"
+                name="earnings"
+                type="number"
+                min="0"
+                step="0.01"
+                required>
+
+            <br><br>
+
+            <label for="jobTitle">
+                Job title
+                <span
+                    class="tooltip"
+                    title="Examples: Guitarist, Vocalist, Driver, Tour Manager, Lighting Technician, Stage Crew">
+                    ⓘ
+                </span>
+            </label>
+
+            <input
+                id="jobTitle"
+                name="jobTitle"
+                required>
+
+            <br><br>
+
+            <label for="passport">
+                Passport upload
+            </label>
+
+            <small>
+            Upload a clear image or PDF of the applicant's passport photo page.
+            </small>
+
+            <input
+                id="passport"
+                type="file"
+                name="passport"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required>
+
+            <br><br>
+
+            <button type="submit">
+                Save Member
+            </button>
+
+        </form>
+
+    </div>
+    
     <script>
 
         const token =
@@ -228,27 +321,6 @@
 
         }
 
-        async function deleteMember(id) {
-
-            const confirmed =
-                confirm(
-                    "Delete member?"
-                );
-
-            if (!confirmed) {
-                return;
-            }
-
-            await fetch(
-                "/api/member/" + id,
-                {
-                    method: "DELETE"
-                }
-            );
-
-
-        }
-
         document
             .getElementById("memberForm")
             .addEventListener(
@@ -273,15 +345,6 @@
                     const nationality =
                         form.get("nationality")
                             ?.trim();
-
-                    const passportNumber =
-                        form.get("passportNumber")
-                            ?.trim();
-
-                    const passportExpiry =
-                        form.get(
-                            "passportExpiry"
-                        );
 
                     const firstEntryDate =
                         form.get(
@@ -329,40 +392,6 @@
                     if (!nationality) {
                         errorElement.innerText =
                             "Nationality is required";
-                        return;
-                    }
-
-                    if (!passportNumber) {
-                        errorElement.innerText =
-                            "Passport number is required";
-                        return;
-                    }
-
-                    if (passportNumber.length < 6) {
-                        errorElement.innerText =
-                            "Passport number must be at least 6 characters";
-                        return;
-                    }
-
-                    if (!passportExpiry) {
-                        errorElement.innerText =
-                            "Passport expiry is required";
-                        return;
-                    }
-
-                    const today =
-                        new Date();
-
-                    const passportDate =
-                        new Date(
-                            passportExpiry
-                        );
-
-                    if (
-                        passportDate <= today
-                    ) {
-                        errorElement.innerText =
-                            "Passport has expired";
                         return;
                     }
 
@@ -452,6 +481,41 @@
                 }
             );
         
+        const reEnteringSelect =
+            document.getElementById(
+                "reEnteringUk"
+            );
+
+        const reEntryFields =
+            document.getElementById(
+                "reEntryFields"
+            );
+
+        function toggleReEntryFields() {
+
+            if (reEnteringSelect.value === "Yes") {
+
+                reEntryFields.classList.remove(
+                    "hidden"
+                );
+
+            } else {
+
+                reEntryFields.classList.add(
+                    "hidden"
+                );
+
+            }
+
+        }
+
+        reEnteringSelect.addEventListener(
+            "change",
+            toggleReEntryFields
+        );
+
+        toggleReEntryFields();
+
         init();
 
     </script>

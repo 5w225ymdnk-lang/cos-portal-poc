@@ -395,12 +395,6 @@ app.post(
             });
         }
 
-        if (!req.body.passportNumber) {
-            return res.status(400).json({
-                error: "Passport number is required"
-            });
-        }
-
         if (!req.file) {
             return res.status(400).json({
                 error: "Passport upload is required"
@@ -426,12 +420,10 @@ app.post(
                 reEnteringUk,
                 firstExitDate,
                 reEntryDate,
-                passportNumber,
-                passportExpiry,
                 passportFile
             )
             VALUES
-            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             `,
             [
                 req.body.applicationId,
@@ -449,8 +441,6 @@ app.post(
                 req.body.reEnteringUk,
                 req.body.firstExitDate,
                 req.body.reEntryDate,
-                req.body.passportNumber,
-                req.body.passportExpiry,
                 req.file
                     ? req.file.filename
                     : null

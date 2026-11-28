@@ -1,4 +1,4 @@
-# COS Portal - Product Roadmap
+# CoS Portal - Product Roadmap
 
 ## Vision
 
@@ -28,8 +28,7 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 - [x] Add members
 - [x] View members
 - [x] Delete members
-- [x] Store passport data
-- [x] Upload passport files
+- [x] Passport uploads
 
 ## Dashboard
 
@@ -102,36 +101,71 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ---
 
-# 🚀 Sprint 3 - Member Management
+# 🚧 Sprint 3 - Member Management & UX
 
-## Member Editing
+## Member Details
 
 - [ ] Edit member information
-- [ ] Update passport details
-- [ ] Replace passport uploads
 - [ ] View individual member records
 - [ ] Member detail page
+- [ ] Replace passport uploads
+- [ ] Delete uploaded passports
 
-## Applicant Improvements
+## Form Improvements
+
+- [x] Labels instead of placeholders
+- [x] Shared styling system
+- [x] Passport number field removed
+- [x] Passport expiry field removed
+- [x] Travel date workflow improvements
+- [x] Conditional travel fields
+- [x] Job title helper tooltip
+- [ ] Full country dropdown
+- [ ] Additional field help text
+- [ ] Better validation messages
+- [ ] Required field indicators
+
+## Applicant Experience
 
 - [ ] Autosave member forms
-- [ ] Save incomplete member forms
-- [ ] Unsaved changes warnings
-- [ ] Form success messages
-- [ ] Better validation messages
-
-## Completion Features
-
-- [ ] Mark application complete
-- [ ] Applicant completion screen
-- [ ] Lock completed applications
-- [ ] Confirmation summary page
+- [ ] Save incomplete forms
+- [ ] Unsaved changes warning
+- [ ] Success notifications
+- [ ] Mobile optimisation
 
 ---
 
-# 🚀 Sprint 4 - CoS Workflow
+# 🚧 Sprint 3.5 - UI Refresh
 
-## Application Status System
+## Shared Design System
+
+- [x] styles.css
+- [x] Card-based layouts
+- [x] Consistent form styling
+- [x] Improved application.html UX
+
+## Remaining Work
+
+- [ ] Update login.html styling
+- [ ] Update dashboard.html styling
+- [ ] Update create-application.html styling
+- [ ] Update applicant.html styling
+- [ ] Consistent navigation styling
+- [ ] Consistent button styling
+- [ ] Responsive mobile layouts
+
+---
+
+# 🚀 Sprint 4 - Application Workflow
+
+## Completion Process
+
+- [ ] Mark application complete
+- [ ] Completion review screen
+- [ ] Application locking
+- [ ] Submission confirmation page
+
+## Status Tracking
 
 - [ ] Draft
 - [ ] Awaiting Information
@@ -143,26 +177,19 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ## Internal Notes
 
-- [ ] Admin notes
-- [ ] Staff comments
-- [ ] Internal reminders
-- [ ] Application history
-
-## Application Reviews
-
-- [ ] Review queue
-- [ ] Missing information flags
-- [ ] Validation checks
-- [ ] Submission checklist
+- [ ] Staff notes
+- [ ] Internal comments
+- [ ] Application history log
+- [ ] Activity timeline
 
 ---
 
 # 🚀 Sprint 5 - Document Management
 
-## File Management
+## File Handling
 
 - [ ] Download uploaded passports
-- [ ] Replace uploaded documents
+- [ ] Replace uploaded files
 - [ ] Delete uploaded files
 - [ ] Preview uploaded files
 
@@ -170,8 +197,16 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 - [ ] File type restrictions
 - [ ] File size restrictions
-- [ ] Passport expiry warnings
 - [ ] Missing document checks
+
+## AI Document Processing
+
+- [ ] Extract passport number from upload
+- [ ] Extract passport expiry date
+- [ ] Extract nationality
+- [ ] Extract applicant name
+- [ ] Passport expiry warnings
+- [ ] Upload quality validation
 
 ## Exports
 
@@ -187,8 +222,8 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 ## Applicant Emails
 
 - [ ] Send magic links automatically
-- [ ] Reminder emails
 - [ ] Recovery emails
+- [ ] Reminder emails
 - [ ] Completion confirmation emails
 
 ## Admin Emails
@@ -232,6 +267,56 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ---
 
+# 🚀 Sprint 7.5 - Cloud Infrastructure & Data Storage
+
+## Infrastructure as Code
+
+- [ ] Terraform repository structure
+- [ ] Development environment
+- [ ] Production environment
+- [ ] Remote Terraform state
+
+## File Storage
+
+- [ ] AWS S3 bucket for passport uploads
+- [ ] Private bucket access
+- [ ] Server-side encryption
+- [ ] File lifecycle policies
+- [ ] S3 versioning
+
+## Database Migration
+
+- [ ] DynamoDB schema design
+- [ ] Applications table
+- [ ] Members table
+- [ ] Access token indexes
+- [ ] Migration from SQLite
+
+## Security
+
+- [ ] IAM least-privilege policies
+- [ ] Secrets Manager integration
+- [ ] Encryption at rest
+- [ ] Encryption in transit
+- [ ] Cloud audit logging
+
+## Application Changes
+
+- [ ] Store passport files in S3
+- [ ] Remove local uploads folder dependency
+- [ ] Replace SQLite with DynamoDB
+- [ ] Environment-based configuration
+- [ ] Production secrets management
+
+## Backup & Recovery
+
+- [ ] DynamoDB backups
+- [ ] S3 backup strategy
+- [ ] Disaster recovery testing
+- [ ] Recovery procedures
+
+---
+
 # 🚀 Sprint 8 - Production Deployment
 
 ## Infrastructure
@@ -244,11 +329,10 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ## Hosting
 
-- [ ] VPS deployment
-- [ ] Database backups
-- [ ] Automated backups
+- [ ] VPS or Cloud deployment
 - [ ] Monitoring
 - [ ] Error logging
+- [ ] Health checks
 
 ## Operations
 
@@ -289,7 +373,6 @@ ADMIN
 
 login.html
     ↓
-
 dashboard.html
     ├── Search Applications
     ├── Create Application
@@ -310,31 +393,38 @@ applicant.html?token=xxxxx
     └── Completion Status
 
 application.html?token=xxxxx
-    └── Member Entry Form
+    ├── Personal Information
+    ├── Travel Information
+    ├── Engagement Information
+    └── Passport Upload
 ```
 
 ---
 
-# Current User Journey
+# Future Production Architecture
 
 ```text
-Admin Login
+Frontend
     ↓
-Dashboard
+Node.js / Express
     ↓
-Create Application
-    ↓
-Generate Magic Link
-    ↓
-Applicant Dashboard
-    ↓
-Add Member
-    ↓
-Save Member
-    ↓
-Applicant Dashboard
-    ↓
-Application Complete
+
+────────────────────────
+
+DynamoDB
+    ├── Applications
+    └── Members
+
+S3
+    └── Passport Uploads
+
+────────────────────────
+
+Terraform
+    ├── DynamoDB
+    ├── S3
+    ├── IAM
+    └── Environment Configuration
 ```
 
 ---
@@ -343,25 +433,22 @@ Application Complete
 
 ### Version
 
-**v0.3.0 - Applicant Portal MVP**
+**v0.3.5 - Applicant Experience & UI Refresh**
 
 ### Completed
 
-✅ Admin Portal
-
-✅ Magic Links
-
-✅ Applicant Dashboard
-
-✅ Member Submission
-
-✅ Progress Tracking
-
-✅ Session Authentication
-
-✅ SQLite Persistence
-
-✅ Passport Uploads
+✅ Admin Portal  
+✅ Magic Links  
+✅ Applicant Dashboard  
+✅ Member Submission  
+✅ Progress Tracking  
+✅ Session Authentication  
+✅ SQLite Persistence  
+✅ Passport Uploads  
+✅ Shared CSS System  
+✅ Improved Applicant Form  
+✅ Travel Date Workflow  
+✅ Conditional Form Fields  
 
 ### Next Milestone
 
@@ -370,5 +457,9 @@ Application Complete
 Primary focus:
 
 - Member editing
+- Member detail pages
 - Application completion workflow
+- Full country dropdown
+- Consistent styling across all pages
 - Improved applicant experience
+- Autosave foundations
