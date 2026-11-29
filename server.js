@@ -502,9 +502,66 @@ app.post(
                     [req.body.applicationId],
                     () => {
 
-                        res.json({
-                            success: true
-                        });
+                        db.get(
+                            `
+                            SELECT memberCount
+                            FROM applications
+                            WHERE applicationId = ?
+                            `,
+                            [req.body.applicationId],
+                            (err, application) => {
+
+                                if (err || !application) {
+
+                                    return res.json({
+                                        success: true
+                                    });
+
+                                }
+
+                                db.get(
+                                    `
+                                    SELECT COUNT(*) AS count
+                                    FROM members
+                                    WHERE applicationId = ?
+                                    `,
+                                    [req.body.applicationId],
+                                    (err, result) => {
+
+                                        if (
+                                            !err &&
+                                            result.count >= application.memberCount
+                                        ) {
+
+                                            db.run(
+                                                `
+                                                UPDATE applications
+                                                SET status = 'Submitted'
+                                                WHERE applicationId = ?
+                                                `,
+                                                [req.body.applicationId],
+                                                () => {
+
+                                                    res.json({
+                                                        success: true
+                                                    });
+
+                                                }
+                                            );
+
+                                        } else {
+
+                                            res.json({
+                                                success: true
+                                            });
+
+                                        }
+
+                                    }
+                                );
+
+                            }
+                        );
 
                     }
                 );

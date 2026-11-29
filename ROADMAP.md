@@ -33,7 +33,7 @@
 - [x] Required field validation
 - [x] Email validation
 - [x] Member count validation
-- [x] Travel date validation
+- [x] Travel validation
 - [x] Passport upload validation
 
 ### Travel Information
@@ -95,21 +95,19 @@
 
 ---
 
-## Phase 4.3 - Application Lifecycle 🚧
+## Phase 4.3 - Application Lifecycle ✅
 
 ### Status Workflow
 - [x] Application status field
 - [x] Draft status
 - [x] In Progress status
+- [x] Auto-submit when member count reached
+- [x] Submitted status
 - [x] Admin status dropdown
 - [x] Manual status updates
-
-### Remaining Lifecycle Work
-- [ ] Auto-submit when required member count reached
-- [ ] Submitted status automation
-- [ ] Under Review workflow
-- [ ] Approved workflow
-- [ ] Closed workflow
+- [x] Under Review status
+- [x] Approved status
+- [x] Closed status
 
 ---
 
@@ -139,12 +137,49 @@
 ### Reporting
 - [ ] Total applications
 - [ ] Total members
-- [ ] Complete applications
-- [ ] Applications awaiting completion
+- [ ] Submitted applications
+- [ ] Applications under review
+- [ ] Approved applications
 
 ---
 
-# Sprint 5 - Security Hardening
+# Sprint 5 - Quality Engineering & Testing
+
+## API Testing
+- [ ] Jest setup
+- [ ] Supertest setup
+- [ ] Application endpoint tests
+- [ ] Member endpoint tests
+- [ ] Authentication endpoint tests
+- [ ] Status workflow tests
+- [ ] Passport endpoint tests
+
+## Unit Testing
+- [ ] Validation tests
+- [ ] Progress calculation tests
+- [ ] Status calculation tests
+- [ ] Utility/helper tests
+- [ ] Authentication tests
+
+## Integration Testing
+- [ ] Application creation flow
+- [ ] Applicant workflow
+- [ ] Member lifecycle workflow
+- [ ] Status lifecycle workflow
+- [ ] Passport upload workflow
+- [ ] Dashboard workflow
+
+## UI Testing
+- [ ] Applicant dashboard tests
+- [ ] Application form tests
+- [ ] Member form tests
+- [ ] Dashboard tests
+- [ ] Login page tests
+- [ ] End-to-end user journey tests
+
+---
+
+# Sprint 6 - Security Hardening
 
 ### Authentication
 - [ ] Move admin credentials to environment variables
@@ -158,17 +193,17 @@
 - [ ] File size limits
 - [ ] Rate limiting
 - [ ] Audit logging
-- [ ] Applicant ownership verification on member edits
+- [ ] Applicant ownership verification
 
 ### Data Protection
+- [ ] Secrets management
 - [ ] Secure backups
 - [ ] Environment configuration
-- [ ] Secrets management
 - [ ] Data retention policies
 
 ---
 
-# Sprint 6 - AWS Migration
+# Sprint 7 - AWS Migration
 
 ### Terraform
 - [ ] Terraform project
@@ -185,20 +220,20 @@
 
 ### Database
 - [ ] Migrate SQLite to DynamoDB
-- [ ] Application table
-- [ ] Member table
+- [ ] Applications table
+- [ ] Members table
 - [ ] Automated backups
 - [ ] Point-in-time recovery
 
 ### Security
 - [ ] IAM roles
-- [ ] Least privilege permissions
+- [ ] Least-privilege permissions
 - [ ] Encryption at rest
 - [ ] Encryption in transit
 
 ---
 
-# Sprint 7 - Production Readiness
+# Sprint 8 - Production Readiness
 
 ### Monitoring
 - [ ] CloudWatch logging
@@ -213,10 +248,10 @@
 - [ ] Production environment
 
 ### Reliability
-- [ ] Disaster recovery plan
-- [ ] Backup testing
 - [ ] Performance testing
 - [ ] Load testing
+- [ ] Disaster recovery plan
+- [ ] Backup testing
 
 ---
 
@@ -235,10 +270,10 @@
 
 ### Financial Information
 - [x] Earnings captured
-- [x] Store earnings as numeric value
-- [x] Standardise currency as GBP (£)
-- [ ] Display currency formatting throughout portal
-- [ ] Optional future support for USD / EUR
+- [x] Earnings stored as numeric value
+- [x] Standardised currency as GBP (£)
+- [ ] Currency formatting throughout portal
+- [ ] Optional support for USD / EUR
 
 ### Reporting
 - [ ] CSV export
@@ -254,44 +289,26 @@
 
 ---
 
-# Current Project Status
+# Current Status
 
 ✅ Sprint 1 Complete  
 ✅ Sprint 2 Complete  
 ✅ Sprint 3 Complete  
-✅ Sprint 4.1 Complete  
-✅ Sprint 4.2 Complete  
-🚧 Sprint 4.3 In Progress
+✅ Sprint 4 Complete  
+🟡 Sprint 5 Next
 
 ## Recommended Next Feature
 
-**Auto-submit applications when required member count is reached**
+### Dashboard Status Filtering
 
-Current flow:
+Add:
 
-```text
-Draft
-↓
-In Progress
-↓
-(Admin changes manually)
-Submitted
-```
+- All
+- Draft
+- In Progress
+- Submitted
+- Under Review
+- Approved
+- Closed
 
-Target flow:
-
-```text
-Draft
-↓
-In Progress
-↓
-Required member count reached
-↓
-Submitted
-↓
-Under Review
-↓
-Approved
-↓
-Closed
-```
+This is a relatively small feature and will immediately improve usability before moving into the testing phase.
