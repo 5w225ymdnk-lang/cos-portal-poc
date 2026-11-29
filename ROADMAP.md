@@ -217,30 +217,7 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ---
 
-# 🚀 Sprint 6 - Email Automation
-
-## Applicant Emails
-
-- [ ] Send magic links automatically
-- [ ] Recovery emails
-- [ ] Reminder emails
-- [ ] Completion confirmation emails
-
-## Admin Emails
-
-- [ ] Application created alerts
-- [ ] Application completed alerts
-- [ ] Missing information alerts
-- [ ] Daily activity summary
-
-## Templates
-
-- [ ] Email template management
-- [ ] Custom email branding
-
----
-
-# 🚀 Sprint 7 - Security & Compliance
+# 🚀 Sprint 6 - Security & Compliance
 
 ## Authentication
 
@@ -267,7 +244,7 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ---
 
-# 🚀 Sprint 7.5 - Cloud Infrastructure & Data Storage
+# 🚀 Sprint 6.5 - Cloud Infrastructure & Data Storage
 
 ## Infrastructure as Code
 
@@ -317,7 +294,7 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ---
 
-# 🚀 Sprint 8 - Production Deployment
+# 🚀 Sprint 7 - Production Deployment
 
 ## Infrastructure
 
@@ -342,7 +319,7 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 
 ---
 
-# 🚀 Sprint 9 - Commercial Features
+# 🚀 Sprint 8 - Commercial Features
 
 ## Client Management
 
@@ -363,6 +340,16 @@ Create a secure, self-service Certificate of Sponsorship (CoS) management platfo
 - [ ] Usage dashboards
 - [ ] Completion rates
 - [ ] Exportable reports
+
+---
+
+# Operational Decision
+
+Applicants do not receive automated recovery emails.
+
+If an applicant loses access to their application, they must contact the administrator, who can locate and resend the existing magic link from the admin dashboard.
+
+Automated email delivery and email recovery workflows are intentionally out of scope.
 
 ---
 
@@ -433,7 +420,7 @@ Terraform
 
 ### Version
 
-**v0.3.5 - Applicant Experience & UI Refresh**
+**v0.3.7 - Applicant Experience & UI Refresh**
 
 ### Completed
 
@@ -448,7 +435,7 @@ Terraform
 ✅ Shared CSS System  
 ✅ Improved Applicant Form  
 ✅ Travel Date Workflow  
-✅ Conditional Form Fields  
+✅ Conditional Form Fields
 
 ### Next Milestone
 
@@ -463,3 +450,10 @@ Primary focus:
 - Consistent styling across all pages
 - Improved applicant experience
 - Autosave foundations
+
+Future focus:
+
+- Security hardening
+- Environment configuration
+- Session security
+- Deployment readiness
