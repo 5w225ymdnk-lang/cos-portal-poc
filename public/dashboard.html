@@ -100,7 +100,10 @@
             const auth =
                 await response.json();
 
-            if (!auth.authenticated) {
+            if (
+                !auth.success ||
+                !auth.data.authenticated
+            ) {
 
                 window.location =
                     "/login.html";

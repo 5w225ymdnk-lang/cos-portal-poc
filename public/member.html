@@ -192,8 +192,22 @@
 
             }
 
-            const member =
+            const result =
                 await response.json();
+
+            if (
+                !result.success ||
+                !result.data
+            ) {
+
+                document.body.innerHTML =
+                    "<h1>Member not found</h1>";
+
+                return;
+            }
+
+            const member =
+                result.data;
 
             document.getElementById(
                 "timestamps"
@@ -407,11 +421,18 @@
                             }
                         );
 
-                    if (!response.ok) {
+                    const data =
+                        await response.json();
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
 
                         document.getElementById(
                             "error"
                         ).innerText =
+                            data.error ||
                             "Unable to save changes";
 
                         return;

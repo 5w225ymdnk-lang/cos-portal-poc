@@ -111,8 +111,19 @@
                 return;
             }
 
-            appInfo =
+            const result =
                 await response.json();
+
+            if (!result.success) {
+
+                document.body.innerHTML =
+                    "<h1>Invalid application link</h1>";
+
+                return;
+            }
+
+            appInfo =
+                result.data;
 
             appId =
                 appInfo.applicationId;
@@ -133,8 +144,25 @@
                     appId
                 );
 
-            const members =
+            const result =
                 await response.json();
+
+            if (!result.success) {
+
+                document
+                    .getElementById("members")
+                    .innerHTML =
+                    `
+                    <div class="card">
+                        Unable to load members.
+                    </div>
+                    `;
+
+                return;
+            }
+
+            const members =
+                result.data;
 
             const required =
                 appInfo.memberCount;

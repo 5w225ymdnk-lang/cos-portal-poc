@@ -217,7 +217,17 @@
 
                             errorElement.innerText =
                                 data.error ||
-                                "Unable to create application";
+                                "Unable to save draft";
+
+                            return;
+
+                        }
+
+                        if (!data.success) {
+
+                            errorElement.innerText =
+                                data.error ||
+                                "Unable to save draft";
 
                             return;
 
@@ -225,7 +235,7 @@
 
                         window.location =
                             "/application.html?token=" +
-                            data.accessToken;
+                            data.data.accessToken;
 
                     }
                     catch {
@@ -294,7 +304,17 @@
 
                             errorElement.innerText =
                                 data.error ||
-                                "Unable to save draft";
+                                "Unable to create application";
+
+                            return;
+
+                        }
+
+                        if (!data.success) {
+
+                            errorElement.innerText =
+                                data.error ||
+                                "Unable to create application";
 
                             return;
 
@@ -302,7 +322,7 @@
 
                         window.location =
                             "/application.html?token=" +
-                            data.accessToken;
+                            data.data.accessToken;
 
                     }
                     catch {

@@ -269,14 +269,17 @@
                 return;
             }
 
-            appInfo =
+            const result =
                 await response.json();
 
-            if (!appInfo) {
+            if (!result.success || !result.data) {
                 document.body.innerHTML =
                     "<h1>Invalid application link</h1>";
                 return;
             }
+
+            appInfo =
+                result.data;
 
             appId =
                 appInfo.applicationId;
@@ -291,6 +294,7 @@
                 .getElementById("title")
                 .innerText =
                 appInfo.bandName;
+
         }
 
         const reEnteringSelect =
@@ -467,6 +471,15 @@
                             await response.json();
 
                         if (!response.ok) {
+
+                            errorElement.innerText =
+                                data.error ||
+                                "Unable to save member";
+
+                            return;
+                        }
+
+                        if (!data.success) {
 
                             errorElement.innerText =
                                 data.error ||
