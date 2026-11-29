@@ -1,459 +1,197 @@
-# CoS Portal - Product Roadmap
+# CoS Portal POC Roadmap
 
-## Vision
+## Sprint 1 - Application Foundation ✅
 
-Create a secure, self-service Certificate of Sponsorship (CoS) management platform that allows administrators to manage applications and applicants to submit and maintain information through secure magic-link access.
+### Applicant Management
+- [x] Create application
+- [x] Generate unique application ID
+- [x] Generate applicant access token
+- [x] Create member records
+- [x] Store application data in SQLite
+- [x] Store uploaded passport files locally
+
+### Progress Tracking
+- [x] Member completion tracking
+- [x] Progress bar
+- [x] Required member count tracking
+- [x] Application completion percentage
 
 ---
 
-# ✅ Sprint 1 - Core MVP (Complete)
+## Sprint 2 - Applicant Experience ✅
 
-## Database
+### Applicant Portal
+- [x] Private applicant dashboard
+- [x] Token-based access
+- [x] View only own application
+- [x] View submitted members
+- [x] Add additional members
+- [x] Return to application dashboard after submission
 
-- [x] SQLite database
-- [x] Applications table
-- [x] Members table
-- [x] Automatic application IDs
+### Validation
+- [x] Required field validation
+- [x] Email validation
+- [x] Member count validation
+- [x] Travel date validation
+- [x] Passport upload validation
 
-## Application Creation
+### Travel Information
+- [x] First UK entry date
+- [x] Final UK exit date
+- [x] Ireland arrival question
+- [x] UK re-entry question
+- [x] Additional travel notes workflow
 
-- [x] Create application form
-- [x] Generate application records
-- [x] Store contact details
-- [x] Store venue information
-- [x] Store member counts
+---
 
-## Member Management
+## Sprint 3 - Administration ✅
 
-- [x] Add members
-- [x] View members
-- [x] Delete members
-- [x] Passport uploads
+### Authentication
+- [x] Admin login page
+- [x] Session authentication
+- [x] Protected dashboard
+- [x] Auth check endpoint (`/api/auth/me`)
+- [x] Logout workflow
 
-## Dashboard
-
-- [x] Application listing
-- [x] Progress tracking
-- [x] Search applications
+### Application Management
+- [x] View all applications
+- [x] Application search
 - [x] Delete applications
+- [x] Delete associated members
+- [x] Progress reporting
+- [x] Draft application support
 
-## Drafts
-
-- [x] Save draft applications
-- [x] Resume draft applications
-
----
-
-# ✅ Sprint 2 - Admin Portal & Security (Complete)
-
-## Authentication
-
-- [x] Admin login
-- [x] Session management
-- [x] Logout
-- [x] Protected APIs
-
-## Magic Links
-
-- [x] UUID token generation
-- [x] Unique access links
-- [x] Token validation
-- [x] Invalid token handling
-
-## Dashboard
-
-- [x] Dashboard as root route
-- [x] Application status display
-- [x] Progress bars
-- [x] Copy magic links
-- [x] Open application links
-
-## Security Improvements
-
-- [x] Admin protected delete actions
-- [x] Session checks
-- [x] Token validation
+### Data Management
+- [x] Member CRUD
+- [x] Application CRUD
+- [x] File uploads
+- [x] Application token lookup
 
 ---
 
-# ✅ Sprint 2.5 - Applicant Portal (Complete)
+# Sprint 4 - Data Quality & Workflow
 
-## Applicant Dashboard
+### Member Management
+- [ ] Edit existing member records
+- [ ] Replace uploaded passport files
+- [ ] View passport file from dashboard
+- [ ] Download uploaded passport file
+- [ ] Member submission timestamps
 
-- [x] Applicant dashboard page
-- [x] Magic links open dashboard
-- [x] Progress display
-- [x] Member count display
-- [x] Completion tracking
-
-## Applicant Workflow
-
-- [x] Applicant dashboard
-- [x] Add member button
-- [x] Back to dashboard navigation
-- [x] Redirect after save
-
-## User Experience
-
-- [x] Separate admin and applicant experiences
-- [x] Dashboard → Application workflow
-- [x] Clear user journey
-
----
-
-# 🚧 Sprint 3 - Member Management & UX
-
-## Member Details
-
-- [ ] Edit member information
-- [ ] View individual member records
-- [ ] Member detail page
-- [ ] Replace passport uploads
-- [ ] Delete uploaded passports
-
-## Form Improvements
-
-- [x] Labels instead of placeholders
-- [x] Shared styling system
-- [x] Passport number field removed
-- [x] Passport expiry field removed
-- [x] Travel date workflow improvements
-- [x] Conditional travel fields
-- [x] Job title helper tooltip
-- [ ] Full country dropdown
-- [ ] Additional field help text
-- [ ] Better validation messages
-- [ ] Required field indicators
-
-## Applicant Experience
-
-- [ ] Autosave member forms
-- [ ] Save incomplete forms
-- [ ] Unsaved changes warning
-- [ ] Success notifications
-- [ ] Mobile optimisation
-
----
-
-# 🚧 Sprint 3.5 - UI Refresh
-
-## Shared Design System
-
-- [x] styles.css
-- [x] Card-based layouts
-- [x] Consistent form styling
-- [x] Improved application.html UX
-
-## Remaining Work
-
-- [ ] Update login.html styling
-- [ ] Update dashboard.html styling
-- [ ] Update create-application.html styling
-- [ ] Update applicant.html styling
-- [ ] Consistent navigation styling
-- [ ] Consistent button styling
-- [ ] Responsive mobile layouts
-
----
-
-# 🚀 Sprint 4 - Application Workflow
-
-## Completion Process
-
-- [ ] Mark application complete
-- [ ] Completion review screen
-- [ ] Application locking
-- [ ] Submission confirmation page
-
-## Status Tracking
-
+### Application Status
 - [ ] Draft
-- [ ] Awaiting Information
 - [ ] In Progress
-- [ ] Completed
 - [ ] Submitted
+- [ ] Under Review
 - [ ] Approved
-- [ ] Rejected
+- [ ] Closed
 
-## Internal Notes
-
-- [ ] Staff notes
-- [ ] Internal comments
-- [ ] Application history log
-- [ ] Activity timeline
-
----
-
-# 🚀 Sprint 5 - Document Management
-
-## File Handling
-
-- [ ] Download uploaded passports
-- [ ] Replace uploaded files
-- [ ] Delete uploaded files
-- [ ] Preview uploaded files
-
-## Validation
-
-- [ ] File type restrictions
-- [ ] File size restrictions
-- [ ] Missing document checks
-
-## AI Document Processing
-
-- [ ] Extract passport number from upload
-- [ ] Extract passport expiry date
-- [ ] Extract nationality
-- [ ] Extract applicant name
-- [ ] Passport expiry warnings
-- [ ] Upload quality validation
-
-## Exports
-
-- [ ] PDF application pack
-- [ ] Member roster export
-- [ ] CSV export
-- [ ] Audit report export
+### Dashboard Enhancements
+- [ ] Sort applications
+- [ ] Filter applications
+- [ ] Search members
+- [ ] Application statistics
+- [ ] Member statistics
 
 ---
 
-# 🚀 Sprint 6 - Security & Compliance
+# Sprint 5 - Security Hardening
 
-## Authentication
-
-- [ ] Environment variables
-- [ ] Remove hard-coded credentials
-- [ ] bcrypt password hashing
-- [ ] Password reset workflow
-- [ ] Session expiry
-
-## Security
-
-- [ ] Helmet middleware
+### Authentication
+- [ ] Move admin credentials to environment variables
+- [ ] Password hashing (bcrypt)
+- [ ] Role-based access controls
+- [ ] Session security improvements
 - [ ] CSRF protection
+
+### Application Security
+- [ ] File type validation
+- [ ] File size limits
+- [ ] Virus scanning strategy
 - [ ] Rate limiting
-- [ ] Input sanitisation
-- [ ] Upload virus scanning
+- [ ] Application audit logging
 
-## Access Control
-
-- [ ] Fully protect dashboard.html
-- [ ] Fully protect create-application.html
-- [ ] Role-based permissions
-- [ ] Audit logging
+### Infrastructure Security
+- [ ] Secrets management
+- [ ] Environment separation
+- [ ] Secure backups
+- [ ] Data retention policies
 
 ---
 
-# 🚀 Sprint 6.5 - Cloud Infrastructure & Data Storage
+# Sprint 6 - AWS Migration
 
-## Infrastructure as Code
-
-- [ ] Terraform repository structure
-- [ ] Development environment
-- [ ] Production environment
+### Terraform
+- [ ] Create Terraform project
+- [ ] Modular infrastructure definitions
+- [ ] Environment support (dev/test/prod)
 - [ ] Remote Terraform state
 
-## File Storage
+### Storage
+- [ ] Replace local uploads folder
+- [ ] Deploy Amazon S3
+- [ ] Upload passport files directly to S3
+- [ ] Generate secure file URLs
+- [ ] Restrict public access
 
-- [ ] AWS S3 bucket for passport uploads
-- [ ] Private bucket access
-- [ ] Server-side encryption
-- [ ] File lifecycle policies
-- [ ] S3 versioning
+### Database
+- [ ] Migrate SQLite to DynamoDB
+- [ ] Create application table
+- [ ] Create member table
+- [ ] Configure backups
+- [ ] Configure point-in-time recovery
 
-## Database Migration
-
-- [ ] DynamoDB schema design
-- [ ] Applications table
-- [ ] Members table
-- [ ] Access token indexes
-- [ ] Migration from SQLite
-
-## Security
-
-- [ ] IAM least-privilege policies
-- [ ] Secrets Manager integration
+### Security
+- [ ] IAM roles
+- [ ] Least privilege permissions
 - [ ] Encryption at rest
 - [ ] Encryption in transit
-- [ ] Cloud audit logging
-
-## Application Changes
-
-- [ ] Store passport files in S3
-- [ ] Remove local uploads folder dependency
-- [ ] Replace SQLite with DynamoDB
-- [ ] Environment-based configuration
-- [ ] Production secrets management
-
-## Backup & Recovery
-
-- [ ] DynamoDB backups
-- [ ] S3 backup strategy
-- [ ] Disaster recovery testing
-- [ ] Recovery procedures
 
 ---
 
-# 🚀 Sprint 7 - Production Deployment
+# Sprint 7 - Production Readiness
 
-## Infrastructure
-
-- [ ] Production environment
-- [ ] HTTPS
-- [ ] SSL certificate
-- [ ] Reverse proxy
-- [ ] Environment configuration
-
-## Hosting
-
-- [ ] VPS or Cloud deployment
-- [ ] Monitoring
-- [ ] Error logging
+### Monitoring
+- [ ] CloudWatch logging
+- [ ] Error monitoring
 - [ ] Health checks
+- [ ] Uptime monitoring
 
-## Operations
+### Deployment
+- [ ] CI/CD pipeline
+- [ ] Automated deployments
+- [ ] Rollback strategy
+- [ ] Production environment
 
+### Reliability
+- [ ] Backup testing
 - [ ] Disaster recovery plan
-- [ ] Backup restoration testing
-- [ ] Performance monitoring
+- [ ] Performance testing
+- [ ] Load testing
 
 ---
 
-# 🚀 Sprint 8 - Commercial Features
+# Future Nice-to-Haves
 
-## Client Management
+### Applicant Experience
+- [ ] Save and continue later
+- [ ] Email notifications
+- [ ] Submission confirmation emails
+- [ ] Applicant activity timeline
 
-- [ ] Multiple organisations
-- [ ] Client accounts
-- [ ] Organisation branding
+### Venue Management
+- [ ] Venue CRUD
+- [ ] Reusable venue library
+- [ ] Tour itinerary management
 
-## Billing
+### Reporting
+- [ ] Export to CSV
+- [ ] Export to Excel
+- [ ] Export CoS summary PDF
+- [ ] Dashboard analytics
 
-- [ ] Subscription plans
-- [ ] Stripe integration
-- [ ] Usage tracking
-- [ ] Invoicing
-
-## Reporting
-
-- [ ] Application analytics
-- [ ] Usage dashboards
-- [ ] Completion rates
-- [ ] Exportable reports
-
----
-
-# Operational Decision
-
-Applicants do not receive automated recovery emails.
-
-If an applicant loses access to their application, they must contact the administrator, who can locate and resend the existing magic link from the admin dashboard.
-
-Automated email delivery and email recovery workflows are intentionally out of scope.
-
----
-
-# Current Architecture
-
-```text
-ADMIN
-
-login.html
-    ↓
-dashboard.html
-    ├── Search Applications
-    ├── Create Application
-    ├── View Progress
-    ├── Delete Applications
-    └── Generate Magic Links
-
-create-application.html
-
-────────────────────────────
-
-APPLICANT
-
-applicant.html?token=xxxxx
-    ├── View Progress
-    ├── View Submitted Members
-    ├── Add Member
-    └── Completion Status
-
-application.html?token=xxxxx
-    ├── Personal Information
-    ├── Travel Information
-    ├── Engagement Information
-    └── Passport Upload
-```
-
----
-
-# Future Production Architecture
-
-```text
-Frontend
-    ↓
-Node.js / Express
-    ↓
-
-────────────────────────
-
-DynamoDB
-    ├── Applications
-    └── Members
-
-S3
-    └── Passport Uploads
-
-────────────────────────
-
-Terraform
-    ├── DynamoDB
-    ├── S3
-    ├── IAM
-    └── Environment Configuration
-```
-
----
-
-# Current Release Status
-
-### Version
-
-**v0.3.7 - Applicant Experience & UI Refresh**
-
-### Completed
-
-✅ Admin Portal  
-✅ Magic Links  
-✅ Applicant Dashboard  
-✅ Member Submission  
-✅ Progress Tracking  
-✅ Session Authentication  
-✅ SQLite Persistence  
-✅ Passport Uploads  
-✅ Shared CSS System  
-✅ Improved Applicant Form  
-✅ Travel Date Workflow  
-✅ Conditional Form Fields
-
-### Next Milestone
-
-🎯 **v0.4.0 - Member Management**
-
-Primary focus:
-
-- Member editing
-- Member detail pages
-- Application completion workflow
-- Full country dropdown
-- Consistent styling across all pages
-- Improved applicant experience
-- Autosave foundations
-
-Future focus:
-
-- Security hardening
-- Environment configuration
-- Session security
-- Deployment readiness
+### Compliance
+- [ ] Document retention schedules
+- [ ] GDPR workflows
+- [ ] Right-to-erasure support
+- [ ] Data export requests
