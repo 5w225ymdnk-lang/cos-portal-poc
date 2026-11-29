@@ -1,6 +1,13 @@
 const sqlite3 = require("sqlite3").verbose();
 
-const db = new sqlite3.Database("database.db");
+const DB_FILE =
+    process.env.NODE_ENV === "test"
+        ? "test.db"
+        : "database.db";
+
+console.log(`Using database: ${DB_FILE}`);
+
+const db = new sqlite3.Database(DB_FILE);
 
 db.serialize(() => {
 

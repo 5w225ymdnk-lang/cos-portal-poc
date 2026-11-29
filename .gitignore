@@ -1,6 +1,7 @@
 node_modules/
 uploads/
 database.db
+test.db
 
 .env
 

@@ -92,7 +92,7 @@
 - Member creation tests ✅
 - Member validation tests ✅
 - Authentication tests ✅
-- Status update tests ✅
+- Status update tests 🚧
 
 ### Unit Testing
 - Validation helpers ⬜
@@ -118,12 +118,14 @@
 - Automated test execution ⬜
 - Pull request validation ⬜
 
-### Sprint 5 Notes
+### Testing Infrastructure
 - Jest configured ✅
 - Supertest configured ✅
 - Express app export for testing ✅
-- Passport upload test fixtures created ✅
+- Test database isolation ✅
+- Test fixtures created ✅
 - Database schema drift identified and resolved ✅
+- Upload isolation ⬜
 
 ---
 
