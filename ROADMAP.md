@@ -1,314 +1,430 @@
-# CoS Portal POC Roadmap
+# CoS Portal Roadmap
 
-## Sprint 1 - Application Foundation ✅
+## Vision
 
-### Applicant Management
-- [x] Create application
-- [x] Generate unique application ID
-- [x] Generate applicant access token
-- [x] Create member records
-- [x] Store application data in SQLite
-- [x] Store uploaded passport files locally
+Create an internal CoS management platform that:
 
-### Progress Tracking
-- [x] Member completion tracking
-- [x] Progress bar
-- [x] Required member count tracking
-- [x] Application completion percentage
+- Collects all information required for Creative Worker visa applications
+- Allows applicants to self-submit information securely
+- Automatically validates submissions
+- Uses AI to verify passport data
+- Reduces manual data entry into the Home Office portal
+- Provides a complete audit trail
+- Supports operational processing from application creation through CoS issuance
 
 ---
 
-## Sprint 2 - Applicant Experience ✅
+# Sprint 1 ✅ Foundation
 
-### Applicant Portal
-- [x] Private applicant dashboard
-- [x] Token-based access
-- [x] View only own application
-- [x] View submitted members
-- [x] Edit submitted members
-- [x] Add additional members
-- [x] Return to application dashboard after submission
+## Admin
 
-### Validation
-- [x] Required field validation
-- [x] Email validation
-- [x] Member count validation
-- [x] Travel validation
-- [x] Passport upload validation
+- Admin dashboard
+- Application creation
+- Application search
+- Application deletion
 
-### Travel Information
-- [x] First UK entry date
-- [x] Final UK exit date
-- [x] Ireland arrival question
-- [x] UK re-entry question
-- [x] Additional travel notes workflow
+## Applications
+
+- Application records
+- Application IDs
+- Application tracking
+
+## Members
+
+- Member CRUD
+- Progress calculation
 
 ---
 
-## Sprint 3 - Administration ✅
+# Sprint 2 ✅ Applicant Access
 
-### Authentication
-- [x] Admin login page
-- [x] Session authentication
-- [x] Protected dashboard
-- [x] Auth check endpoint (`/api/auth/me`)
-- [x] Logout workflow
+## Security
 
-### Application Management
-- [x] View all applications
-- [x] Search applications
-- [x] Delete applications
-- [x] Delete associated members
-- [x] Progress reporting
-- [x] Draft application support
+- Applicant access tokens
+- Private application links
+- Admin authentication
 
-### Data Management
-- [x] Member CRUD
-- [x] Application CRUD
-- [x] File uploads
-- [x] Application token lookup
+## Applicant Experience
+
+- Applicant dashboard
+- Member submission workflow
+- Progress tracking
+- Auto-submit
 
 ---
 
-# Sprint 4 - Data Quality & Workflow
+# Sprint 3 ✅ Workflow Tracking
 
-## Phase 4.1 - Member Editing ✅
+## Statuses
 
-### Member Management
-- [x] Edit existing member records
-- [x] Edit travel information
-- [x] Edit earnings
-- [x] Edit show count
-- [x] Edit travel notes
-- [x] Return to applicant dashboard after edit
-
----
-
-## Phase 4.2 - Passport Management ✅
-
-### Passport Files
-- [x] View uploaded passport file
-- [ ] Display uploaded file name
-- [ ] Replace uploaded passport file
-- [ ] Download passport file
-- [ ] Validate uploaded file exists
-
----
-
-## Phase 4.3 - Application Lifecycle ✅
-
-### Status Workflow
-- [x] Application status field
-- [x] Draft status
-- [x] In Progress status
-- [x] Auto-submit when member count reached
-- [x] Submitted status
-- [x] Admin status dropdown
-- [x] Manual status updates
-- [x] Under Review status
-- [x] Approved status
-- [x] Closed status
-
----
-
-## Phase 4.4 - Audit Trail
-
-### Member Tracking
-- [ ] Member created timestamp
-- [ ] Member modified timestamp
-- [ ] Last updated display
-
-### Application Tracking
-- [ ] Application created timestamp display
-- [ ] Application updated timestamp
-- [ ] Activity history
-
----
-
-## Phase 4.5 - Dashboard Improvements
-
-### Search & Filtering
-- [ ] Filter applications by status
-- [ ] Sort applications by status
-- [ ] Sort applications by creation date
-- [ ] Search members
-- [ ] Dashboard statistics
-
-### Reporting
-- [ ] Total applications
-- [ ] Total members
-- [ ] Submitted applications
-- [ ] Applications under review
-- [ ] Approved applications
-
----
-
-# Sprint 5 - Quality Engineering & Testing
-
-## API Testing
-- [ ] Jest setup
-- [ ] Supertest setup
-- [ ] Application endpoint tests
-- [ ] Member endpoint tests
-- [ ] Authentication endpoint tests
-- [ ] Status workflow tests
-- [ ] Passport endpoint tests
-
-## Unit Testing
-- [ ] Validation tests
-- [ ] Progress calculation tests
-- [ ] Status calculation tests
-- [ ] Utility/helper tests
-- [ ] Authentication tests
-
-## Integration Testing
-- [ ] Application creation flow
-- [ ] Applicant workflow
-- [ ] Member lifecycle workflow
-- [ ] Status lifecycle workflow
-- [ ] Passport upload workflow
-- [ ] Dashboard workflow
-
-## UI Testing
-- [ ] Applicant dashboard tests
-- [ ] Application form tests
-- [ ] Member form tests
-- [ ] Dashboard tests
-- [ ] Login page tests
-- [ ] End-to-end user journey tests
-
----
-
-# Sprint 6 - Security Hardening
-
-### Authentication
-- [ ] Move admin credentials to environment variables
-- [ ] Password hashing (bcrypt)
-- [ ] Role-based access controls
-- [ ] Session security improvements
-- [ ] CSRF protection
-
-### Application Security
-- [ ] File type validation
-- [ ] File size limits
-- [ ] Rate limiting
-- [ ] Audit logging
-- [ ] Applicant ownership verification
-
-### Data Protection
-- [ ] Secrets management
-- [ ] Secure backups
-- [ ] Environment configuration
-- [ ] Data retention policies
-
----
-
-# Sprint 7 - AWS Migration
-
-### Terraform
-- [ ] Terraform project
-- [ ] Modular infrastructure
-- [ ] Environment support (dev/test/prod)
-- [ ] Remote Terraform state
-
-### Storage
-- [ ] Replace local uploads folder
-- [ ] Amazon S3 integration
-- [ ] Secure document storage
-- [ ] Signed URL access
-- [ ] Lifecycle policies
-
-### Database
-- [ ] Migrate SQLite to DynamoDB
-- [ ] Applications table
-- [ ] Members table
-- [ ] Automated backups
-- [ ] Point-in-time recovery
-
-### Security
-- [ ] IAM roles
-- [ ] Least-privilege permissions
-- [ ] Encryption at rest
-- [ ] Encryption in transit
-
----
-
-# Sprint 8 - Production Readiness
-
-### Monitoring
-- [ ] CloudWatch logging
-- [ ] Error monitoring
-- [ ] Health checks
-- [ ] Uptime monitoring
-
-### Deployment
-- [ ] CI/CD pipeline
-- [ ] Automated deployments
-- [ ] Rollback strategy
-- [ ] Production environment
-
-### Reliability
-- [ ] Performance testing
-- [ ] Load testing
-- [ ] Disaster recovery plan
-- [ ] Backup testing
-
----
-
-# Future Improvements
-
-### Applicant Experience
-- [ ] Save and continue later
-- [ ] Email notifications
-- [ ] Submission confirmations
-- [ ] Applicant activity timeline
-
-### Venue Management
-- [ ] Venue CRUD
-- [ ] Reusable venue library
-- [ ] Tour itinerary management
-
-### Financial Information
-- [x] Earnings captured
-- [x] Earnings stored as numeric value
-- [x] Standardised currency as GBP (£)
-- [ ] Currency formatting throughout portal
-- [ ] Optional support for USD / EUR
-
-### Reporting
-- [ ] CSV export
-- [ ] Excel export
-- [ ] CoS summary PDF
-- [ ] Dashboard analytics
-
-### Compliance
-- [ ] GDPR workflows
-- [ ] Data export requests
-- [ ] Data deletion requests
-- [ ] Document retention schedules
-
----
-
-# Current Status
-
-✅ Sprint 1 Complete  
-✅ Sprint 2 Complete  
-✅ Sprint 3 Complete  
-✅ Sprint 4 Complete  
-🟡 Sprint 5 Next
-
-## Recommended Next Feature
-
-### Dashboard Status Filtering
-
-Add:
-
-- All
 - Draft
 - In Progress
 - Submitted
-- Under Review
-- Approved
-- Closed
 
-This is a relatively small feature and will immediately improve usability before moving into the testing phase.
+## Tracking
+
+- createdAt timestamps
+- updatedAt timestamps
+
+## Dashboard
+
+- Member counts
+- Progress percentages
+
+---
+
+# Sprint 4 - Validation & Data Quality
+
+## Application Validation
+
+- Required fields
+- Email validation
+- Member count validation
+- Venue validation
+
+## Member Validation
+
+- Date validation
+- Earnings validation
+- Show count validation
+- Travel validation
+
+## Upload Validation
+
+- PDF only
+- JPG only
+- PNG only
+- File size limits
+- Malware-safe restrictions
+
+## Error Handling
+
+- Consistent API responses
+- Human-readable error messages
+
+---
+
+# Sprint 5 - AI Passport Processing
+
+## Passport OCR
+
+Extract automatically:
+
+- Passport number
+- Full name
+- Surname
+- Given names
+- Date of birth
+- Nationality
+- Gender
+- Passport issue date
+- Passport expiry date
+- Issuing authority
+- Issuing country
+
+## AI Verification
+
+Compare extraction against applicant submission.
+
+Flag:
+
+- Name mismatch
+- Nationality mismatch
+- Date mismatch
+- Passport mismatch
+
+## Verification Statuses
+
+- Pending
+- Verified
+- Review Required
+- Rejected
+
+## Dashboard Indicators
+
+- Passport verified badge
+- Manual review queue
+
+---
+
+# Sprint 6 - Expanded Applicant Data
+
+Additional fields required for Home Office processing.
+
+## Personal Data
+
+- Date of birth
+- Gender
+- Country of residence
+- Country of citizenship
+
+## Passport Data
+
+- Issue date
+- Expiry date
+- Issuing authority
+- Issuing country
+
+## Visa Data
+
+- Previous UK visas
+- Current immigration status
+- Visa refusals
+- Immigration history
+
+## Contact Data
+
+- Email
+- Telephone number
+
+---
+
+# Sprint 7 - Review Workflow
+
+## Status Flow
+
+Draft
+→ In Progress
+→ Submitted
+→ Under Review
+→ Approved
+→ Rejected
+
+## Admin Actions
+
+- Review
+- Approve
+- Reject
+- Request Amendments
+
+## Notes
+
+- Internal notes
+- Review comments
+- Decision history
+
+---
+
+# Sprint 8 - Document Centre
+
+## Uploaded Documents
+
+- Passport
+- Supporting evidence
+- Additional documents
+
+## Admin Features
+
+- View documents
+- Download documents
+- Document audit history
+
+---
+
+# Sprint 9 - Home Office Preparation
+
+## Submission View
+
+Generate a complete record showing:
+
+### Sponsor Information
+
+- Band
+- Venues
+- Contacts
+
+### Applicant Information
+
+- All personal data
+
+### Employment Information
+
+- Role
+- Earnings
+- Show counts
+
+### Travel Information
+
+- Entry dates
+- Exit dates
+- Re-entry requirements
+
+### Passport Information
+
+- OCR output
+- Uploaded passport
+
+## Submission Checklist
+
+- Missing fields
+- Missing passport
+- Validation errors
+- Review status
+
+---
+
+# Sprint 10 - Exports
+
+## PDF Export
+
+Complete applicant pack.
+
+## Excel Export
+
+Batch processing workbook.
+
+## CSV Export
+
+Reporting exports.
+
+---
+
+# Sprint 11 - Dashboard Enhancements
+
+## Search
+
+- Name
+- Band
+- Email
+- Application ID
+
+## Filtering
+
+- Status
+- Date
+- Band
+
+## Sorting
+
+- Created date
+- Updated date
+- Status
+
+## Metrics
+
+- Open applications
+- Submitted applications
+- Approved applications
+- Rejected applications
+
+---
+
+# Sprint 12 - Security
+
+## Credentials
+
+- Environment variables
+- Secure secrets
+
+## Access Control
+
+- Session hardening
+- Token protection
+
+## Upload Security
+
+- File validation
+- Mime validation
+- Virus scanning
+
+---
+
+# Sprint 13 - API Hardening
+
+## Reliability
+
+- Rate limiting
+- Structured logging
+- Request tracing
+
+## Error Handling
+
+- Centralised errors
+- Better diagnostics
+
+---
+
+# Sprint 14 - Testing
+
+## Unit Tests
+
+- Validators
+- Status transitions
+- Passport processing
+
+## Integration Tests
+
+- API endpoints
+- Authentication
+- Application workflow
+
+## End-to-End Tests
+
+Application Creation
+→ Applicant Completion
+→ Passport Verification
+→ Review
+→ Approval
+
+---
+
+# Sprint 15 - Production Readiness
+
+## Infrastructure
+
+- HTTPS
+- Reverse proxy
+- Backups
+
+## Monitoring
+
+- Application logs
+- Error reporting
+
+## Deployment
+
+- Automated deployment
+- Environment configuration
+
+---
+
+# Future Enhancements
+
+## AI Assistant
+
+Allow admins to ask:
+
+- "Which applications are missing passports?"
+- "Which applications have travel issues?"
+- "Show applications ready for submission."
+
+## Home Office Integration
+
+If APIs become available:
+
+- Direct submission support
+- Status synchronisation
+
+## Venue Management
+
+- Venue database
+- Venue history
+- Repeat venue detection
+
+## Sponsor Management
+
+- Multiple sponsors
+- Multiple organisations
+
+## Reporting Suite
+
+- Processing times
+- Application volumes
+- Approval rates
+
+## Multi-User Support
+
+- Case workers
+- Managers
+- Auditors
+- Role-based permissions
