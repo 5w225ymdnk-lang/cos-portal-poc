@@ -84,18 +84,36 @@
 
 ---
 
-## Phase 4.2 - Passport Management
+## Phase 4.2 - Passport Management ✅
 
 ### Passport Files
-- [ ] View uploaded passport file
-- [ ] Download passport file
-- [ ] Validate uploaded file exists
+- [x] View uploaded passport file
 - [ ] Display uploaded file name
 - [ ] Replace uploaded passport file
+- [ ] Download passport file
+- [ ] Validate uploaded file exists
 
 ---
 
-## Phase 4.3 - Status & Audit Trail
+## Phase 4.3 - Application Lifecycle 🚧
+
+### Status Workflow
+- [x] Application status field
+- [x] Draft status
+- [x] In Progress status
+- [x] Admin status dropdown
+- [x] Manual status updates
+
+### Remaining Lifecycle Work
+- [ ] Auto-submit when required member count reached
+- [ ] Submitted status automation
+- [ ] Under Review workflow
+- [ ] Approved workflow
+- [ ] Closed workflow
+
+---
+
+## Phase 4.4 - Audit Trail
 
 ### Member Tracking
 - [ ] Member created timestamp
@@ -103,20 +121,18 @@
 - [ ] Last updated display
 
 ### Application Tracking
-- [ ] Draft
-- [ ] In Progress
-- [ ] Submitted
-- [ ] Under Review
-- [ ] Approved
-- [ ] Closed
+- [ ] Application created timestamp display
+- [ ] Application updated timestamp
+- [ ] Activity history
 
 ---
 
-## Phase 4.4 - Dashboard Improvements
+## Phase 4.5 - Dashboard Improvements
 
 ### Search & Filtering
 - [ ] Filter applications by status
-- [ ] Sort applications
+- [ ] Sort applications by status
+- [ ] Sort applications by creation date
 - [ ] Search members
 - [ ] Dashboard statistics
 
@@ -146,31 +162,31 @@
 
 ### Data Protection
 - [ ] Secure backups
-- [ ] Data retention policies
 - [ ] Environment configuration
 - [ ] Secrets management
+- [ ] Data retention policies
 
 ---
 
 # Sprint 6 - AWS Migration
 
 ### Terraform
-- [ ] Create Terraform project
-- [ ] Modular infrastructure definitions
+- [ ] Terraform project
+- [ ] Modular infrastructure
 - [ ] Environment support (dev/test/prod)
 - [ ] Remote Terraform state
 
 ### Storage
-- [ ] Replace local uploads directory
-- [ ] Deploy Amazon S3
-- [ ] Upload passport files to S3
-- [ ] Secure file access
-- [ ] Restrict public access
+- [ ] Replace local uploads folder
+- [ ] Amazon S3 integration
+- [ ] Secure document storage
+- [ ] Signed URL access
+- [ ] Lifecycle policies
 
 ### Database
 - [ ] Migrate SQLite to DynamoDB
-- [ ] Create applications table
-- [ ] Create members table
+- [ ] Application table
+- [ ] Member table
 - [ ] Automated backups
 - [ ] Point-in-time recovery
 
@@ -219,10 +235,10 @@
 
 ### Financial Information
 - [x] Earnings captured
-- [ ] Standardise earnings to GBP (£)
-- [ ] Display GBP (£) in all forms
-- [ ] Currency validation
-- [ ] Optional future support for USD/EUR
+- [x] Store earnings as numeric value
+- [x] Standardise currency as GBP (£)
+- [ ] Display currency formatting throughout portal
+- [ ] Optional future support for USD / EUR
 
 ### Reporting
 - [ ] CSV export
@@ -235,3 +251,47 @@
 - [ ] Data export requests
 - [ ] Data deletion requests
 - [ ] Document retention schedules
+
+---
+
+# Current Project Status
+
+✅ Sprint 1 Complete  
+✅ Sprint 2 Complete  
+✅ Sprint 3 Complete  
+✅ Sprint 4.1 Complete  
+✅ Sprint 4.2 Complete  
+🚧 Sprint 4.3 In Progress
+
+## Recommended Next Feature
+
+**Auto-submit applications when required member count is reached**
+
+Current flow:
+
+```text
+Draft
+↓
+In Progress
+↓
+(Admin changes manually)
+Submitted
+```
+
+Target flow:
+
+```text
+Draft
+↓
+In Progress
+↓
+Required member count reached
+↓
+Submitted
+↓
+Under Review
+↓
+Approved
+↓
+Closed
+```

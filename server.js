@@ -46,6 +46,7 @@ db.serialize(() => {
             memberCount INTEGER,
             venueList TEXT,
             draft INTEGER DEFAULT 0,
+            status TEXT DEFAULT 'Draft',
             createdAt TEXT
         )
     `);
@@ -62,6 +63,14 @@ db.serialize(() => {
         `
         ALTER TABLE applications
         ADD COLUMN draft INTEGER DEFAULT 0
+        `,
+        err => {}
+    );
+
+    db.run(
+        `
+        ALTER TABLE applications
+        ADD COLUMN status TEXT DEFAULT 'Draft'
         `,
         err => {}
     );
@@ -176,10 +185,11 @@ app.post("/api/application", (req, res) => {
             contactEmail,
             memberCount,
             venueList,
-            createdAt
+            createdAt,
+            status
         )
         VALUES
-        (?,?,?,?,?,?,?,?)
+        (?,?,?,?,?,?,?,?,?)
         `,
         [
             applicationId,
@@ -189,7 +199,8 @@ app.post("/api/application", (req, res) => {
             contactEmail,
             memberCount,
             venueList,
-            new Date().toISOString()
+            new Date().toISOString(),
+            "Draft"
         ],
         err => {
 
@@ -481,9 +492,22 @@ app.post(
                         });
                 }
 
-                res.json({
-                    success: true
-                });
+                db.run(
+                    `
+                    UPDATE applications
+                    SET status = 'In Progress'
+                    WHERE applicationId = ?
+                    AND status = 'Draft'
+                    `,
+                    [req.body.applicationId],
+                    () => {
+
+                        res.json({
+                            success: true
+                        });
+
+                    }
+                );
 
             }
         );
@@ -858,6 +882,41 @@ app.put("/api/member/:id", (req, res) => {
     );
 
 });
+
+app.put(
+    "/api/application/:id/status",
+    requireAdmin,
+    (req, res) => {
+
+        db.run(
+            `
+            UPDATE applications
+            SET status = ?
+            WHERE applicationId = ?
+            `,
+            [
+                req.body.status,
+                req.params.id
+            ],
+            err => {
+
+                if (err) {
+
+                    return res.status(500).json({
+                        error: err.message
+                    });
+
+                }
+
+                res.json({
+                    success: true
+                });
+
+            }
+        );
+
+    }
+);
 
 /* ==========================
    START SERVER

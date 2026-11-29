@@ -162,9 +162,7 @@
             applications.forEach(app => {
 
                 const status =
-                    app.draft
-                        ? '<span class="draft">Draft</span>'
-                        : '<span class="complete">Active</span>';
+                    app.status || "Draft";
 
                 html += `
 
@@ -175,7 +173,61 @@
                     </h3>
 
                     <p>
+                        <strong>Status:</strong>
                         ${status}
+                    </p>
+
+                    <p>
+                        <select
+                            onchange="updateStatus(
+                                '${app.applicationId}',
+                                this.value
+                            )"
+                        >
+
+                            <option
+                                value="Draft"
+                                ${app.status === "Draft" ? "selected" : ""}
+                            >
+                                Draft
+                            </option>
+
+                            <option
+                                value="In Progress"
+                                ${app.status === "In Progress" ? "selected" : ""}
+                            >
+                                In Progress
+                            </option>
+
+                            <option
+                                value="Submitted"
+                                ${app.status === "Submitted" ? "selected" : ""}
+                            >
+                                Submitted
+                            </option>
+
+                            <option
+                                value="Under Review"
+                                ${app.status === "Under Review" ? "selected" : ""}
+                            >
+                                Under Review
+                            </option>
+
+                            <option
+                                value="Approved"
+                                ${app.status === "Approved" ? "selected" : ""}
+                            >
+                                Approved
+                            </option>
+
+                            <option
+                                value="Closed"
+                                ${app.status === "Closed" ? "selected" : ""}
+                            >
+                                Closed
+                            </option>
+
+                        </select>
                     </p>
 
                     <p>
@@ -351,6 +403,39 @@
                         "/create-application.html";
                 }
             );
+        
+        async function updateStatus(
+            applicationId,
+            status
+        ) {
+
+            const response =
+                await fetch(
+                    "/api/application/" +
+                    applicationId +
+                    "/status",
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+                        body: JSON.stringify({
+                            status
+                        })
+                    }
+                );
+
+            if (!response.ok) {
+
+                alert(
+                    "Unable to update status"
+                );
+
+                return;
+            }
+
+        }
 
         load();
 

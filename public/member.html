@@ -53,7 +53,7 @@
         </select>
 
         <label>
-            Re-entering UK
+            Will the applicant leave and re-enter the UK?
         </label>
 
         <select id="reEnteringUk">
@@ -64,7 +64,7 @@
         <div id="travelNotesContainer">
 
             <label>
-                Additional Travel Notes
+                Additional UK Entry / Exit Dates
             </label>
 
             <textarea
@@ -85,7 +85,7 @@
             min="1">
 
         <label>
-            Earnings
+            Earnings For UK Shows (£ GBP)
         </label>
 
         <input
@@ -99,8 +99,6 @@
         </label>
 
         <input id="jobTitle">
-
-        <br><br>
 
         <br><br>
 
@@ -192,7 +190,7 @@
 
             const member =
                 await response.json();
-            
+
             const passportLink =
                 document.getElementById(
                     "passportLink"
