@@ -53,7 +53,7 @@
 
 ---
 
-### Sprint 4 🟡 Validation & Data Quality
+### Sprint 4 ✅ Validation & Data Quality
 
 #### Application Validation
 - Required fields ✅
@@ -62,7 +62,7 @@
 
 #### Member Validation
 - Travel validation ✅
-- Earnings validation ⬜
+- Earnings validation ✅
 
 #### Upload Validation
 - PDF uploads ✅
@@ -73,88 +73,101 @@
 
 #### Error Handling
 - Human-readable error messages ✅
-- Consistent API responses ⬜
+- Consistent API responses ✅
+
+#### Frontend Compatibility
+- Applicant dashboard updated for API contract ✅
+- Application form updated for API contract ✅
+- Member edit page updated for API contract ✅
+- Dashboard updated for API contract ✅
+- Authentication updated for API contract ✅
 
 ---
 
-### Sprint 5 ⬜ Quality & Testing
+## Sprint 5 🚧 Quality & Testing (Current Sprint)
 
-#### API Testing
-- Application creation tests
-- Member creation tests
-- Authentication tests
-- Status transition tests
+### API Testing
+- Application creation tests ⬜
+- Draft creation tests ⬜
+- Member creation tests ⬜
+- Member update tests ⬜
+- Authentication tests ⬜
+- Status update tests ⬜
 
-#### Unit Testing
-- Validation functions
-- Progress calculations
-- Status logic
+### Unit Testing
+- Validation helpers ⬜
+- Progress calculations ⬜
+- Status transition logic ⬜
+- API response helpers ⬜
 
-#### Integration Testing
-- Application workflow
-- Applicant workflow
-- Dashboard workflow
+### Integration Testing
+- Application creation workflow ⬜
+- Applicant submission workflow ⬜
+- Dashboard workflow ⬜
+- Authentication workflow ⬜
 
-#### UI Testing
-- Login flow
-- Application creation
-- Applicant completion journey
-- Admin review journey
+### UI Testing
+- Login flow ⬜
+- Application creation ⬜
+- Applicant dashboard ⬜
+- Member editing ⬜
+- Status management ⬜
 
-#### CI
-- Automated test execution
-- Pull request checks
+### CI / Automation
+- Test runner configured ⬜
+- Automated test execution ⬜
+- Pull request validation ⬜
 
 ---
 
-### Sprint 6 ⬜ Applicant Recovery & Communication
+## Sprint 6 ⬜ Applicant Recovery & Communication
 
-#### Recovery
+### Recovery
 - Application lookup by email
 - Resume applications
 - Recovery email links
 
-#### Communication
+### Communication
 - Submission confirmation emails
 - Reminder emails
 - Application update emails
 
 ---
 
-### Sprint 7 🟡 Review Workflow
+## Sprint 7 🟡 Review Workflow
 
-#### Status Flow
+### Status Flow
 - Under Review ✅
 - Approved ✅
 - Closed ✅
 - Rejected ⬜
 - Amendments Required ⬜
 
-#### Admin Features
-- Internal notes
-- Review comments
-- Decision history
+### Review Features
+- Internal notes ⬜
+- Review comments ⬜
+- Decision history ⬜
 
 ---
 
-### Sprint 8 🟡 Document Centre
+## Sprint 8 🟡 Document Centre
 
-#### Documents
+### Documents
 - Passport uploads ✅
 - Passport viewing ✅
 - Passport replacement ⬜
 - Supporting evidence ⬜
 - Additional documents ⬜
 
-#### Admin
-- Download documents
-- Audit history
+### Admin
+- Download documents ⬜
+- Audit history ⬜
 
 ---
 
-### Sprint 9 ⬜ AI Passport Processing
+## Sprint 9 ⬜ AI Passport Processing
 
-#### OCR Extraction
+### OCR Extraction
 - Passport number
 - Name
 - Nationality
@@ -165,38 +178,38 @@
 - Issuing country
 - Issuing authority
 
-#### Verification
+### Verification
 - Compare applicant data
 - Flag mismatches
 - Verification statuses
 
-#### Dashboard
+### Dashboard
 - Verification badges
 - Review queue
 
 ---
 
-### Sprint 10 ⬜ Security Hardening
+## Sprint 10 ⬜ Security Hardening
 
-#### Credentials
+### Credentials
 - Environment variables
 - Secure secrets
 - Remove hard-coded admin credentials
 
-#### Authentication
+### Authentication
 - Password hashing
 - Session hardening
 
-#### Authorisation
+### Authorisation
 - Role-based permissions
 
-#### Upload Security
+### Upload Security
 - Virus scanning
 - Secure document storage
 
 ---
 
-### Sprint 11+ Future Enhancements
+## Future Enhancements
 
 - PDF export
 - Excel export
