@@ -9,40 +9,20 @@ db.serialize(() => {
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             applicationId TEXT UNIQUE,
             accessToken TEXT UNIQUE,
+
             bandName TEXT,
             contactName TEXT,
             contactEmail TEXT,
+
             memberCount INTEGER,
             venueList TEXT,
+
             draft INTEGER DEFAULT 0,
             status TEXT DEFAULT 'Draft',
+
             createdAt TEXT
         )
     `);
-
-    db.run(
-        `
-        ALTER TABLE applications
-        ADD COLUMN accessToken TEXT
-        `,
-        err => {}
-    );
-
-    db.run(
-        `
-        ALTER TABLE applications
-        ADD COLUMN draft INTEGER DEFAULT 0
-        `,
-        err => {}
-    );
-
-    db.run(
-        `
-        ALTER TABLE applications
-        ADD COLUMN status TEXT DEFAULT 'Draft'
-        `,
-        err => {}
-    );
 
     db.run(`
         CREATE TABLE IF NOT EXISTS members (
@@ -69,17 +49,12 @@ db.serialize(() => {
 
             passportNumber TEXT,
             passportExpiry TEXT,
-            passportFile TEXT
+            passportFile TEXT,
+
+            createdAt TEXT,
+            updatedAt TEXT
         )
     `);
-
-    db.run(
-        `
-        ALTER TABLE members
-        ADD COLUMN travelNotes TEXT
-        `,
-        err => {}
-    );
 
 });
 

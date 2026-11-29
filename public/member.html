@@ -12,6 +12,10 @@
 
     <h1>Edit Member</h1>
 
+    <div id="timestamps"></div>
+
+    <br>
+
     <div id="error"></div>
 
     <form id="memberForm">
@@ -190,6 +194,28 @@
 
             const member =
                 await response.json();
+
+            document.getElementById(
+                "timestamps"
+            ).innerHTML = `
+                <strong>Created:</strong>
+                ${
+                    member.createdAt
+                        ? new Date(
+                            member.createdAt
+                        ).toLocaleString()
+                        : "Unknown"
+                }
+                <br>
+                <strong>Last Updated:</strong>
+                ${
+                    member.updatedAt
+                        ? new Date(
+                            member.updatedAt
+                        ).toLocaleString()
+                        : "Unknown"
+                }
+            `;
 
             const passportLink =
                 document.getElementById(

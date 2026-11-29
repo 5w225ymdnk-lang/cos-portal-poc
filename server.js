@@ -51,30 +51,6 @@ db.serialize(() => {
         )
     `);
 
-    db.run(
-        `
-        ALTER TABLE applications
-        ADD COLUMN accessToken TEXT
-        `,
-        err => {}
-    );
-
-    db.run(
-        `
-        ALTER TABLE applications
-        ADD COLUMN draft INTEGER DEFAULT 0
-        `,
-        err => {}
-    );
-
-    db.run(
-        `
-        ALTER TABLE applications
-        ADD COLUMN status TEXT DEFAULT 'Draft'
-        `,
-        err => {}
-    );
-
     db.run(`
         CREATE TABLE IF NOT EXISTS members (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -102,7 +78,10 @@ db.serialize(() => {
             passportNumber TEXT,
             passportExpiry TEXT,
 
-            passportFile TEXT
+            passportFile TEXT,
+
+            createdAt TEXT,
+            updatedAt TEXT
         )
     `);
 
@@ -415,30 +394,12 @@ app.post(
             });
         }
 
-        if (!req.body.fullName) {
-            return res.status(400).json({
-                error: "Full name is required"
-            });
-        }
-
-        if (!req.body.nationality) {
-            return res.status(400).json({
-                error: "Nationality is required"
-            });
-        }
-
         if (
             req.body.reEnteringUk === "Yes" &&
             !req.body.travelNotes?.trim()
         ) {
             return res.status(400).json({
                 error: "Additional travel dates are required"
-            });
-        }
-
-        if (!req.file) {
-            return res.status(400).json({
-                error: "Passport upload is required"
             });
         }
 
@@ -460,10 +421,12 @@ app.post(
                 travellingFromIreland,
                 reEnteringUk,
                 travelNotes,
-                passportFile
+                passportFile,
+                createdAt,
+                updatedAt
             )
             VALUES
-            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             `,
             [
                 req.body.applicationId,
@@ -480,7 +443,9 @@ app.post(
                 req.body.travellingFromIreland,
                 req.body.reEnteringUk,
                 req.body.travelNotes,
-                req.file?.filename || null
+                req.file?.filename || null,
+                new Date().toISOString(),
+                new Date().toISOString()
             ],
             err => {
 
@@ -857,26 +822,10 @@ app.post(
     }
 );
 
-app.get("/api/member/:id", (req, res) => {
-
-    db.get(
-        "SELECT * FROM members WHERE id = ?",
-        [req.params.id],
-        (err, row) => {
-
-            if (err) {
-                return res.status(500).json({
-                    error: err.message
-                });
-            }
-
-            res.json(row);
-        }
-    );
-
-});
-
-app.put("/api/member/:id", (req, res) => {
+app.put(
+    "/api/member/:id",
+    upload.single("passport"),
+    (req, res) => {
 
     db.run(
         `
@@ -897,7 +846,8 @@ app.put("/api/member/:id", (req, res) => {
 
             showCount = ?,
             earnings = ?,
-            jobTitle = ?
+            jobTitle = ?,
+            updatedAt = ?
 
         WHERE id = ?
         `,
@@ -918,6 +868,8 @@ app.put("/api/member/:id", (req, res) => {
             req.body.showCount,
             req.body.earnings,
             req.body.jobTitle,
+            
+            new Date().toISOString(),
 
             req.params.id
         ],
