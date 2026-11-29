@@ -32,9 +32,18 @@ db.serialize(() => {
 
             fullName TEXT,
             nationality TEXT,
+
+            dateOfBirth TEXT,
+            gender TEXT,
+
             placeOfBirth TEXT,
             countryOfBirth TEXT,
+            countryOfResidence TEXT,
+
             homeAddress TEXT,
+
+            emailAddress TEXT,
+            telephoneNumber TEXT,
 
             firstEntryDate TEXT,
             finalExitDate TEXT,
@@ -44,12 +53,18 @@ db.serialize(() => {
             travelNotes TEXT,
 
             showCount INTEGER,
-            earnings TEXT,
+            earnings REAL,
             jobTitle TEXT,
 
             passportNumber TEXT,
+            passportIssueDate TEXT,
             passportExpiry TEXT,
+            issuingCountry TEXT,
+
             passportFile TEXT,
+
+            passportVerified INTEGER DEFAULT 0,
+            passportVerificationStatus TEXT DEFAULT 'Pending',
 
             createdAt TEXT,
             updatedAt TEXT

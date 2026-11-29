@@ -406,20 +406,40 @@ app.post(
             INSERT INTO members
             (
                 applicationId,
+
                 fullName,
                 nationality,
+
+                dateOfBirth,
+                gender,
+
                 placeOfBirth,
                 countryOfBirth,
+                countryOfResidence,
+
                 homeAddress,
+
+                emailAddress,
+                telephoneNumber,
+
                 firstEntryDate,
                 finalExitDate,
-                showCount,
-                earnings,
-                jobTitle,
+
                 travellingFromIreland,
                 reEnteringUk,
                 travelNotes,
+
+                showCount,
+                earnings,
+                jobTitle,
+
+                passportNumber,
+                passportIssueDate,
+                passportExpiry,
+                issuingCountry,
+
                 passportFile,
+
                 createdAt,
                 updatedAt
             )
@@ -428,20 +448,40 @@ app.post(
             `,
             [
                 req.body.applicationId,
+
                 req.body.fullName,
                 req.body.nationality,
+
+                req.body.dateOfBirth,
+                req.body.gender,
+
                 req.body.placeOfBirth,
                 req.body.countryOfBirth,
+                req.body.countryOfResidence,
+
                 req.body.homeAddress,
+
+                req.body.emailAddress,
+                req.body.telephoneNumber,
+
                 req.body.firstEntryDate,
                 req.body.finalExitDate,
-                req.body.showCount,
-                req.body.earnings,
-                req.body.jobTitle,
+
                 req.body.travellingFromIreland,
                 req.body.reEnteringUk,
                 req.body.travelNotes,
+
+                req.body.showCount,
+                req.body.earnings,
+                req.body.jobTitle,
+
+                req.body.passportNumber,
+                req.body.passportIssueDate,
+                req.body.passportExpiry,
+                req.body.issuingCountry,
+
                 req.file?.filename || null,
+
                 new Date().toISOString(),
                 new Date().toISOString()
             ],
