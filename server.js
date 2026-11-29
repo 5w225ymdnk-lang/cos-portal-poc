@@ -84,8 +84,7 @@ db.serialize(() => {
             travellingFromIreland TEXT,
             reEnteringUk TEXT,
 
-            firstExitDate TEXT,
-            reEntryDate TEXT,
+            travelNotes TEXT,
 
             passportNumber TEXT,
             passportExpiry TEXT,
@@ -401,6 +400,33 @@ app.post(
             });
         }
 
+        if (!req.body.fullName) {
+            return res.status(400).json({
+                error: "Full name is required"
+            });
+        }
+
+        if (!req.body.nationality) {
+            return res.status(400).json({
+                error: "Nationality is required"
+            });
+        }
+
+        if (
+            req.body.reEnteringUk === "Yes" &&
+            !req.body.travelNotes?.trim()
+        ) {
+            return res.status(400).json({
+                error: "Additional travel dates are required"
+            });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({
+                error: "Passport upload is required"
+            });
+        }
+
         db.run(
             `
             INSERT INTO members
@@ -418,12 +444,11 @@ app.post(
                 jobTitle,
                 travellingFromIreland,
                 reEnteringUk,
-                firstExitDate,
-                reEntryDate,
+                travelNotes,
                 passportFile
             )
             VALUES
-            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             `,
             [
                 req.body.applicationId,
@@ -439,11 +464,8 @@ app.post(
                 req.body.jobTitle,
                 req.body.travellingFromIreland,
                 req.body.reEnteringUk,
-                req.body.firstExitDate,
-                req.body.reEntryDate,
-                req.file
-                    ? req.file.filename
-                    : null
+                req.body.travelNotes,
+                req.file?.filename || null
             ],
             err => {
 
@@ -790,6 +812,65 @@ app.post(
 
     }
 );
+
+app.get("/api/member/:id", (req, res) => {
+
+    db.get(
+        "SELECT * FROM members WHERE id = ?",
+        [req.params.id],
+        (err, row) => {
+
+            if (err) {
+                return res.status(500).json({
+                    error: err.message
+                });
+            }
+
+            res.json(row);
+        }
+    );
+
+});
+
+app.put("/api/member/:id", (req, res) => {
+
+    db.run(
+        `
+        UPDATE members
+        SET
+            fullName = ?,
+            nationality = ?,
+            placeOfBirth = ?,
+            countryOfBirth = ?,
+            homeAddress = ?,
+            jobTitle = ?
+        WHERE id = ?
+        `,
+        [
+            req.body.fullName,
+            req.body.nationality,
+            req.body.placeOfBirth,
+            req.body.countryOfBirth,
+            req.body.homeAddress,
+            req.body.jobTitle,
+            req.params.id
+        ],
+        function(err) {
+
+            if (err) {
+                return res.status(500).json({
+                    error: err.message
+                });
+            }
+
+            res.json({
+                success: true
+            });
+
+        }
+    );
+
+});
 
 /* ==========================
    START SERVER

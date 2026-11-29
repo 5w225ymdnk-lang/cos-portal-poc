@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Member</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <h1>Edit Member</h1>
+
+    <form id="memberForm">
+
+        <label>Full Name</label>
+        <input id="fullName">
+
+        <label>Nationality</label>
+        <input id="nationality">
+
+        <label>Place Of Birth</label>
+        <input id="placeOfBirth">
+
+        <label>Country Of Birth</label>
+        <input id="countryOfBirth">
+
+        <label>Home Address</label>
+        <textarea id="homeAddress"></textarea>
+
+        <label>Job Title</label>
+        <input id="jobTitle">
+
+        <br><br>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+        <button
+            type="button"
+            id="backButton">
+            Back
+        </button>
+
+    </form>
+
+    <script>
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const memberId =
+            params.get("id");
+
+        const token =
+            params.get("token");
+
+        async function loadMember() {
+
+            const response =
+                await fetch(
+                    "/api/member/" +
+                    memberId
+                );
+
+            const member =
+                await response.json();
+
+            document.getElementById("fullName").value =
+                member.fullName || "";
+
+            document.getElementById("nationality").value =
+                member.nationality || "";
+
+            document.getElementById("placeOfBirth").value =
+                member.placeOfBirth || "";
+
+            document.getElementById("countryOfBirth").value =
+                member.countryOfBirth || "";
+
+            document.getElementById("homeAddress").value =
+                member.homeAddress || "";
+
+            document.getElementById("jobTitle").value =
+                member.jobTitle || "";
+        }
+
+        document
+            .getElementById("memberForm")
+            .addEventListener(
+                "submit",
+                async e => {
+
+                    e.preventDefault();
+
+                    await fetch(
+                        "/api/member/" +
+                        memberId,
+                        {
+                            method: "PUT",
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+                            body: JSON.stringify({
+                                fullName:
+                                    document.getElementById("fullName").value,
+
+                                nationality:
+                                    document.getElementById("nationality").value,
+
+                                placeOfBirth:
+                                    document.getElementById("placeOfBirth").value,
+
+                                countryOfBirth:
+                                    document.getElementById("countryOfBirth").value,
+
+                                homeAddress:
+                                    document.getElementById("homeAddress").value,
+
+                                jobTitle:
+                                    document.getElementById("jobTitle").value
+                            })
+                        }
+                    );
+
+                    alert("Member updated");
+
+                    window.location =
+                        "/applicant.html?token=" +
+                        token;
+                }
+            );
+
+        document
+            .getElementById("backButton")
+            .addEventListener(
+                "click",
+                () => {
+
+                    window.location =
+                        "/applicant.html?token=" +
+                        token;
+                }
+            );
+
+        loadMember();
+
+    </script>
+
+</body>
+
+</html>

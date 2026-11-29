@@ -6,7 +6,6 @@
     <title>Application</title>
 
     <link rel="stylesheet" href="/css/styles.css">
-
 </head>
 
 <body>
@@ -22,21 +21,17 @@
     <div id="error"></div>
 
     <div class="card">
-
         <h2>Creative Worker Visa Information</h2>
 
         <p>
             Please complete all fields accurately.
-            The information supplied will be used to
-            support a UK Creative Worker visa application.
+            The information supplied will be used to support a UK Creative Worker visa application.
         </p>
-
     </div>
 
     <div class="card">
-        <form
-            id="memberForm"
-            enctype="multipart/form-data">
+
+        <form id="memberForm" enctype="multipart/form-data">
 
             <h2>Add Member</h2>
 
@@ -49,8 +44,6 @@
                 name="fullName"
                 required>
 
-            <br><br>
-
             <label for="nationality">
                 Nationality
             </label>
@@ -60,8 +53,6 @@
                 name="nationality"
                 required>
 
-            <br><br>
-
             <label for="placeOfBirth">
                 Place of birth
             </label>
@@ -70,8 +61,6 @@
                 id="placeOfBirth"
                 name="placeOfBirth"
                 required>
-
-            <br><br>
 
             <label for="countryOfBirth">
                 Country of birth
@@ -86,9 +75,8 @@
                 <option>United Kingdom</option>
                 <option>Ireland</option>
                 <option>United States</option>
-            </select>
 
-            <br><br>
+            </select>
 
             <label for="homeAddress">
                 Full home address, including postcode
@@ -97,10 +85,7 @@
             <textarea
                 id="homeAddress"
                 name="homeAddress"
-                required>
-            </textarea>
-
-            <br><br>
+                required></textarea>
 
             <div class="card">
 
@@ -121,7 +106,7 @@
                     type="date"
                     name="firstEntryDate"
                     required>
-                
+
                 <label for="finalExitDate">
                     Final date exiting UK
                 </label>
@@ -130,8 +115,6 @@
                     id="finalExitDate"
                     type="date"
                     name="finalExitDate">
-
-                <br><br>
 
                 <label for="travellingFromIreland">
                     Will you be travelling into the UK from Ireland on your first entry date?
@@ -146,8 +129,6 @@
 
                 </select>
 
-                <br><br>
-
                 <label for="reEnteringUk">
                     Will you need to leave and re-enter the UK during the entering and exiting dates mentioned above?
                 </label>
@@ -160,8 +141,6 @@
                     <option>Yes</option>
 
                 </select>
-
-                <br><br>
 
                 <div id="reEntryFields" class="hidden">
 
@@ -178,20 +157,21 @@
                         If you will leave and re-enter the UK during this engagement,
                         please provide all travel dates.
 
+                        <br><br>
+
                         Example:
 
-                        01/05/2027 - Enter UK
-                        15/05/2027 - Exit UK
-                        18/05/2027 - Re-enter UK
+                        <br><br>
+
+                        01/05/2027 - Enter UK<br>
+                        15/05/2027 - Exit UK<br>
+                        18/05/2027 - Re-enter UK<br>
                         30/06/2027 - Final Exit UK
                     </small>
 
                 </div>
 
-
             </div>
-
-            <br><br>
 
             <label for="showCount">
                 Number of UK shows
@@ -201,9 +181,8 @@
                 id="showCount"
                 type="number"
                 name="showCount"
+                min="1"
                 required>
-
-            <br><br>
 
             <label for="earnings">
                 Earnings for all shows per person
@@ -216,8 +195,6 @@
                 min="0"
                 step="0.01"
                 required>
-
-            <br><br>
 
             <label for="jobTitle">
                 Job title
@@ -233,14 +210,12 @@
                 name="jobTitle"
                 required>
 
-            <br><br>
-
             <label for="passport">
                 Passport upload
             </label>
 
             <small>
-            Upload a clear image or PDF of the applicant's passport photo page.
+                Upload a clear image or PDF of the applicant's passport photo page.
             </small>
 
             <input
@@ -252,14 +227,14 @@
 
             <br><br>
 
-            <button type="submit">
+            <button id="saveButton" type="submit">
                 Save Member
             </button>
 
         </form>
 
     </div>
-    
+
     <script>
 
         const token =
@@ -273,10 +248,8 @@
         async function init() {
 
             if (!token) {
-
                 document.body.innerHTML =
                     "<h1>Invalid application link</h1>";
-
                 return;
             }
 
@@ -287,10 +260,8 @@
                 );
 
             if (!response.ok) {
-
                 document.body.innerHTML =
                     "<h1>Invalid application link</h1>";
-
                 return;
             }
 
@@ -298,189 +269,26 @@
                 await response.json();
 
             if (!appInfo) {
-
                 document.body.innerHTML =
                     "<h1>Invalid application link</h1>";
-
                 return;
             }
 
-        appId =
-            appInfo.applicationId;
+            appId =
+                appInfo.applicationId;
 
-        document
-            .getElementById("backLink")
-            .href =
-            "/applicant.html?token=" +
-            token;
+            document
+                .getElementById("backLink")
+                .href =
+                "/applicant.html?token=" +
+                token;
 
-        document
-            .getElementById("title")
-            .innerText =
-            appInfo.bandName;
-
+            document
+                .getElementById("title")
+                .innerText =
+                appInfo.bandName;
         }
 
-        document
-            .getElementById("memberForm")
-            .addEventListener(
-                "submit",
-                async e => {
-
-                    e.preventDefault();
-
-                    document
-                        .getElementById("error")
-                        .innerText = "";
-
-                    const form =
-                        new FormData(
-                            e.target
-                        );
-
-                    const fullName =
-                        form.get("fullName")
-                            ?.trim();
-
-                    const nationality =
-                        form.get("nationality")
-                            ?.trim();
-
-                    const firstEntryDate =
-                        form.get(
-                            "firstEntryDate"
-                        );
-
-                    const finalExitDate =
-                        form.get(
-                            "finalExitDate"
-                        );
-
-                    const reEnteringUk =
-                        form.get(
-                            "reEnteringUk"
-                        );
-
-                    const firstExitDate =
-                        form.get(
-                            "firstExitDate"
-                        );
-
-                    const reEntryDate =
-                        form.get(
-                            "reEntryDate"
-                        );
-
-                    const errorElement =
-                        document
-                            .getElementById(
-                                "error"
-                            );
-
-                    if (!fullName) {
-                        errorElement.innerText =
-                            "Full name is required";
-                        return;
-                    }
-
-                    if (fullName.length < 2) {
-                        errorElement.innerText =
-                            "Full name is too short";
-                        return;
-                    }
-
-                    if (!nationality) {
-                        errorElement.innerText =
-                            "Nationality is required";
-                        return;
-                    }
-
-                    if (
-                        firstEntryDate &&
-                        finalExitDate &&
-                        new Date(
-                            finalExitDate
-                        ) <
-                        new Date(
-                            firstEntryDate
-                        )
-                    ) {
-                        errorElement.innerText =
-                            "Final exit date must be after first entry date";
-                        return;
-                    }
-
-                    if (
-                        reEnteringUk ===
-                        "Yes"
-                    ) {
-
-                        if (
-                            !firstExitDate ||
-                            !reEntryDate
-                        ) {
-
-                            errorElement.innerText =
-                                "First exit and re-entry dates are required";
-
-                            return;
-                        }
-
-                        if (
-                            new Date(
-                                reEntryDate
-                            ) <
-                            new Date(
-                                firstExitDate
-                            )
-                        ) {
-
-                            errorElement.innerText =
-                                "Re-entry date must be after first exit date";
-
-                            return;
-                        }
-
-                    }
-
-                    form.append(
-                        "applicationId",
-                        appId
-                    );
-
-                    const response =
-                        await fetch(
-                            "/api/member",
-                            {
-                                method: "POST",
-                                body: form
-                            }
-                        );
-
-                    const data =
-                        await response.json();
-
-                    if (
-                        !response.ok
-                    ) {
-
-                        errorElement.innerText =
-                            data.error ||
-                            "Unable to save member";
-
-                        return;
-
-                    }
-
-                    e.target.reset();
-
-                    window.location =
-                        "/applicant.html?token=" +
-                        token;
-
-                }
-            );
-        
         const reEnteringSelect =
             document.getElementById(
                 "reEnteringUk"
@@ -506,7 +314,6 @@
                 );
 
             }
-
         }
 
         reEnteringSelect.addEventListener(
@@ -515,6 +322,149 @@
         );
 
         toggleReEntryFields();
+
+        document
+            .getElementById("memberForm")
+            .addEventListener(
+                "submit",
+                async (e) => {
+
+                    e.preventDefault();
+
+                    const errorElement =
+                        document.getElementById(
+                            "error"
+                        );
+
+                    errorElement.innerText = "";
+
+                    if (!appId) {
+
+                        errorElement.innerText =
+                            "Application not loaded yet. Please refresh and try again.";
+
+                        return;
+                    }
+
+                    const form =
+                        new FormData(
+                            e.target
+                        );
+
+                    const fullName =
+                        form.get("fullName")?.trim();
+
+                    const nationality =
+                        form.get("nationality")?.trim();
+
+                    const firstEntryDate =
+                        form.get("firstEntryDate");
+
+                    const finalExitDate =
+                        form.get("finalExitDate");
+
+                    const reEnteringUk =
+                        form.get("reEnteringUk");
+
+                    const travelNotes =
+                        form.get("travelNotes");
+
+                    if (!fullName) {
+
+                        errorElement.innerText =
+                            "Full name is required";
+
+                        return;
+                    }
+
+                    if (fullName.length < 2) {
+
+                        errorElement.innerText =
+                            "Full name is too short";
+
+                        return;
+                    }
+
+                    if (!nationality) {
+
+                        errorElement.innerText =
+                            "Nationality is required";
+
+                        return;
+                    }
+
+                    if (
+                        firstEntryDate &&
+                        finalExitDate &&
+                        new Date(finalExitDate) <
+                        new Date(firstEntryDate)
+                    ) {
+
+                        errorElement.innerText =
+                            "Final exit date must be after first entry date";
+
+                        return;
+                    }
+
+                    if (
+                        reEnteringUk === "Yes" &&
+                        (!travelNotes || !travelNotes.trim())
+                    ) {
+
+                        errorElement.innerText =
+                            "Please provide the additional UK entry and exit dates.";
+
+                        return;
+                    }
+
+                    form.append(
+                        "applicationId",
+                        appId
+                    );
+
+                    const saveButton =
+                        document.getElementById(
+                            "saveButton"
+                        );
+
+                    saveButton.disabled = true;
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                "/api/member",
+                                {
+                                    method: "POST",
+                                    body: form
+                                }
+                            );
+
+                        const data =
+                            await response.json();
+
+                        if (!response.ok) {
+
+                            errorElement.innerText =
+                                data.error ||
+                                "Unable to save member";
+
+                            return;
+                        }
+
+                        window.location =
+                            "/applicant.html?token=" +
+                            token;
+
+                    } finally {
+
+                        saveButton.disabled =
+                            false;
+
+                    }
+
+                }
+            );
 
         init();
 
