@@ -87,12 +87,12 @@
 ## Sprint 5 🚧 Quality & Testing (Current Sprint)
 
 ### API Testing
-- Application creation tests ⬜
-- Draft creation tests ⬜
-- Member creation tests ⬜
-- Member update tests ⬜
-- Authentication tests ⬜
-- Status update tests ⬜
+- Application creation tests ✅
+- Draft creation tests ✅
+- Member creation tests ✅
+- Member validation tests ✅
+- Authentication tests ✅
+- Status update tests ✅
 
 ### Unit Testing
 - Validation helpers ⬜
@@ -114,9 +114,16 @@
 - Status management ⬜
 
 ### CI / Automation
-- Test runner configured ⬜
+- Test runner configured ✅
 - Automated test execution ⬜
 - Pull request validation ⬜
+
+### Sprint 5 Notes
+- Jest configured ✅
+- Supertest configured ✅
+- Express app export for testing ✅
+- Passport upload test fixtures created ✅
+- Database schema drift identified and resolved ✅
 
 ---
 

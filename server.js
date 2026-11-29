@@ -962,10 +962,10 @@ app.use((err, req, res, next) => {
     next();
 });
 
-app.listen(PORT, () => {
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
-    console.log(
-        `Running on http://localhost:${PORT}`
-    );
-
-});
+module.exports = app;
