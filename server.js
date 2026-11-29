@@ -78,7 +78,7 @@ db.serialize(() => {
             finalExitDate TEXT,
 
             showCount INTEGER,
-            earnings TEXT,
+            earnings REAL,
             jobTitle TEXT,
 
             travellingFromIreland TEXT,
@@ -546,47 +546,6 @@ app.get(
     }
 );
 
-app.put(
-    "/api/member/:id",
-    (req, res) => {
-
-        db.run(
-            `
-            UPDATE members
-            SET
-                fullName = ?,
-                nationality = ?,
-                passportNumber = ?,
-                jobTitle = ?
-            WHERE id = ?
-            `,
-            [
-                req.body.fullName,
-                req.body.nationality,
-                req.body.passportNumber,
-                req.body.jobTitle,
-                req.params.id
-            ],
-            err => {
-
-                if (err) {
-                    return res
-                        .status(500)
-                        .json({
-                            error: err.message
-                        });
-                }
-
-                res.json({
-                    success: true
-                });
-
-            }
-        );
-
-    }
-);
-
 app.delete(
     "/api/member/:id",
     (req, res) => {
@@ -843,7 +802,18 @@ app.put("/api/member/:id", (req, res) => {
             placeOfBirth = ?,
             countryOfBirth = ?,
             homeAddress = ?,
+
+            firstEntryDate = ?,
+            finalExitDate = ?,
+
+            travellingFromIreland = ?,
+            reEnteringUk = ?,
+            travelNotes = ?,
+
+            showCount = ?,
+            earnings = ?,
             jobTitle = ?
+
         WHERE id = ?
         `,
         [
@@ -852,15 +822,28 @@ app.put("/api/member/:id", (req, res) => {
             req.body.placeOfBirth,
             req.body.countryOfBirth,
             req.body.homeAddress,
+
+            req.body.firstEntryDate,
+            req.body.finalExitDate,
+
+            req.body.travellingFromIreland,
+            req.body.reEnteringUk,
+            req.body.travelNotes,
+
+            req.body.showCount,
+            req.body.earnings,
             req.body.jobTitle,
+
             req.params.id
         ],
         function(err) {
 
             if (err) {
+
                 return res.status(500).json({
                     error: err.message
                 });
+
             }
 
             res.json({

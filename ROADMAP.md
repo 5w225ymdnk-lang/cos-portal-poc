@@ -25,6 +25,7 @@
 - [x] Token-based access
 - [x] View only own application
 - [x] View submitted members
+- [x] Edit submitted members
 - [x] Add additional members
 - [x] Return to application dashboard after submission
 
@@ -55,7 +56,7 @@
 
 ### Application Management
 - [x] View all applications
-- [x] Application search
+- [x] Search applications
 - [x] Delete applications
 - [x] Delete associated members
 - [x] Progress reporting
@@ -71,14 +72,37 @@
 
 # Sprint 4 - Data Quality & Workflow
 
-### Member Management
-- [ ] Edit existing member records
-- [ ] Replace uploaded passport files
-- [ ] View passport file from dashboard
-- [ ] Download uploaded passport file
-- [ ] Member submission timestamps
+## Phase 4.1 - Member Editing ✅
 
-### Application Status
+### Member Management
+- [x] Edit existing member records
+- [x] Edit travel information
+- [x] Edit earnings
+- [x] Edit show count
+- [x] Edit travel notes
+- [x] Return to applicant dashboard after edit
+
+---
+
+## Phase 4.2 - Passport Management
+
+### Passport Files
+- [ ] View uploaded passport file
+- [ ] Download passport file
+- [ ] Validate uploaded file exists
+- [ ] Display uploaded file name
+- [ ] Replace uploaded passport file
+
+---
+
+## Phase 4.3 - Status & Audit Trail
+
+### Member Tracking
+- [ ] Member created timestamp
+- [ ] Member modified timestamp
+- [ ] Last updated display
+
+### Application Tracking
 - [ ] Draft
 - [ ] In Progress
 - [ ] Submitted
@@ -86,12 +110,21 @@
 - [ ] Approved
 - [ ] Closed
 
-### Dashboard Enhancements
+---
+
+## Phase 4.4 - Dashboard Improvements
+
+### Search & Filtering
+- [ ] Filter applications by status
 - [ ] Sort applications
-- [ ] Filter applications
 - [ ] Search members
-- [ ] Application statistics
-- [ ] Member statistics
+- [ ] Dashboard statistics
+
+### Reporting
+- [ ] Total applications
+- [ ] Total members
+- [ ] Complete applications
+- [ ] Applications awaiting completion
 
 ---
 
@@ -107,15 +140,15 @@
 ### Application Security
 - [ ] File type validation
 - [ ] File size limits
-- [ ] Virus scanning strategy
 - [ ] Rate limiting
-- [ ] Application audit logging
+- [ ] Audit logging
+- [ ] Applicant ownership verification on member edits
 
-### Infrastructure Security
-- [ ] Secrets management
-- [ ] Environment separation
+### Data Protection
 - [ ] Secure backups
 - [ ] Data retention policies
+- [ ] Environment configuration
+- [ ] Secrets management
 
 ---
 
@@ -128,18 +161,18 @@
 - [ ] Remote Terraform state
 
 ### Storage
-- [ ] Replace local uploads folder
+- [ ] Replace local uploads directory
 - [ ] Deploy Amazon S3
-- [ ] Upload passport files directly to S3
-- [ ] Generate secure file URLs
+- [ ] Upload passport files to S3
+- [ ] Secure file access
 - [ ] Restrict public access
 
 ### Database
 - [ ] Migrate SQLite to DynamoDB
-- [ ] Create application table
-- [ ] Create member table
-- [ ] Configure backups
-- [ ] Configure point-in-time recovery
+- [ ] Create applications table
+- [ ] Create members table
+- [ ] Automated backups
+- [ ] Point-in-time recovery
 
 ### Security
 - [ ] IAM roles
@@ -164,19 +197,19 @@
 - [ ] Production environment
 
 ### Reliability
-- [ ] Backup testing
 - [ ] Disaster recovery plan
+- [ ] Backup testing
 - [ ] Performance testing
 - [ ] Load testing
 
 ---
 
-# Future Nice-to-Haves
+# Future Improvements
 
 ### Applicant Experience
 - [ ] Save and continue later
 - [ ] Email notifications
-- [ ] Submission confirmation emails
+- [ ] Submission confirmations
 - [ ] Applicant activity timeline
 
 ### Venue Management
@@ -184,14 +217,21 @@
 - [ ] Reusable venue library
 - [ ] Tour itinerary management
 
+### Financial Information
+- [x] Earnings captured
+- [ ] Standardise earnings to GBP (£)
+- [ ] Display GBP (£) in all forms
+- [ ] Currency validation
+- [ ] Optional future support for USD/EUR
+
 ### Reporting
-- [ ] Export to CSV
-- [ ] Export to Excel
-- [ ] Export CoS summary PDF
+- [ ] CSV export
+- [ ] Excel export
+- [ ] CoS summary PDF
 - [ ] Dashboard analytics
 
 ### Compliance
-- [ ] Document retention schedules
 - [ ] GDPR workflows
-- [ ] Right-to-erasure support
 - [ ] Data export requests
+- [ ] Data deletion requests
+- [ ] Document retention schedules

@@ -12,13 +12,15 @@
 
     <h1>Edit Member</h1>
 
+    <div id="error"></div>
+
     <form id="memberForm">
 
         <label>Full Name</label>
-        <input id="fullName">
+        <input id="fullName" required>
 
         <label>Nationality</label>
-        <input id="nationality">
+        <input id="nationality" required>
 
         <label>Place Of Birth</label>
         <input id="placeOfBirth">
@@ -29,7 +31,73 @@
         <label>Home Address</label>
         <textarea id="homeAddress"></textarea>
 
-        <label>Job Title</label>
+        <h3>Travel Information</h3>
+
+        <label>First Entry Date</label>
+        <input
+            id="firstEntryDate"
+            type="date">
+
+        <label>Final Exit Date</label>
+        <input
+            id="finalExitDate"
+            type="date">
+
+        <label>
+            Travelling From Ireland
+        </label>
+
+        <select id="travellingFromIreland">
+            <option>No</option>
+            <option>Yes</option>
+        </select>
+
+        <label>
+            Re-entering UK
+        </label>
+
+        <select id="reEnteringUk">
+            <option>No</option>
+            <option>Yes</option>
+        </select>
+
+        <div id="travelNotesContainer">
+
+            <label>
+                Additional Travel Notes
+            </label>
+
+            <textarea
+                id="travelNotes"
+                rows="6"></textarea>
+
+        </div>
+
+        <h3>Engagement Information</h3>
+
+        <label>
+            Number Of UK Shows
+        </label>
+
+        <input
+            id="showCount"
+            type="number"
+            min="1">
+
+        <label>
+            Earnings
+        </label>
+
+        <input
+            id="earnings"
+            type="number"
+            min="0"
+            step="0.01">
+
+        <label>
+            Job Title
+        </label>
+
         <input id="jobTitle">
 
         <br><br>
@@ -59,6 +127,32 @@
         const token =
             params.get("token");
 
+        function toggleTravelNotes() {
+
+            const reEnteringUk =
+                document.getElementById(
+                    "reEnteringUk"
+                ).value;
+
+            const container =
+                document.getElementById(
+                    "travelNotesContainer"
+                );
+
+            if (reEnteringUk === "Yes") {
+
+                container.style.display =
+                    "block";
+
+            } else {
+
+                container.style.display =
+                    "none";
+
+            }
+
+        }
+
         async function loadMember() {
 
             const response =
@@ -67,77 +161,218 @@
                     memberId
                 );
 
+            if (!response.ok) {
+
+                document.body.innerHTML =
+                    "<h1>Member not found</h1>";
+
+                return;
+
+            }
+
             const member =
                 await response.json();
 
-            document.getElementById("fullName").value =
+            document.getElementById(
+                "fullName"
+            ).value =
                 member.fullName || "";
 
-            document.getElementById("nationality").value =
+            document.getElementById(
+                "nationality"
+            ).value =
                 member.nationality || "";
 
-            document.getElementById("placeOfBirth").value =
+            document.getElementById(
+                "placeOfBirth"
+            ).value =
                 member.placeOfBirth || "";
 
-            document.getElementById("countryOfBirth").value =
+            document.getElementById(
+                "countryOfBirth"
+            ).value =
                 member.countryOfBirth || "";
 
-            document.getElementById("homeAddress").value =
+            document.getElementById(
+                "homeAddress"
+            ).value =
                 member.homeAddress || "";
 
-            document.getElementById("jobTitle").value =
+            document.getElementById(
+                "firstEntryDate"
+            ).value =
+                member.firstEntryDate || "";
+
+            document.getElementById(
+                "finalExitDate"
+            ).value =
+                member.finalExitDate || "";
+
+            document.getElementById(
+                "travellingFromIreland"
+            ).value =
+                member.travellingFromIreland || "No";
+
+            document.getElementById(
+                "reEnteringUk"
+            ).value =
+                member.reEnteringUk || "No";
+
+            document.getElementById(
+                "travelNotes"
+            ).value =
+                member.travelNotes || "";
+
+            document.getElementById(
+                "showCount"
+            ).value =
+                member.showCount || "";
+
+            document.getElementById(
+                "earnings"
+            ).value =
+                member.earnings || "";
+
+            document.getElementById(
+                "jobTitle"
+            ).value =
                 member.jobTitle || "";
+
+            toggleTravelNotes();
+
         }
 
         document
-            .getElementById("memberForm")
+            .getElementById(
+                "reEnteringUk"
+            )
+            .addEventListener(
+                "change",
+                toggleTravelNotes
+            );
+
+        document
+            .getElementById(
+                "memberForm"
+            )
             .addEventListener(
                 "submit",
                 async e => {
 
                     e.preventDefault();
 
-                    await fetch(
-                        "/api/member/" +
-                        memberId,
-                        {
-                            method: "PUT",
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
-                            body: JSON.stringify({
-                                fullName:
-                                    document.getElementById("fullName").value,
+                    const payload = {
 
-                                nationality:
-                                    document.getElementById("nationality").value,
+                        fullName:
+                            document.getElementById(
+                                "fullName"
+                            ).value,
 
-                                placeOfBirth:
-                                    document.getElementById("placeOfBirth").value,
+                        nationality:
+                            document.getElementById(
+                                "nationality"
+                            ).value,
 
-                                countryOfBirth:
-                                    document.getElementById("countryOfBirth").value,
+                        placeOfBirth:
+                            document.getElementById(
+                                "placeOfBirth"
+                            ).value,
 
-                                homeAddress:
-                                    document.getElementById("homeAddress").value,
+                        countryOfBirth:
+                            document.getElementById(
+                                "countryOfBirth"
+                            ).value,
 
-                                jobTitle:
-                                    document.getElementById("jobTitle").value
-                            })
-                        }
+                        homeAddress:
+                            document.getElementById(
+                                "homeAddress"
+                            ).value,
+
+                        firstEntryDate:
+                            document.getElementById(
+                                "firstEntryDate"
+                            ).value,
+
+                        finalExitDate:
+                            document.getElementById(
+                                "finalExitDate"
+                            ).value,
+
+                        travellingFromIreland:
+                            document.getElementById(
+                                "travellingFromIreland"
+                            ).value,
+
+                        reEnteringUk:
+                            document.getElementById(
+                                "reEnteringUk"
+                            ).value,
+
+                        travelNotes:
+                            document.getElementById(
+                                "travelNotes"
+                            ).value,
+
+                        showCount:
+                            document.getElementById(
+                                "showCount"
+                            ).value,
+
+                        earnings:
+                            document.getElementById(
+                                "earnings"
+                            ).value,
+
+                        jobTitle:
+                            document.getElementById(
+                                "jobTitle"
+                            ).value
+
+                    };
+
+                    const response =
+                        await fetch(
+                            "/api/member/" +
+                            memberId,
+                            {
+                                method: "PUT",
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+                                body:
+                                    JSON.stringify(
+                                        payload
+                                    )
+                            }
+                        );
+
+                    if (!response.ok) {
+
+                        document.getElementById(
+                            "error"
+                        ).innerText =
+                            "Unable to save changes";
+
+                        return;
+
+                    }
+
+                    alert(
+                        "Member updated successfully"
                     );
-
-                    alert("Member updated");
 
                     window.location =
                         "/applicant.html?token=" +
                         token;
+
                 }
             );
 
         document
-            .getElementById("backButton")
+            .getElementById(
+                "backButton"
+            )
             .addEventListener(
                 "click",
                 () => {
@@ -145,6 +380,7 @@
                     window.location =
                         "/applicant.html?token=" +
                         token;
+
                 }
             );
 
