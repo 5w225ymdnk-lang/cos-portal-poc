@@ -215,7 +215,11 @@
             </label>
 
             <small>
-                Upload a clear image or PDF of the applicant's passport photo page.
+                Accepted formats:
+                PDF, JPG, JPEG, PNG
+
+                Maximum size:
+                5MB
             </small>
 
             <input
@@ -413,6 +417,25 @@
 
                         errorElement.innerText =
                             "Please provide the additional UK entry and exit dates.";
+
+                        return;
+                    }
+
+                    const passportFile =
+                        form.get("passport");
+
+                    if (!passportFile || passportFile.size === 0) {
+
+                        errorElement.innerText =
+                            "Passport upload is required";
+
+                        return;
+                    }
+
+                    if (passportFile.size > 5 * 1024 * 1024) {
+
+                        errorElement.innerText =
+                            "Passport file must be smaller than 5MB";
 
                         return;
                     }

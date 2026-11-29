@@ -99,7 +99,32 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ storage });
+const upload = multer({
+    storage,
+
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    },
+
+    fileFilter: (req, file, cb) => {
+
+        const allowedTypes = [
+            "application/pdf",
+            "image/jpeg",
+            "image/png"
+        ];
+
+        if (!allowedTypes.includes(file.mimetype)) {
+            return cb(
+                new Error(
+                    "Only PDF, JPG and PNG passport files are allowed."
+                )
+            );
+        }
+
+        cb(null, true);
+    }
+});
 
 /* ==========================
    APPLICATIONS
@@ -970,6 +995,32 @@ app.put(
 ========================== */
 
 const PORT = 3000;
+
+app.use((err, req, res, next) => {
+
+    if (err instanceof multer.MulterError) {
+
+        if (err.code === "LIMIT_FILE_SIZE") {
+
+            return res.status(400).json({
+                error: "Passport file must be smaller than 5MB."
+            });
+        }
+
+        return res.status(400).json({
+            error: err.message
+        });
+    }
+
+    if (err) {
+
+        return res.status(400).json({
+            error: err.message
+        });
+    }
+
+    next();
+});
 
 app.listen(PORT, () => {
 
