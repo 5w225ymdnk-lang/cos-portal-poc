@@ -102,6 +102,26 @@
 
         <br><br>
 
+        <br><br>
+
+        <a
+            id="passportLink"
+            target="_blank"
+            style="
+                display:none;
+                padding:10px 15px;
+                background:#0066cc;
+                color:white;
+                text-decoration:none;
+                border-radius:4px;
+                margin-right:10px;
+            "
+        >
+            View Uploaded Passport
+        </a>
+
+        <br><br>
+
         <button type="submit">
             Save Changes
         </button>
@@ -172,6 +192,22 @@
 
             const member =
                 await response.json();
+            
+            const passportLink =
+                document.getElementById(
+                    "passportLink"
+                );
+
+            if (member.passportFile) {
+
+                passportLink.href =
+                    "/uploads/" +
+                    member.passportFile;
+
+                passportLink.style.display =
+                    "inline-block";
+
+            }
 
             document.getElementById(
                 "fullName"

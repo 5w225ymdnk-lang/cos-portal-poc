@@ -23,6 +23,10 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
+app.use(
+    "/uploads",
+    express.static("uploads")
+);
 app.get("/", (req, res) => {
     res.redirect("/dashboard.html");
 });
