@@ -7,6 +7,20 @@ const crypto = require("crypto");
 const ADMIN_USERNAME = "admin";
 const ADMIN_PASSWORD = "admin";
 
+function success(data = {}) {
+    return {
+        success: true,
+        data
+    };
+}
+
+function failure(error) {
+    return {
+        success: false,
+        error
+    };
+}
+
 const app = express();
 
 app.use(
@@ -101,9 +115,9 @@ app.post("/api/application", (req, res) => {
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(contactEmail)) {
-        return res.status(400).json({
-            error: "Invalid email address"
-        });
+        return res.status(400).json(
+            failure("Invalid email address")
+        );
     }
 
     if (
@@ -111,9 +125,9 @@ app.post("/api/application", (req, res) => {
         Number(memberCount) < 1 ||
         Number(memberCount) > 500
     ) {
-        return res.status(400).json({
-            error: "Invalid member count"
-        });
+        return res.status(400).json(
+            failure("Invalid member count")
+        );
     }
 
     const applicationId =
@@ -158,10 +172,12 @@ app.post("/api/application", (req, res) => {
                     .json({ error: err.message });
             }
 
-            res.json({
-                applicationId,
-                accessToken
-            });
+            res.json(
+                success({
+                    applicationId,
+                    accessToken
+                })
+            );
 
         }
     );
@@ -205,16 +221,17 @@ app.post("/api/application/draft", (req, res) => {
         err => {
 
             if (err) {
-                return res.status(500).json({
-                    error: err.message
-                });
+                return res.status(500).json(
+                    failure(err.message)
+                );
             }
 
-            res.json({
-                success: true,
-                applicationId,
-                accessToken
-            });
+            res.json(
+                success({
+                    applicationId,
+                    accessToken
+                })
+            );
 
         }
     );
@@ -242,7 +259,9 @@ app.get(
                         });
                 }
 
-                res.json(row);
+                res.json(
+                    success(row)
+                );
 
             }
         );
@@ -264,18 +283,20 @@ app.get(
             (err, row) => {
 
                 if (err) {
-                    return res.status(500).json({
-                        error: err.message
-                    });
+                    return res.status(500).json(
+                        failure(err.message)
+                    );
                 }
 
                 if (!row) {
-                    return res.status(404).json({
-                        error: "Application not found"
-                    });
+                    return res.status(404).json(
+                        failure("Application not found")
+                    );
                 }
 
-                res.json(row);
+                res.json(
+                    success(row)
+                );
 
             }
         );
@@ -301,9 +322,9 @@ app.delete(
 
                 if (err) {
 
-                    return res.status(500).json({
-                        error: err.message
-                    });
+                    return res.status(500).json(
+                        failure(err.message)
+                    );
 
                 }
 
@@ -317,15 +338,15 @@ app.delete(
 
                         if (err) {
 
-                            return res.status(500).json({
-                                error: err.message
-                            });
+                            return res.status(500).json(
+                                failure(err.message)
+                            );
 
                         }
 
-                        res.json({
-                            success: true
-                        });
+                        res.json(
+                            success()
+                        );
 
                     }
                 );
@@ -346,30 +367,42 @@ app.post(
     (req, res) => {
 
         if (!req.body.fullName) {
-            return res.status(400).json({
-                error: "Full name is required"
-            });
+            return res.status(400).json(
+                failure("Full name is required")
+            );
         }
 
         if (!req.body.nationality) {
-            return res.status(400).json({
-                error: "Nationality is required"
-            });
+            return res.status(400).json(
+                failure("Nationality is required")
+            );
+        }
+
+        const earnings =
+            Number(req.body.earnings);
+
+        if (
+            isNaN(earnings) ||
+            earnings < 0
+        ) {
+            return res.status(400).json(
+                failure("Invalid earnings amount")
+            );
         }
 
         if (!req.file) {
-            return res.status(400).json({
-                error: "Passport upload is required"
-            });
+            return res.status(400).json(
+                failure("Passport upload is required")
+            );
         }
 
         if (
             req.body.reEnteringUk === "Yes" &&
             !req.body.travelNotes?.trim()
         ) {
-            return res.status(400).json({
-                error: "Additional travel dates are required"
-            });
+            return res.status(400).json(
+                failure("Additional travel dates are required")
+            );
         }
 
         db.run(
@@ -487,9 +520,9 @@ app.post(
 
                                 if (err || !application) {
 
-                                    return res.json({
-                                        success: true
-                                    });
+                                    return res.json(
+                                        success()
+                                    );
 
                                 }
 
@@ -516,18 +549,18 @@ app.post(
                                                 [req.body.applicationId],
                                                 () => {
 
-                                                    res.json({
-                                                        success: true
-                                                    });
+                                                    res.json(
+                                                        success()
+                                                    );
 
                                                 }
                                             );
 
                                         } else {
 
-                                            res.json({
-                                                success: true
-                                            });
+                                            res.json(
+                                                success()
+                                            );
 
                                         }
 
@@ -568,7 +601,9 @@ app.get(
                         });
                 }
 
-                res.json(rows);
+                res.json(
+                    success(rows)
+                );
 
             }
         );
@@ -597,7 +632,9 @@ app.get(
                         });
                 }
 
-                res.json(row);
+                res.json(
+                    success(row)
+                );
 
             }
         );
@@ -626,9 +663,9 @@ app.delete(
                         });
                 }
 
-                res.json({
-                    success: true
-                });
+                res.json(
+                    success()
+                );
 
             }
         );
@@ -650,9 +687,9 @@ app.post("/api/login", (req, res) => {
 
         req.session.isAdmin = true;
 
-        return res.json({
-            success: true
-        });
+        return res.json(
+            success()
+        );
 
     }
 
@@ -664,10 +701,12 @@ app.post("/api/login", (req, res) => {
 
 app.get("/api/auth/me", (req, res) => {
 
-    res.json({
-        authenticated:
-            !!req.session.isAdmin
-    });
+    res.json(
+        success({
+            authenticated:
+                !!req.session.isAdmin
+        })
+    );
 
 });
 
@@ -675,9 +714,9 @@ app.post("/api/logout", (req, res) => {
 
     req.session.destroy(() => {
 
-        res.json({
-            success: true
-        });
+        res.json(
+            success()
+        );
 
     });
 
@@ -696,9 +735,9 @@ function requireAdmin(
 
     if (!req.session.isAdmin) {
 
-        return res.status(401).json({
-            error: "Unauthorised"
-        });
+        return res.status(401).json(
+            failure("Unauthorised")
+        );
 
     }
 
@@ -841,15 +880,15 @@ app.put(
 
             if (err) {
 
-                return res.status(500).json({
-                    error: err.message
-                });
+                return res.status(500).json(
+                    failure(err.message)
+                );
 
             }
 
-            res.json({
-                success: true
-            });
+            res.json(
+                success()
+            );
 
         }
     );
@@ -875,15 +914,15 @@ app.put(
 
                 if (err) {
 
-                    return res.status(500).json({
-                        error: err.message
-                    });
+                    return res.status(500).json(
+                        failure(err.message)
+                    );
 
                 }
 
-                res.json({
-                    success: true
-                });
+                res.json(
+                    success()
+                );
 
             }
         );
@@ -903,21 +942,21 @@ app.use((err, req, res, next) => {
 
         if (err.code === "LIMIT_FILE_SIZE") {
 
-            return res.status(400).json({
-                error: "Passport file must be smaller than 5MB."
-            });
+            return res.status(400).json(
+                failure("Passport file must be smaller than 5MB.")
+            );
         }
 
-        return res.status(400).json({
-            error: err.message
-        });
+        return res.status(400).json(
+            failure(err.message)
+        );
     }
 
     if (err) {
 
-        return res.status(400).json({
-            error: err.message
-        });
+        return res.status(400).json(
+            failure(err.message)
+        );
     }
 
     next();

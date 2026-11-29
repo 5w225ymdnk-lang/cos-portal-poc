@@ -1,449 +1,209 @@
 # CoS Portal Roadmap
 
-## Vision
+## Current Status
 
-Create an internal CoS management platform that:
+### Sprint 1 ✅ Foundation
 
-- Collects all information required for Creative Worker visa applications
-- Allows applicants to self-submit information securely
-- Automatically validates submissions
-- Uses AI to verify passport data
-- Reduces manual data entry into the Home Office portal
-- Provides a complete audit trail
-- Supports operational processing from application creation through CoS issuance
-
----
-
-# Sprint 1 ✅ Foundation
-
-## Admin
-
+#### Admin
 - Admin dashboard
 - Application creation
 - Application search
 - Application deletion
 
-## Applications
-
+#### Applications
 - Application records
 - Application IDs
 - Application tracking
 
-## Members
-
+#### Members
 - Member CRUD
-- Progress calculation
+- Progress calculations
 
 ---
 
-# Sprint 2 ✅ Applicant Access
+### Sprint 2 ✅ Applicant Access
 
-## Security
-
+#### Security
 - Applicant access tokens
 - Private application links
 - Admin authentication
 
-## Applicant Experience
-
+#### Applicant Experience
 - Applicant dashboard
 - Member submission workflow
 - Progress tracking
-- Auto-submit
+- Auto-submit when application is complete
 
 ---
 
-# Sprint 3 ✅ Workflow Tracking
+### Sprint 3 ✅ Workflow Tracking
 
-## Statuses
-
+#### Statuses
 - Draft
 - In Progress
 - Submitted
 
-## Tracking
-
+#### Tracking
 - createdAt timestamps
 - updatedAt timestamps
 
-## Dashboard
-
+#### Dashboard
 - Member counts
 - Progress percentages
 
 ---
 
-# Sprint 4 - Validation & Data Quality (In Progress)
+### Sprint 4 🟡 Validation & Data Quality
 
-## Application Validation
-
+#### Application Validation
 - Required fields ✅
 - Email validation ✅
 - Member count validation ✅
-- Venue validation ⬜
 
-## Member Validation
-
-- Date validation ⬜
-- Earnings validation ⬜
-- Show count validation ⬜
+#### Member Validation
 - Travel validation ✅
+- Earnings validation ⬜
 
-## Upload Validation
-
-- PDF only ✅
-- JPG only ✅
-- PNG only ✅
+#### Upload Validation
+- PDF uploads ✅
+- JPG uploads ✅
+- PNG uploads ✅
+- MIME validation ✅
 - File size limits ✅
-- Malware-safe restrictions ⬜
 
-## Error Handling
-
-- Consistent API responses ⬜
+#### Error Handling
 - Human-readable error messages ✅
+- Consistent API responses ⬜
 
 ---
 
-# Sprint 5 - Expanded Applicant Data (Partially Complete)
+### Sprint 5 ⬜ Quality & Testing
 
-Additional fields required for Home Office processing.
+#### API Testing
+- Application creation tests
+- Member creation tests
+- Authentication tests
+- Status transition tests
 
-## Personal Data
+#### Unit Testing
+- Validation functions
+- Progress calculations
+- Status logic
 
-- Date of birth ✅
-- Gender ✅
-- Country of residence ✅
-- Country of citizenship ⬜
+#### Integration Testing
+- Application workflow
+- Applicant workflow
+- Dashboard workflow
 
-## Passport Data
+#### UI Testing
+- Login flow
+- Application creation
+- Applicant completion journey
+- Admin review journey
 
-- Passport number ✅
-- Issue date ✅
-- Expiry date ✅
-- Issuing country ✅
-- Issuing authority ⬜
-
-## Visa Data
-
-- Previous UK visas ⬜
-- Current immigration status ⬜
-- Visa refusals ⬜
-- Immigration history ⬜
-
-## Contact Data
-
-- Email ✅
-- Telephone number ✅
+#### CI
+- Automated test execution
+- Pull request checks
 
 ---
 
-# Sprint 6 - Applicant Recovery & Communication
+### Sprint 6 ⬜ Applicant Recovery & Communication
 
-## Applicant Recovery
-
-- Email recovery links
-- Resume incomplete applications
+#### Recovery
 - Application lookup by email
+- Resume applications
+- Recovery email links
 
-## Communication
-
-- Submission confirmations
-- Application update emails
+#### Communication
+- Submission confirmation emails
 - Reminder emails
+- Application update emails
 
 ---
 
-# Sprint 7 - Review Workflow
+### Sprint 7 🟡 Review Workflow
 
-## Status Flow
+#### Status Flow
+- Under Review ✅
+- Approved ✅
+- Closed ✅
+- Rejected ⬜
+- Amendments Required ⬜
 
-Draft  
-→ In Progress  
-→ Submitted  
-→ Under Review  
-→ Approved  
-→ Rejected
-
-## Admin Actions
-
-- Review
-- Approve
-- Reject
-- Request Amendments
-
-## Notes
-
+#### Admin Features
 - Internal notes
 - Review comments
 - Decision history
 
 ---
 
-# Sprint 8 - Document Centre
+### Sprint 8 🟡 Document Centre
 
-## Uploaded Documents
+#### Documents
+- Passport uploads ✅
+- Passport viewing ✅
+- Passport replacement ⬜
+- Supporting evidence ⬜
+- Additional documents ⬜
 
-- Passport
-- Supporting evidence
-- Additional documents
-
-## Admin Features
-
-- View documents
+#### Admin
 - Download documents
-- Document audit history
+- Audit history
 
 ---
 
-# Sprint 9 - AI Passport Processing
+### Sprint 9 ⬜ AI Passport Processing
 
-## Passport OCR
-
-Extract automatically:
-
+#### OCR Extraction
 - Passport number
-- Full name
-- Surname
-- Given names
-- Date of birth
-- Nationality
-- Gender
-- Passport issue date
-- Passport expiry date
-- Issuing authority
-- Issuing country
-
-## AI Verification
-
-Compare extraction against applicant submission.
-
-Flag:
-
-- Name mismatch
-- Nationality mismatch
-- Date mismatch
-- Passport mismatch
-
-## Verification Statuses
-
-- Pending
-- Verified
-- Review Required
-- Rejected
-
-## Dashboard Indicators
-
-- Passport verified badge
-- Manual review queue
-
----
-
-# Sprint 10 - Home Office Preparation
-
-## Submission View
-
-Generate a complete record showing:
-
-### Sponsor Information
-
-- Band
-- Venues
-- Contacts
-
-### Applicant Information
-
-- All personal data
-
-### Employment Information
-
-- Role
-- Earnings
-- Show counts
-
-### Travel Information
-
-- Entry dates
-- Exit dates
-- Re-entry requirements
-
-### Passport Information
-
-- OCR output
-- Uploaded passport
-
-## Submission Checklist
-
-- Missing fields
-- Missing passport
-- Validation errors
-- Review status
-
----
-
-# Sprint 11 - Exports
-
-## PDF Export
-
-- Complete applicant pack
-
-## Excel Export
-
-- Batch processing workbook
-
-## CSV Export
-
-- Reporting exports
-
----
-
-# Sprint 12 - Dashboard Enhancements
-
-## Search
-
 - Name
-- Band
-- Email
-- Application ID
+- Nationality
+- Date of birth
+- Gender
+- Issue date
+- Expiry date
+- Issuing country
+- Issuing authority
 
-## Filtering
+#### Verification
+- Compare applicant data
+- Flag mismatches
+- Verification statuses
 
-- Status
-- Date
-- Band
-
-## Sorting
-
-- Created date
-- Updated date
-- Status
-
-## Metrics
-
-- Open applications
-- Submitted applications
-- Approved applications
-- Rejected applications
+#### Dashboard
+- Verification badges
+- Review queue
 
 ---
 
-# Sprint 13 - Security Hardening
+### Sprint 10 ⬜ Security Hardening
 
-## Credentials
-
+#### Credentials
 - Environment variables
 - Secure secrets
 - Remove hard-coded admin credentials
 
-## Access Control
-
+#### Authentication
+- Password hashing
 - Session hardening
-- Token protection
+
+#### Authorisation
 - Role-based permissions
 
-## Upload Security
-
-- File validation
-- Mime validation
+#### Upload Security
 - Virus scanning
+- Secure document storage
 
 ---
 
-# Sprint 14 - API Hardening
+### Sprint 11+ Future Enhancements
 
-## Reliability
-
-- Rate limiting
-- Structured logging
-- Request tracing
-
-## Error Handling
-
-- Centralised errors
-- Better diagnostics
-
----
-
-# Sprint 15 - Testing
-
-## Unit Tests
-
-- Validators
-- Status transitions
-- Passport processing
-
-## Integration Tests
-
-- API endpoints
-- Authentication
-- Application workflow
-
-## End-to-End Tests
-
-Application Creation  
-→ Applicant Completion  
-→ Passport Verification  
-→ Review  
-→ Approval
-
----
-
-# Sprint 16 - Production Readiness
-
-## Infrastructure
-
-- HTTPS
-- Reverse proxy
-- Backups
-
-## Monitoring
-
-- Application logs
-- Error reporting
-
-## Deployment
-
-- Automated deployment
-- Environment configuration
-
----
-
-# Future Enhancements
-
-## AI Assistant
-
-Allow admins to ask:
-
-- "Which applications are missing passports?"
-- "Which applications have travel issues?"
-- "Show applications ready for submission."
-
-## Home Office Integration
-
-If APIs become available:
-
-- Direct submission support
-- Status synchronisation
-
-## Venue Management
-
-- Venue database
-- Venue history
-- Repeat venue detection
-
-## Sponsor Management
-
-- Multiple sponsors
-- Multiple organisations
-
-## Reporting Suite
-
-- Processing times
-- Application volumes
-- Approval rates
-
-## Multi-User Support
-
-- Case workers
-- Managers
-- Auditors
-- Role-based permissions
+- PDF export
+- Excel export
+- CSV export
+- Home Office preparation workflow
+- Venue management
+- Sponsor management
+- Reporting
+- Multi-user support
+- AWS migration
