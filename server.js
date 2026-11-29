@@ -31,60 +31,6 @@ app.get("/", (req, res) => {
     res.redirect("/dashboard.html");
 });
 
-db.serialize(() => {
-
-    db.run(`
-        CREATE TABLE IF NOT EXISTS applications (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            applicationId TEXT UNIQUE,
-            accessToken TEXT UNIQUE,
-            bandName TEXT,
-            contactName TEXT,
-            contactEmail TEXT,
-            memberCount INTEGER,
-            venueList TEXT,
-            draft INTEGER DEFAULT 0,
-            status TEXT DEFAULT 'Draft',
-            createdAt TEXT
-        )
-    `);
-
-    db.run(`
-        CREATE TABLE IF NOT EXISTS members (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-            applicationId TEXT,
-
-            fullName TEXT,
-            nationality TEXT,
-            placeOfBirth TEXT,
-            countryOfBirth TEXT,
-            homeAddress TEXT,
-
-            firstEntryDate TEXT,
-            finalExitDate TEXT,
-
-            showCount INTEGER,
-            earnings REAL,
-            jobTitle TEXT,
-
-            travellingFromIreland TEXT,
-            reEnteringUk TEXT,
-
-            travelNotes TEXT,
-
-            passportNumber TEXT,
-            passportExpiry TEXT,
-
-            passportFile TEXT,
-
-            createdAt TEXT,
-            updatedAt TEXT
-        )
-    `);
-
-});
-
 /* ==========================
    FILE UPLOADS
 ========================== */
@@ -469,7 +415,7 @@ app.post(
                 updatedAt
             )
             VALUES
-            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             `,
             [
                 req.body.applicationId,
@@ -661,6 +607,7 @@ app.get(
 
 app.delete(
     "/api/member/:id",
+    requireAdmin,
     (req, res) => {
 
         db.run(
@@ -832,52 +779,6 @@ app.get(
 
                     }
                 );
-
-            }
-        );
-
-    }
-);
-
-app.post(
-    "/api/recover",
-    async (req, res) => {
-
-        const email =
-            req.body.email;
-
-        db.all(
-            `
-            SELECT *
-            FROM applications
-            WHERE contactEmail = ?
-            `,
-            [email],
-            async (err, rows) => {
-
-                if (err) {
-
-                    return res
-                        .status(500)
-                        .json({
-                            error: err.message
-                        });
-
-                }
-
-                if (!rows.length) {
-
-                    return res.json({
-                        success: true
-                    });
-
-                }
-
-                const links =
-                    rows.map(
-                        app =>
-                            `http://localhost:3000/application.html?token=${app.accessToken}`
-                    ).join("\n");
 
             }
         );
