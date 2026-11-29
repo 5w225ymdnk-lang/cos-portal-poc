@@ -1,6 +1,6 @@
 const path = require("path");
 const express = require("express");
-const sqlite3 = require("sqlite3").verbose();
+const db = require("./db");
 const multer = require("multer");
 const session = require("express-session");
 const crypto = require("crypto");
@@ -30,8 +30,6 @@ app.use(
 app.get("/", (req, res) => {
     res.redirect("/dashboard.html");
 });
-
-const db = new sqlite3.Database("database.db");
 
 db.serialize(() => {
 
