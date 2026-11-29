@@ -73,38 +73,129 @@ Create an internal CoS management platform that:
 
 ---
 
-# Sprint 4 - Validation & Data Quality
+# Sprint 4 - Validation & Data Quality (In Progress)
 
 ## Application Validation
 
-- Required fields
-- Email validation
-- Member count validation
-- Venue validation
+- Required fields ✅
+- Email validation ✅
+- Member count validation ✅
+- Venue validation ⬜
 
 ## Member Validation
 
-- Date validation
-- Earnings validation
-- Show count validation
-- Travel validation
+- Date validation ⬜
+- Earnings validation ⬜
+- Show count validation ⬜
+- Travel validation ✅
 
 ## Upload Validation
 
-- PDF only
-- JPG only
-- PNG only
-- File size limits
-- Malware-safe restrictions
+- PDF only ✅
+- JPG only ✅
+- PNG only ✅
+- File size limits ✅
+- Malware-safe restrictions ⬜
 
 ## Error Handling
 
-- Consistent API responses
-- Human-readable error messages
+- Consistent API responses ⬜
+- Human-readable error messages ✅
 
 ---
 
-# Sprint 5 - AI Passport Processing
+# Sprint 5 - Expanded Applicant Data (Partially Complete)
+
+Additional fields required for Home Office processing.
+
+## Personal Data
+
+- Date of birth ✅
+- Gender ✅
+- Country of residence ✅
+- Country of citizenship ⬜
+
+## Passport Data
+
+- Passport number ✅
+- Issue date ✅
+- Expiry date ✅
+- Issuing country ✅
+- Issuing authority ⬜
+
+## Visa Data
+
+- Previous UK visas ⬜
+- Current immigration status ⬜
+- Visa refusals ⬜
+- Immigration history ⬜
+
+## Contact Data
+
+- Email ✅
+- Telephone number ✅
+
+---
+
+# Sprint 6 - Applicant Recovery & Communication
+
+## Applicant Recovery
+
+- Email recovery links
+- Resume incomplete applications
+- Application lookup by email
+
+## Communication
+
+- Submission confirmations
+- Application update emails
+- Reminder emails
+
+---
+
+# Sprint 7 - Review Workflow
+
+## Status Flow
+
+Draft  
+→ In Progress  
+→ Submitted  
+→ Under Review  
+→ Approved  
+→ Rejected
+
+## Admin Actions
+
+- Review
+- Approve
+- Reject
+- Request Amendments
+
+## Notes
+
+- Internal notes
+- Review comments
+- Decision history
+
+---
+
+# Sprint 8 - Document Centre
+
+## Uploaded Documents
+
+- Passport
+- Supporting evidence
+- Additional documents
+
+## Admin Features
+
+- View documents
+- Download documents
+- Document audit history
+
+---
+
+# Sprint 9 - AI Passport Processing
 
 ## Passport OCR
 
@@ -147,81 +238,7 @@ Flag:
 
 ---
 
-# Sprint 6 - Expanded Applicant Data
-
-Additional fields required for Home Office processing.
-
-## Personal Data
-
-- Date of birth
-- Gender
-- Country of residence
-- Country of citizenship
-
-## Passport Data
-
-- Issue date
-- Expiry date
-- Issuing authority
-- Issuing country
-
-## Visa Data
-
-- Previous UK visas
-- Current immigration status
-- Visa refusals
-- Immigration history
-
-## Contact Data
-
-- Email
-- Telephone number
-
----
-
-# Sprint 7 - Review Workflow
-
-## Status Flow
-
-Draft
-→ In Progress
-→ Submitted
-→ Under Review
-→ Approved
-→ Rejected
-
-## Admin Actions
-
-- Review
-- Approve
-- Reject
-- Request Amendments
-
-## Notes
-
-- Internal notes
-- Review comments
-- Decision history
-
----
-
-# Sprint 8 - Document Centre
-
-## Uploaded Documents
-
-- Passport
-- Supporting evidence
-- Additional documents
-
-## Admin Features
-
-- View documents
-- Download documents
-- Document audit history
-
----
-
-# Sprint 9 - Home Office Preparation
+# Sprint 10 - Home Office Preparation
 
 ## Submission View
 
@@ -263,23 +280,23 @@ Generate a complete record showing:
 
 ---
 
-# Sprint 10 - Exports
+# Sprint 11 - Exports
 
 ## PDF Export
 
-Complete applicant pack.
+- Complete applicant pack
 
 ## Excel Export
 
-Batch processing workbook.
+- Batch processing workbook
 
 ## CSV Export
 
-Reporting exports.
+- Reporting exports
 
 ---
 
-# Sprint 11 - Dashboard Enhancements
+# Sprint 12 - Dashboard Enhancements
 
 ## Search
 
@@ -309,17 +326,19 @@ Reporting exports.
 
 ---
 
-# Sprint 12 - Security
+# Sprint 13 - Security Hardening
 
 ## Credentials
 
 - Environment variables
 - Secure secrets
+- Remove hard-coded admin credentials
 
 ## Access Control
 
 - Session hardening
 - Token protection
+- Role-based permissions
 
 ## Upload Security
 
@@ -329,7 +348,7 @@ Reporting exports.
 
 ---
 
-# Sprint 13 - API Hardening
+# Sprint 14 - API Hardening
 
 ## Reliability
 
@@ -344,7 +363,7 @@ Reporting exports.
 
 ---
 
-# Sprint 14 - Testing
+# Sprint 15 - Testing
 
 ## Unit Tests
 
@@ -360,15 +379,15 @@ Reporting exports.
 
 ## End-to-End Tests
 
-Application Creation
-→ Applicant Completion
-→ Passport Verification
-→ Review
+Application Creation  
+→ Applicant Completion  
+→ Passport Verification  
+→ Review  
 → Approval
 
 ---
 
-# Sprint 15 - Production Readiness
+# Sprint 16 - Production Readiness
 
 ## Infrastructure
 
