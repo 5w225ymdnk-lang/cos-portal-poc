@@ -87,3 +87,41 @@ test("application auto-submits when member target reached", async () => {
     .toBe("Submitted");
 
 });
+
+test("admin can manually update status", async () => {
+
+    const agent = request.agent(app);
+
+    await agent
+        .post("/api/login")
+        .send({
+            username: "admin",
+            password: "admin"
+        });
+
+    const applicationResponse = await agent
+        .post("/api/application")
+        .send({
+            bandName: "Test Band",
+            contactName: "John Smith",
+            contactEmail: "john@test.com",
+            memberCount: 2,
+            venueList: "London"
+        });
+
+    const applicationId =
+        applicationResponse.body.data.applicationId;
+
+    const updateResponse = await agent
+        .put(`/api/application/${applicationId}/status`)
+        .send({
+            status: "Closed"
+        });
+
+    expect(updateResponse.statusCode)
+        .toBe(200);
+
+    expect(updateResponse.body.success)
+        .toBe(true);
+
+});

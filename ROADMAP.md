@@ -92,7 +92,7 @@
 - Member creation tests ✅
 - Member validation tests ✅
 - Authentication tests ✅
-- Status update tests 🚧
+- Status update tests ✅
 
 ### Unit Testing
 - Validation helpers ⬜
