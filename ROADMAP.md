@@ -5,51 +5,51 @@
 ### Sprint 1 ✅ Foundation
 
 #### Admin
-- Admin dashboard
-- Application creation
-- Application search
-- Application deletion
+- Admin dashboard ✅
+- Application creation ✅
+- Application search ✅
+- Application deletion ✅
 
 #### Applications
-- Application records
-- Application IDs
-- Application tracking
+- Application records ✅
+- Application IDs ✅
+- Application tracking ✅
 
 #### Members
-- Member CRUD
-- Progress calculations
+- Member CRUD ✅
+- Progress calculations ✅
 
 ---
 
 ### Sprint 2 ✅ Applicant Access
 
 #### Security
-- Applicant access tokens
-- Private application links
-- Admin authentication
+- Applicant access tokens ✅
+- Private application links ✅
+- Admin authentication ✅
 
 #### Applicant Experience
-- Applicant dashboard
-- Member submission workflow
-- Progress tracking
-- Auto-submit when application is complete
+- Applicant dashboard ✅
+- Member submission workflow ✅
+- Progress tracking ✅
+- Auto-submit when application is complete ✅
 
 ---
 
 ### Sprint 3 ✅ Workflow Tracking
 
 #### Statuses
-- Draft
-- In Progress
-- Submitted
+- Draft ✅
+- In Progress ✅
+- Submitted ✅
 
 #### Tracking
-- createdAt timestamps
-- updatedAt timestamps
+- createdAt timestamps ✅
+- updatedAt timestamps ✅
 
 #### Dashboard
-- Member counts
-- Progress percentages
+- Member counts ✅
+- Progress percentages ✅
 
 ---
 
@@ -76,33 +76,19 @@
 - Consistent API responses ✅
 
 #### Frontend Compatibility
-- Applicant dashboard updated for API contract ✅
-- Application form updated for API contract ✅
-- Member edit page updated for API contract ✅
-- Dashboard updated for API contract ✅
-- Authentication updated for API contract ✅
+- Applicant dashboard updated ✅
+- Application form updated ✅
+- Member edit page updated ✅
+- Dashboard updated ✅
+- Authentication updated ✅
 
 ---
 
-# Sprint 5 🚧 Quality & Testing (Current Sprint)
-
-## API Testing
-- Application creation tests ✅
-- Draft creation tests ✅
-- Member creation tests ✅
-- Member validation tests ✅
-- Authentication tests ✅
-- Status update tests ✅
+# Sprint 5 ✅ Quality & Testing
 
 ## Unit Testing
-
-### Validation Helpers
-- Application validation extracted from route handlers ✅
-- Validation module created ✅
-- Application validation unit tests ✅
-
-### Remaining Unit Tests
-- Member validation helpers ✅
+- Application validation ✅
+- Member validation ✅
 - Progress calculations ✅
 - Status transition logic ✅
 - API response helpers ✅
@@ -113,126 +99,124 @@
 - Dashboard workflow ✅
 - Authentication workflow ✅
 
-## UI Testing
-- Login flow ⬜
-- Application creation ⬜
-- Applicant dashboard ⬜
-- Member editing ⬜
-- Status management ⬜
-
-## CI / Automation
-- Test runner configured ✅
-- Automated test execution ⬜
-- Pull request validation ⬜
-
 ## Testing Infrastructure
 - Jest configured ✅
 - Supertest configured ✅
-- Express app export for testing ✅
 - Test database isolation ✅
-- Test fixtures created ✅
-- Database schema drift identified and resolved ✅
 - Upload isolation ✅
 
----
-
-## Sprint 6 ⬜ Applicant Recovery & Communication
-
-### Recovery
-- Application lookup by email
-- Resume applications
-- Recovery email links
-
-### Communication
-- Submission confirmation emails
-- Reminder emails
-- Application update emails
+## CI / Automation
+- Automated test execution ✅
+- GitHub Actions CI ✅
 
 ---
 
-## Sprint 7 🟡 Review Workflow
+# Sprint 6 🚧 End-to-End Testing & UX
 
-### Status Flow
+## Playwright
+- Playwright setup ⬜
+- Login smoke test ⬜
+- Application creation test ⬜
+- Applicant submission test ⬜
+- Dashboard test ⬜
+
+## UI Improvements
+- Better error display ⬜
+- Loading indicators ⬜
+- Empty state improvements ⬜
+- Dashboard polish ⬜
+- Mobile responsiveness review ⬜
+
+---
+
+# Sprint 7 🚧 AI Passport Processing
+
+## OCR Extraction
+- Passport number ⬜
+- Name ⬜
+- Nationality ⬜
+- Date of birth ⬜
+- Gender ⬜
+- Issue date ⬜
+- Expiry date ⬜
+- Issuing country ⬜
+
+## AI Integration
+- Passport analysis endpoint ⬜
+- OpenAI integration ⬜
+- Structured JSON extraction ⬜
+- Error handling ⬜
+
+## Member Autofill
+- Populate member form from OCR ⬜
+- Confidence scoring ⬜
+- Manual review workflow ⬜
+
+---
+
+# Sprint 8 🚧 Review Workflow
+
+## Status Flow
 - Under Review ✅
 - Approved ✅
 - Closed ✅
 - Rejected ⬜
 - Amendments Required ⬜
 
-### Review Features
+## Review Features
 - Internal notes ⬜
 - Review comments ⬜
 - Decision history ⬜
+- Review audit trail ⬜
 
 ---
 
-## Sprint 8 🟡 Document Centre
+# Sprint 9 🚧 Document Centre
 
-### Documents
+## Documents
 - Passport uploads ✅
 - Passport viewing ✅
 - Passport replacement ⬜
-- Supporting evidence ⬜
+- Supporting evidence uploads ⬜
 - Additional documents ⬜
 
-### Admin
+## Admin
 - Download documents ⬜
 - Audit history ⬜
 
 ---
 
-## Sprint 9 ⬜ AI Passport Processing
+# Sprint 10 🚧 Security Hardening
 
-### OCR Extraction
-- Passport number
-- Name
-- Nationality
-- Date of birth
-- Gender
-- Issue date
-- Expiry date
-- Issuing country
-- Issuing authority
+## Credentials
+- Environment variables ⬜
+- Remove hard-coded admin credentials ⬜
 
-### Verification
-- Compare applicant data
-- Flag mismatches
-- Verification statuses
+## Authentication
+- Password hashing ⬜
+- Session hardening ⬜
 
-### Dashboard
-- Verification badges
-- Review queue
+## Authorisation
+- Role-based permissions ⬜
+
+## Upload Security
+- Virus scanning ⬜
+- Secure document storage ⬜
 
 ---
 
-## Sprint 10 ⬜ Security Hardening
+# Future Enhancements
 
-### Credentials
-- Environment variables
-- Secure secrets
-- Remove hard-coded admin credentials
-
-### Authentication
-- Password hashing
-- Session hardening
-
-### Authorisation
-- Role-based permissions
-
-### Upload Security
-- Virus scanning
-- Secure document storage
-
----
-
-## Future Enhancements
-
+## Reporting
 - PDF export
 - Excel export
 - CSV export
+
+## Operations
 - Home Office preparation workflow
 - Venue management
 - Sponsor management
-- Reporting
+
+## Platform
 - Multi-user support
 - AWS migration
