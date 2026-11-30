@@ -108,10 +108,10 @@
 - API response helpers ✅
 
 ## Integration Testing
-- Application creation workflow ⬜
-- Applicant submission workflow ⬜
-- Dashboard workflow ⬜
-- Authentication workflow ⬜
+- Application creation workflow ✅
+- Applicant submission workflow ✅
+- Dashboard workflow ✅
+- Authentication workflow ✅
 
 ## UI Testing
 - Login flow ⬜
@@ -133,26 +133,6 @@
 - Test fixtures created ✅
 - Database schema drift identified and resolved ✅
 - Upload isolation ⬜
-
----
-
-## Next Sprint 5 Task
-
-### Progress Calculation Tests
-
-Extract:
-
-```js
-const progress =
-    Math.min(
-        100,
-        Math.round(
-            (
-                members.length /
-                application.memberCount
-            ) * 100
-        )
-    );
 
 ---
 
