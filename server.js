@@ -7,6 +7,10 @@ const crypto = require("crypto");
 const ADMIN_USERNAME = "admin";
 const ADMIN_PASSWORD = "admin";
 
+const {
+    validateApplication
+} = require("./utils/validation");
+
 function success(data = {}) {
     return {
         success: true,
@@ -100,34 +104,13 @@ app.post("/api/application", (req, res) => {
         venueList
     } = req.body;
 
-    if (
-        !bandName ||
-        !contactName ||
-        !contactEmail ||
-        !venueList
-    ) {
-        return res.status(400).json({
-            error: "All fields are required"
-        });
-    }
+    const validationError =
+        validateApplication(req.body);
 
-    const emailRegex =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(contactEmail)) {
-        return res.status(400).json(
-            failure("Invalid email address")
-        );
-    }
-
-    if (
-        isNaN(memberCount) ||
-        Number(memberCount) < 1 ||
-        Number(memberCount) > 500
-    ) {
-        return res.status(400).json(
-            failure("Invalid member count")
-        );
+    if (validationError) {
+        return res
+            .status(400)
+            .json(failure(validationError));
     }
 
     const applicationId =

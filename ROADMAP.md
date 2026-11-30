@@ -84,9 +84,9 @@
 
 ---
 
-## Sprint 5 🚧 Quality & Testing (Current Sprint)
+# Sprint 5 🚧 Quality & Testing (Current Sprint)
 
-### API Testing
+## API Testing
 - Application creation tests ✅
 - Draft creation tests ✅
 - Member creation tests ✅
@@ -94,31 +94,38 @@
 - Authentication tests ✅
 - Status update tests ✅
 
-### Unit Testing
-- Validation helpers ⬜
+## Unit Testing
+
+### Validation Helpers
+- Application validation extracted from route handlers ✅
+- Validation module created ✅
+- Application validation unit tests ✅
+
+### Remaining Unit Tests
+- Member validation helpers ⬜
 - Progress calculations ⬜
 - Status transition logic ⬜
 - API response helpers ⬜
 
-### Integration Testing
+## Integration Testing
 - Application creation workflow ⬜
 - Applicant submission workflow ⬜
 - Dashboard workflow ⬜
 - Authentication workflow ⬜
 
-### UI Testing
+## UI Testing
 - Login flow ⬜
 - Application creation ⬜
 - Applicant dashboard ⬜
 - Member editing ⬜
 - Status management ⬜
 
-### CI / Automation
+## CI / Automation
 - Test runner configured ✅
 - Automated test execution ⬜
 - Pull request validation ⬜
 
-### Testing Infrastructure
+## Testing Infrastructure
 - Jest configured ✅
 - Supertest configured ✅
 - Express app export for testing ✅
@@ -126,6 +133,26 @@
 - Test fixtures created ✅
 - Database schema drift identified and resolved ✅
 - Upload isolation ⬜
+
+---
+
+## Next Sprint 5 Task
+
+### Progress Calculation Tests
+
+Extract:
+
+```js
+const progress =
+    Math.min(
+        100,
+        Math.round(
+            (
+                members.length /
+                application.memberCount
+            ) * 100
+        )
+    );
 
 ---
 
