@@ -68,6 +68,8 @@ db.serialize(() => {
             passportExpiry TEXT,
             issuingCountry TEXT,
 
+            passportScannedAt TEXT,
+
             passportFile TEXT,
 
             passportVerified INTEGER DEFAULT 0,
@@ -77,6 +79,11 @@ db.serialize(() => {
             updatedAt TEXT
         )
     `);
+
+    db.run(
+    `ALTER TABLE members ADD COLUMN passportScannedAt TEXT`,
+    () => {}
+    );
 
 });
 

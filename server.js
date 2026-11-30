@@ -8,6 +8,8 @@ const ADMIN_USERNAME = "admin";
 const ADMIN_PASSWORD = "admin";
 require("dotenv").config();
 const passportRoutes = require("./routes/passport");
+const fs = require("fs");
+const { analysePassport } = require("./utils/passport-ai");
 
 const {
     validateApplication
@@ -691,6 +693,156 @@ app.post("/api/logout", (req, res) => {
     });
 
 });
+
+app.post(
+    "/api/member/:id/scan-passport",
+    async (req, res) => {
+
+        try {
+
+            db.get(
+                `
+                SELECT *
+                FROM members
+                WHERE id = ?
+                `,
+                [req.params.id],
+                async (err, member) => {
+
+                    if (err) {
+                        return res.status(500).json(
+                            failure(err.message)
+                        );
+                    }
+
+                    if (!member) {
+                        return res.status(404).json(
+                            failure("Member not found")
+                        );
+                    }
+
+                    if (!member.passportFile) {
+                        return res.status(400).json(
+                            failure(
+                                "No passport has been uploaded for this member"
+                            )
+                        );
+                    }
+
+                    const uploadDirectory =
+                        process.env.NODE_ENV === "test"
+                            ? "test-uploads"
+                            : "uploads";
+
+                    const passportPath =
+                        path.join(
+                            __dirname,
+                            uploadDirectory,
+                            member.passportFile
+                        );
+
+                    if (!fs.existsSync(passportPath)) {
+                        return res.status(404).json(
+                            failure(
+                                "Passport file does not exist"
+                            )
+                        );
+                    }
+
+                    const imageBuffer =
+                        fs.readFileSync(passportPath);
+
+                    const result =
+                        await analysePassport(
+                            imageBuffer
+                        );
+
+                    const cleaned =
+                        result
+                            .replace("```json", "")
+                            .replace("```", "")
+                            .trim();
+
+                    const passportData =
+                        JSON.parse(cleaned);
+
+                    db.run(
+                        `
+                        UPDATE members
+                        SET
+                            passportNumber = ?,
+                            nationality = ?,
+                            dateOfBirth = ?,
+                            gender = ?,
+                            passportIssueDate = ?,
+                            passportExpiry = ?,
+                            issuingCountry = ?,
+                            passportScannedAt = ?,
+                            updatedAt = ?
+                        WHERE id = ?
+                        `,
+                        [
+                            passportData.passportNumber || null,
+                            passportData.nationality || null,
+                            passportData.dateOfBirth || null,
+                            passportData.gender || null,
+                            passportData.issueDate || null,
+                            passportData.expiryDate || null,
+                            passportData.issuingCountry || null,
+
+                            new Date().toISOString(),
+                            new Date().toISOString(),
+
+                            member.id
+                        ],
+                        err => {
+
+                            if (err) {
+                                return res.status(500).json(
+                                    failure(err.message)
+                                );
+                            }
+
+                            db.get(
+                                `
+                                SELECT *
+                                FROM members
+                                WHERE id = ?
+                                `,
+                                [member.id],
+                                (err, updatedMember) => {
+
+                                    if (err) {
+                                        return res.status(500).json(
+                                            failure(err.message)
+                                        );
+                                    }
+
+                                    res.json(
+                                        success(updatedMember)
+                                    );
+
+                                }
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+        } catch (error) {
+
+            console.error(error);
+
+            res.status(500).json(
+                failure("Passport scan failed")
+            );
+
+        }
+
+    }
+);
 
 
 /* ==========================

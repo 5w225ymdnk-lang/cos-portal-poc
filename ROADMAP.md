@@ -112,7 +112,7 @@
 
 ---
 
-# Sprint 6 🚧 AI Passport Processing
+# Sprint 6 🚧 AI Passport Processing (Current Sprint)
 
 ## Phase 1 - Passport Analysis API ✅
 
@@ -137,41 +137,80 @@
 - Structured JSON response ✅
 - Error handling ✅
 
-### Testing
-- Passport analysis endpoint tests ✅ Manual
+### Verification
+- Real passport successfully analysed ✅
 - OpenAI integration verified ✅
-- Real passport extraction verified ✅
-- Mock OpenAI responses ⬜
 
 ---
 
-## Phase 2 - Member Autofill (Current Phase)
+## Phase 2 - Smart Member Creation 🚧
 
-### Database
-- Passport number field ⬜
-- Nationality field ⬜
-- Date of birth field ⬜
-- Gender field ⬜
-- Passport issue date field ⬜
-- Passport expiry date field ⬜
-- Passport issuing country field ⬜
-- Last passport scan timestamp ⬜
+### New Workflow
 
-### Member Creation Improvements
-- Scan passport button ⬜
-- Analyse passport from member page ⬜
-- Auto-populate member form ⬜
-- Preview extracted data ⬜
-- Edit extracted values before save ⬜
+```text
+Create Member
+        ↓
+Upload Passport
+        ↓
+Automatic AI Scan
+        ↓
+Identity Details Auto-Populated
+        ↓
+User Reviews / Edits
+        ↓
+User Completes Travel Information
+        ↓
+User Completes Engagement Information
+        ↓
+Save Member
+```
+
+### Passport Identity Autofill
+
+#### Auto-populated from Passport
+- Full name ⬜
+- Nationality ⬜
+- Date of birth ⬜
+- Gender ⬜
+- Passport number ⬜
+- Passport issue date ⬜
+- Passport expiry date ⬜
+- Issuing country ⬜
+- Place of birth (where available) ⬜
+- Country of birth (where available) ⬜
+
+#### Editable After Scan
+- Full name ⬜
+- Nationality ⬜
+- Date of birth ⬜
+- Gender ⬜
+- Passport details ⬜
+
+### Member Data (Always User Entered)
+
+#### Home Address
+- Home address ⬜
+
+#### Travel Information
+- First entry date ⬜
+- Final exit date ⬜
+- Travelling from Ireland ⬜
+- Re-entering UK ⬜
+- Travel notes ⬜
+
+#### Engagement Information
+- Job title ⬜
+- Number of UK shows ⬜
+- Earnings ⬜
 
 ### AI Metadata
-- Confidence score ⬜
+- passportScannedAt timestamp ⬜
+- Passport scan status ⬜
 - Extraction success/failure status ⬜
-- Last passport scan timestamp ⬜
 
 ---
 
-## Phase 3 - Verification
+## Phase 3 - Passport Verification
 
 ### Comparison Engine
 - Passport vs member comparison ⬜
@@ -215,6 +254,7 @@
 - Login smoke test ⬜
 - Application creation test ⬜
 - Applicant submission test ⬜
+- Passport AI workflow test ⬜
 - Dashboard test ⬜
 
 ## UI Improvements
@@ -261,7 +301,7 @@
 # Sprint 10 🚧 Security Hardening
 
 ## Credentials
-- Environment variables ⬜
+- Environment variables ✅
 - Remove hard-coded admin credentials ⬜
 
 ## Authentication
@@ -297,35 +337,35 @@
 
 # Immediate Next Task
 
-## AI Passport Processing Phase 1
+## Sprint 6 Phase 2
 
 ### Goal
-Upload a passport image and receive structured JSON extracted by OpenAI Vision.
 
-### Target Endpoint
+Implement automatic passport scanning during member creation.
 
-POST /api/passport/analyse
+### Target Workflow
 
-### Expected Response
-
-```json
-{
-  "success": true,
-  "data": {
-    "passportNumber": "123456789",
-    "fullName": "JOHN SMITH",
-    "nationality": "GBR",
-    "dateOfBirth": "1990-01-01",
-    "gender": "M",
-    "issueDate": "2020-01-01",
-    "expiryDate": "2030-01-01",
-    "issuingCountry": "United Kingdom"
-  }
-}
+```text
+Upload Passport
+       ↓
+AI Scan
+       ↓
+Populate Identity Fields
+       ↓
+User Reviews Data
+       ↓
+User Completes Travel Information
+       ↓
+User Completes Engagement Information
+       ↓
+Save Member
 ```
 
-### Notes
-- No database changes yet.
-- No UI changes yet.
-- Prove extraction works first.
-- Autofill workflow comes afterwards.
+### Success Criteria
+
+- Passport uploads trigger AI analysis automatically.
+- Identity fields are completed automatically.
+- User can amend extracted values.
+- Travel information remains mandatory.
+- Engagement information remains mandatory.
+- Member record is saved with both AI and user-supplied data.
