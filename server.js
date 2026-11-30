@@ -11,6 +11,10 @@ const {
     validateApplication
 } = require("./utils/validation");
 
+const {
+    validateMember
+} = require("./utils/memberValidation");
+
 function success(data = {}) {
     return {
         success: true,
@@ -349,43 +353,18 @@ app.post(
     upload.single("passport"),
     (req, res) => {
 
-        if (!req.body.fullName) {
-            return res.status(400).json(
-                failure("Full name is required")
+        const validationError =
+            validateMember(
+                req.body,
+                req.file
             );
-        }
 
-        if (!req.body.nationality) {
-            return res.status(400).json(
-                failure("Nationality is required")
-            );
-        }
-
-        const earnings =
-            Number(req.body.earnings);
-
-        if (
-            isNaN(earnings) ||
-            earnings < 0
-        ) {
-            return res.status(400).json(
-                failure("Invalid earnings amount")
-            );
-        }
-
-        if (!req.file) {
-            return res.status(400).json(
-                failure("Passport upload is required")
-            );
-        }
-
-        if (
-            req.body.reEnteringUk === "Yes" &&
-            !req.body.travelNotes?.trim()
-        ) {
-            return res.status(400).json(
-                failure("Additional travel dates are required")
-            );
+        if (validationError) {
+            return res
+                .status(400)
+                .json(
+                    failure(validationError)
+                );
         }
 
         db.run(

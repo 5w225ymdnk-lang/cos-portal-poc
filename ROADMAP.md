@@ -102,7 +102,7 @@
 - Application validation unit tests ✅
 
 ### Remaining Unit Tests
-- Member validation helpers ⬜
+- Member validation helpers ✅
 - Progress calculations ⬜
 - Status transition logic ⬜
 - API response helpers ⬜
