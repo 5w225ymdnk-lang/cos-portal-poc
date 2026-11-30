@@ -15,6 +15,10 @@ const {
     validateMember
 } = require("./utils/memberValidation");
 
+const {
+    isValidStatusTransition
+} = require("./utils/status");
+
 function success(data = {}) {
     return {
         success: true,
@@ -862,28 +866,75 @@ app.put(
     requireAdmin,
     (req, res) => {
 
-        db.run(
+        db.get(
             `
-            UPDATE applications
-            SET status = ?
+            SELECT status
+            FROM applications
             WHERE applicationId = ?
             `,
-            [
-                req.body.status,
-                req.params.id
-            ],
-            err => {
+            [req.params.id],
+            (err, application) => {
 
                 if (err) {
-
-                    return res.status(500).json(
-                        failure(err.message)
-                    );
-
+                    return res
+                        .status(500)
+                        .json(
+                            failure(err.message)
+                        );
                 }
 
-                res.json(
-                    success()
+                if (!application) {
+                    return res
+                        .status(404)
+                        .json(
+                            failure(
+                                "Application not found"
+                            )
+                        );
+                }
+
+                if (
+                    !isValidStatusTransition(
+                        application.status,
+                        req.body.status
+                    )
+                ) {
+                    return res
+                        .status(400)
+                        .json(
+                            failure(
+                                "Invalid status transition"
+                            )
+                        );
+                }
+
+                db.run(
+                    `
+                    UPDATE applications
+                    SET status = ?
+                    WHERE applicationId = ?
+                    `,
+                    [
+                        req.body.status,
+                        req.params.id
+                    ],
+                    err => {
+
+                        if (err) {
+                            return res
+                                .status(500)
+                                .json(
+                                    failure(
+                                        err.message
+                                    )
+                                );
+                        }
+
+                        res.json(
+                            success()
+                        );
+
+                    }
                 );
 
             }

@@ -104,7 +104,7 @@
 ### Remaining Unit Tests
 - Member validation helpers ✅
 - Progress calculations ✅
-- Status transition logic ⬜
+- Status transition logic ✅
 - API response helpers ⬜
 
 ## Integration Testing
