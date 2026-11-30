@@ -103,7 +103,7 @@
 
 ### Remaining Unit Tests
 - Member validation helpers ✅
-- Progress calculations ⬜
+- Progress calculations ✅
 - Status transition logic ⬜
 - API response helpers ⬜
 
