@@ -19,19 +19,10 @@ const {
     isValidStatusTransition
 } = require("./utils/status");
 
-function success(data = {}) {
-    return {
-        success: true,
-        data
-    };
-}
-
-function failure(error) {
-    return {
-        success: false,
-        error
-    };
-}
+const {
+    success,
+    failure
+} = require("./utils/apiResponse");
 
 const app = express();
 
