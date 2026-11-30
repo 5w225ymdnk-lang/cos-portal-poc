@@ -7,3 +7,9 @@ test.db
 
 .DS_Store
 Thumbs.db
+
+uploads/*
+test-uploads/*
+
+!uploads/.gitkeep
+!test-uploads/.gitkeep

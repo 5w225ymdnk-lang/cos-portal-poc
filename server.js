@@ -42,7 +42,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 app.use(
     "/uploads",
-    express.static("uploads")
+    express.static(
+        process.env.NODE_ENV === "test"
+            ? "test-uploads"
+            : "uploads"
+    )
 );
 app.get("/", (req, res) => {
     res.redirect("/dashboard.html");
@@ -52,8 +56,13 @@ app.get("/", (req, res) => {
    FILE UPLOADS
 ========================== */
 
+const uploadDirectory =
+    process.env.NODE_ENV === "test"
+        ? "./test-uploads"
+        : "./uploads";
+
 const storage = multer.diskStorage({
-    destination: "./uploads",
+    destination: uploadDirectory,
     filename: (req, file, cb) => {
         cb(
             null,
