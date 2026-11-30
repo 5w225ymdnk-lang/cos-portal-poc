@@ -32,6 +32,32 @@
         <label>Country Of Birth</label>
         <input id="countryOfBirth">
 
+        <h3>Passport Details</h3>
+
+        <label>Date Of Birth</label>
+        <input
+            id="dateOfBirth"
+            type="date">
+
+        <label>Gender</label>
+        <input id="gender">
+
+        <label>Passport Number</label>
+        <input id="passportNumber">
+
+        <label>Passport Issue Date</label>
+        <input
+            id="passportIssueDate"
+            type="date">
+
+        <label>Passport Expiry Date</label>
+        <input
+            id="passportExpiry"
+            type="date">
+
+        <label>Issuing Country</label>
+        <input id="issuingCountry">
+
         <label>Home Address</label>
         <textarea id="homeAddress"></textarea>
 
@@ -281,6 +307,36 @@
                 "countryOfBirth"
             ).value =
                 member.countryOfBirth || "";
+            
+            document.getElementById(
+                "dateOfBirth"
+            ).value =
+                member.dateOfBirth || "";
+
+            document.getElementById(
+                "gender"
+            ).value =
+                member.gender || "";
+
+            document.getElementById(
+                "passportNumber"
+            ).value =
+                member.passportNumber || "";
+
+            document.getElementById(
+                "passportIssueDate"
+            ).value =
+                member.passportIssueDate || "";
+
+            document.getElementById(
+                "passportExpiry"
+            ).value =
+                member.passportExpiry || "";
+
+            document.getElementById(
+                "issuingCountry"
+            ).value =
+                member.issuingCountry || "";
 
             document.getElementById(
                 "homeAddress"
@@ -370,6 +426,36 @@
                         countryOfBirth:
                             document.getElementById(
                                 "countryOfBirth"
+                            ).value,
+                        
+                        dateOfBirth:
+                            document.getElementById(
+                                "dateOfBirth"
+                            ).value,
+
+                        gender:
+                            document.getElementById(
+                                "gender"
+                            ).value,
+
+                        passportNumber:
+                            document.getElementById(
+                                "passportNumber"
+                            ).value,
+
+                        passportIssueDate:
+                            document.getElementById(
+                                "passportIssueDate"
+                            ).value,
+
+                        passportExpiry:
+                            document.getElementById(
+                                "passportExpiry"
+                            ).value,
+
+                        issuingCountry:
+                            document.getElementById(
+                                "issuingCountry"
                             ).value,
 
                         homeAddress:
@@ -522,8 +608,11 @@
                         return;
                     }
 
+                    status.style.color =
+                        "green";
+
                     status.innerText =
-                        "Passport scanned successfully";
+                        "✓ Passport scanned successfully";
 
                     await loadMember();
 
@@ -531,8 +620,11 @@
 
                     console.error(err);
 
+                    status.style.color =
+                        "red";
+
                     status.innerText =
-                        "Scan failed";
+                        "✗ Passport scan failed";
 
                 }
 

@@ -958,8 +958,18 @@ app.put(
         SET
             fullName = ?,
             nationality = ?,
+
+            dateOfBirth = ?,
+            gender = ?,
+
             placeOfBirth = ?,
             countryOfBirth = ?,
+
+            passportNumber = ?,
+            passportIssueDate = ?,
+            passportExpiry = ?,
+            issuingCountry = ?,
+
             homeAddress = ?,
 
             firstEntryDate = ?,
@@ -972,6 +982,7 @@ app.put(
             showCount = ?,
             earnings = ?,
             jobTitle = ?,
+
             updatedAt = ?
 
         WHERE id = ?
@@ -979,8 +990,18 @@ app.put(
         [
             req.body.fullName,
             req.body.nationality,
+
+            req.body.dateOfBirth,
+            req.body.gender,
+
             req.body.placeOfBirth,
             req.body.countryOfBirth,
+
+            req.body.passportNumber,
+            req.body.passportIssueDate,
+            req.body.passportExpiry,
+            req.body.issuingCountry,
+
             req.body.homeAddress,
 
             req.body.firstEntryDate,
@@ -993,7 +1014,7 @@ app.put(
             req.body.showCount,
             req.body.earnings,
             req.body.jobTitle,
-            
+
             new Date().toISOString(),
 
             req.params.id

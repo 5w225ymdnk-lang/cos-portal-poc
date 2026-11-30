@@ -213,10 +213,19 @@ Save Member
 - Extraction success/failure status ⬜
 
 ### Remaining Work
-- Persist all AI fields in member edit workflow ⬜
-- Update member edit page with passport fields ⬜
-- Display passport scan metadata ⬜
-- Store passportScannedAt timestamp ⬜
+
+#### Validation
+- Country of birth required validation ⬜
+- Prevent member submission without country of birth ⬜
+
+#### UX Cleanup
+- Remove legacy "Scan Passport With AI" button ⬜
+- Remove redundant manual passport scan workflow ⬜
+- Passport upload becomes the only scan trigger ⬜
+
+#### Member Edit Workflow
+- Display passport scan timestamp ⬜
+- Display passport verification status ⬜
 
 ---
 
