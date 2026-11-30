@@ -6,6 +6,8 @@ const session = require("express-session");
 const crypto = require("crypto");
 const ADMIN_USERNAME = "admin";
 const ADMIN_PASSWORD = "admin";
+require("dotenv").config();
+const passportRoutes = require("./routes/passport");
 
 const {
     validateApplication
@@ -25,6 +27,8 @@ const {
 } = require("./utils/apiResponse");
 
 const app = express();
+
+app.use("/api/passport", passportRoutes);
 
 app.use(
     session({

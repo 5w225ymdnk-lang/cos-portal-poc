@@ -112,40 +112,54 @@
 
 ---
 
-# Sprint 6 🚧 AI Passport Processing (Current Sprint)
+# Sprint 6 🚧 AI Passport Processing
 
-## Phase 1 - Passport Analysis API
+## Phase 1 - Passport Analysis API ✅
 
 ### OpenAI Vision Integration
-- OpenAI API setup ⬜
-- Environment variable configuration ⬜
-- OpenAI service module ⬜
+- OpenAI API setup ✅
+- Environment variable configuration ✅
+- OpenAI service module ✅
 
 ### Passport Extraction
-- Passport number extraction ⬜
-- Full name extraction ⬜
-- Nationality extraction ⬜
-- Date of birth extraction ⬜
-- Gender extraction ⬜
-- Issue date extraction ⬜
-- Expiry date extraction ⬜
-- Issuing country extraction ⬜
+- Passport number extraction ✅
+- Full name extraction ✅
+- Nationality extraction ✅
+- Date of birth extraction ✅
+- Gender extraction ✅
+- Issue date extraction ✅
+- Expiry date extraction ✅
+- Issuing country extraction ✅
 
 ### API Endpoint
-- POST /api/passport/analyse ⬜
-- Upload validation reuse ⬜
-- Structured JSON response ⬜
-- Error handling ⬜
+- POST /api/passport/analyse ✅
+- Upload validation reuse ✅
+- Structured JSON response ✅
+- Error handling ✅
 
 ### Testing
-- Passport analysis endpoint tests ⬜
+- Passport analysis endpoint tests ✅ Manual
+- OpenAI integration verified ✅
+- Real passport extraction verified ✅
 - Mock OpenAI responses ⬜
 
 ---
 
-## Phase 2 - Member Autofill
+## Phase 2 - Member Autofill (Current Phase)
+
+### Database
+- Passport number field ⬜
+- Nationality field ⬜
+- Date of birth field ⬜
+- Gender field ⬜
+- Passport issue date field ⬜
+- Passport expiry date field ⬜
+- Passport issuing country field ⬜
+- Last passport scan timestamp ⬜
 
 ### Member Creation Improvements
+- Scan passport button ⬜
+- Analyse passport from member page ⬜
 - Auto-populate member form ⬜
 - Preview extracted data ⬜
 - Edit extracted values before save ⬜
@@ -191,6 +205,8 @@
 
 ### Decision
 - Select long-term passport extraction engine ⬜
+
+---
 
 # Sprint 7 🚧 End-to-End Testing & UX
 
