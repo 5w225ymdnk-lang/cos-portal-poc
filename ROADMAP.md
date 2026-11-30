@@ -102,6 +102,7 @@
 ## Testing Infrastructure
 - Jest configured ✅
 - Supertest configured ✅
+- Express app export for testing ✅
 - Test database isolation ✅
 - Upload isolation ✅
 
@@ -111,7 +112,87 @@
 
 ---
 
-# Sprint 6 🚧 End-to-End Testing & UX
+# Sprint 6 🚧 AI Passport Processing (Current Sprint)
+
+## Phase 1 - Passport Analysis API
+
+### OpenAI Vision Integration
+- OpenAI API setup ⬜
+- Environment variable configuration ⬜
+- OpenAI service module ⬜
+
+### Passport Extraction
+- Passport number extraction ⬜
+- Full name extraction ⬜
+- Nationality extraction ⬜
+- Date of birth extraction ⬜
+- Gender extraction ⬜
+- Issue date extraction ⬜
+- Expiry date extraction ⬜
+- Issuing country extraction ⬜
+
+### API Endpoint
+- POST /api/passport/analyse ⬜
+- Upload validation reuse ⬜
+- Structured JSON response ⬜
+- Error handling ⬜
+
+### Testing
+- Passport analysis endpoint tests ⬜
+- Mock OpenAI responses ⬜
+
+---
+
+## Phase 2 - Member Autofill
+
+### Member Creation Improvements
+- Auto-populate member form ⬜
+- Preview extracted data ⬜
+- Edit extracted values before save ⬜
+
+### AI Metadata
+- Confidence score ⬜
+- Extraction success/failure status ⬜
+- Last passport scan timestamp ⬜
+
+---
+
+## Phase 3 - Verification
+
+### Comparison Engine
+- Passport vs member comparison ⬜
+- Name mismatch detection ⬜
+- Nationality mismatch detection ⬜
+- Date of birth mismatch detection ⬜
+- Passport expiry warnings ⬜
+
+### Dashboard
+- Verification badges ⬜
+- AI extraction status ⬜
+- Review queue ⬜
+
+---
+
+## Phase 4 - AWS Evaluation & Production Readiness
+
+### Textract AnalyzeID Investigation
+- Research AWS Textract AnalyzeID for passports ⬜
+- Compare OpenAI Vision vs Textract accuracy ⬜
+- Compare API costs ⬜
+- Compare response structures ⬜
+- Evaluate confidence scoring ⬜
+- Proof-of-concept with sample passports ⬜
+
+### Future Architecture
+- OpenAI-only extraction strategy ⬜
+- Textract-only extraction strategy ⬜
+- Hybrid Textract + OpenAI validation strategy ⬜
+- AWS deployment architecture review ⬜
+
+### Decision
+- Select long-term passport extraction engine ⬜
+
+# Sprint 7 🚧 End-to-End Testing & UX
 
 ## Playwright
 - Playwright setup ⬜
@@ -121,36 +202,11 @@
 - Dashboard test ⬜
 
 ## UI Improvements
-- Better error display ⬜
 - Loading indicators ⬜
-- Empty state improvements ⬜
+- Better validation feedback ⬜
+- Empty states ⬜
 - Dashboard polish ⬜
 - Mobile responsiveness review ⬜
-
----
-
-# Sprint 7 🚧 AI Passport Processing
-
-## OCR Extraction
-- Passport number ⬜
-- Name ⬜
-- Nationality ⬜
-- Date of birth ⬜
-- Gender ⬜
-- Issue date ⬜
-- Expiry date ⬜
-- Issuing country ⬜
-
-## AI Integration
-- Passport analysis endpoint ⬜
-- OpenAI integration ⬜
-- Structured JSON extraction ⬜
-- Error handling ⬜
-
-## Member Autofill
-- Populate member form from OCR ⬜
-- Confidence scoring ⬜
-- Manual review workflow ⬜
 
 ---
 
@@ -167,7 +223,7 @@
 - Internal notes ⬜
 - Review comments ⬜
 - Decision history ⬜
-- Review audit trail ⬜
+- Audit trail ⬜
 
 ---
 
@@ -220,3 +276,40 @@
 ## Platform
 - Multi-user support
 - AWS migration
+
+---
+
+# Immediate Next Task
+
+## AI Passport Processing Phase 1
+
+### Goal
+Upload a passport image and receive structured JSON extracted by OpenAI Vision.
+
+### Target Endpoint
+
+POST /api/passport/analyse
+
+### Expected Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "passportNumber": "123456789",
+    "fullName": "JOHN SMITH",
+    "nationality": "GBR",
+    "dateOfBirth": "1990-01-01",
+    "gender": "M",
+    "issueDate": "2020-01-01",
+    "expiryDate": "2030-01-01",
+    "issuingCountry": "United Kingdom"
+  }
+}
+```
+
+### Notes
+- No database changes yet.
+- No UI changes yet.
+- Prove extraction works first.
+- Autofill workflow comes afterwards.
