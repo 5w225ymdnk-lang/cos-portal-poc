@@ -143,7 +143,7 @@
 
 ---
 
-## Phase 2 - Smart Member Creation 🚧
+## Phase 2 - Smart Member Creation 🚧 In Progress
 
 ### New Workflow
 
@@ -168,45 +168,55 @@ Save Member
 ### Passport Identity Autofill
 
 #### Auto-populated from Passport
-- Full name ⬜
-- Nationality ⬜
-- Date of birth ⬜
-- Gender ⬜
-- Passport number ⬜
-- Passport issue date ⬜
-- Passport expiry date ⬜
-- Issuing country ⬜
-- Place of birth (where available) ⬜
-- Country of birth (where available) ⬜
+- Full name ✅
+- Nationality ✅
+- Date of birth ✅
+- Gender ✅
+- Passport number ✅
+- Passport issue date ✅
+- Passport expiry date ✅
+- Issuing country ✅
+- Place of birth ✅
+
+#### Manual Entry
+- Country of birth ⬜
 
 #### Editable After Scan
-- Full name ⬜
-- Nationality ⬜
-- Date of birth ⬜
-- Gender ⬜
-- Passport details ⬜
+- Full name ✅
+- Nationality ✅
+- Date of birth ✅
+- Gender ✅
+- Passport details ✅
 
-### Member Data (Always User Entered)
+### User Entered Information
 
 #### Home Address
-- Home address ⬜
+- Home address ✅
 
 #### Travel Information
-- First entry date ⬜
-- Final exit date ⬜
-- Travelling from Ireland ⬜
-- Re-entering UK ⬜
-- Travel notes ⬜
+- First entry date ✅
+- Final exit date ✅
+- Travelling from Ireland ✅
+- Re-entering UK ✅
+- Travel notes ✅
 
 #### Engagement Information
-- Job title ⬜
-- Number of UK shows ⬜
-- Earnings ⬜
+- Job title ✅
+- Number of UK shows ✅
+- Earnings ✅
 
 ### AI Metadata
+- Automatic scan on upload ✅
+- Passport analysis endpoint ✅
+- Structured passport response ✅
 - passportScannedAt timestamp ⬜
-- Passport scan status ⬜
 - Extraction success/failure status ⬜
+
+### Remaining Work
+- Persist all AI fields in member edit workflow ⬜
+- Update member edit page with passport fields ⬜
+- Display passport scan metadata ⬜
+- Store passportScannedAt timestamp ⬜
 
 ---
 

@@ -16,7 +16,30 @@ async function analysePassport(imageBuffer) {
           {
             type: "input_text",
             text: `
-Extract passport details and return ONLY valid JSON.
+Extract passport details.
+
+Return raw JSON only.
+
+All dates must use ISO format:
+
+YYYY-MM-DD
+
+Examples:
+1983-04-20
+2025-05-07
+2035-05-07
+
+Do not return dates as:
+20 APR 83
+07 MAY 25
+07/05/2025
+
+Gender must be returned as:
+
+Male
+Female
+
+Never return M or F.
 
 Return:
 {
@@ -25,11 +48,10 @@ Return:
   "nationality":"",
   "dateOfBirth":"",
   "gender":"",
+  "placeOfBirth": ""
   "issueDate":"",
   "expiryDate":"",
-  "issuingCountry":"",
-  "placeOfBirth": "",
-  "countryOfBirth": ""
+  "issuingCountry":""
 }
 `
           },
