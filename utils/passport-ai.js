@@ -27,7 +27,9 @@ Return:
   "gender":"",
   "issueDate":"",
   "expiryDate":"",
-  "issuingCountry":""
+  "issuingCountry":"",
+  "placeOfBirth": "",
+  "countryOfBirth": ""
 }
 `
           },

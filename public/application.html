@@ -35,48 +35,83 @@
 
             <h2>Add Member</h2>
 
-            <label for="fullName">
-                Full name of applicant
+            <h3>Passport</h3>
+
+            <label for="passport">
+                Upload Passport
             </label>
+
+            <small>
+                Uploading a passport will automatically
+                extract identity information.
+            </small>
 
             <input
-                id="fullName"
-                name="fullName"
+                id="passport"
+                type="file"
+                name="passport"
+                accept=".pdf,.jpg,.jpeg,.png"
                 required>
 
-            <label for="nationality">
-                Nationality
-            </label>
+            <div id="scanStatus"></div>
 
+            <hr>
+
+            <h3>Identity Details</h3>
+
+            <small>
+                Automatically populated from passport.
+                Please review and correct if necessary.
+            </small>
+
+            <label>Full Name</label>
+            <input id="fullName" name="fullName" required>
+
+            <label>Nationality</label>
+            <input id="nationality" name="nationality" required>
+
+            <label>Date Of Birth</label>
             <input
-                id="nationality"
-                name="nationality"
-                required>
+                id="dateOfBirth"
+                name="dateOfBirth"
+                type="date">
 
-            <label for="placeOfBirth">
-                Place of birth
-            </label>
+            <label>Gender</label>
+            <input
+                id="gender"
+                name="gender">
 
+            <label>Passport Number</label>
+            <input
+                id="passportNumber"
+                name="passportNumber">
+
+            <label>Passport Issue Date</label>
+            <input
+                id="passportIssueDate"
+                name="passportIssueDate"
+                type="date">
+
+            <label>Passport Expiry Date</label>
+            <input
+                id="passportExpiry"
+                name="passportExpiry"
+                type="date">
+
+            <label>Issuing Country</label>
+            <input
+                id="issuingCountry"
+                name="issuingCountry">
+
+            <label>Place Of Birth</label>
             <input
                 id="placeOfBirth"
-                name="placeOfBirth"
-                required>
+                name="placeOfBirth">
 
-            <label for="countryOfBirth">
-                Country of birth
-            </label>
-
-            <select
+            <label>Country Of Birth</label>
+            <input
                 id="countryOfBirth"
-                name="countryOfBirth"
-                required>
-
-                <option value="">Select country</option>
-                <option>United Kingdom</option>
-                <option>Ireland</option>
-                <option>United States</option>
-
-            </select>
+                name="countryOfBirth">
 
             <label for="homeAddress">
                 Full home address, including postcode
@@ -210,25 +245,6 @@
                 name="jobTitle"
                 required>
 
-            <label for="passport">
-                Passport upload
-            </label>
-
-            <small>
-                Accepted formats:
-                PDF, JPG, JPEG, PNG
-
-                Maximum size:
-                5MB
-            </small>
-
-            <input
-                id="passport"
-                type="file"
-                name="passport"
-                accept=".pdf,.jpg,.jpeg,.png"
-                required>
-
             <br><br>
 
             <button id="saveButton" type="submit">
@@ -330,6 +346,130 @@
         );
 
         toggleReEntryFields();
+
+        document
+        .getElementById("passport")
+        .addEventListener(
+            "change",
+            async e => {
+
+                const file =
+                    e.target.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+                const status =
+                    document.getElementById(
+                        "scanStatus"
+                    );
+
+                status.innerText =
+                    "Scanning passport...";
+
+                const formData =
+                    new FormData();
+
+                formData.append(
+                    "passport",
+                    file
+                );
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/passport/analyse",
+                            {
+                                method: "POST",
+                                body: formData
+                            }
+                        );
+
+                    const result =
+                        await response.json();
+
+                    if (
+                        !response.ok ||
+                        !result.success
+                    ) {
+
+                        status.innerText =
+                            "Passport scan failed";
+
+                        return;
+                    }
+
+                    const p =
+                        result.data;
+
+                    document.getElementById(
+                        "fullName"
+                    ).value =
+                        p.fullName || "";
+
+                    document.getElementById(
+                        "nationality"
+                    ).value =
+                        p.nationality || "";
+
+                    document.getElementById(
+                        "dateOfBirth"
+                    ).value =
+                        p.dateOfBirth || "";
+
+                    document.getElementById(
+                        "gender"
+                    ).value =
+                        p.gender || "";
+
+                    document.getElementById(
+                        "passportNumber"
+                    ).value =
+                        p.passportNumber || "";
+
+                    document.getElementById(
+                        "passportIssueDate"
+                    ).value =
+                        p.issueDate || "";
+
+                    document.getElementById(
+                        "passportExpiry"
+                    ).value =
+                        p.expiryDate || "";
+
+                    document.getElementById(
+                        "issuingCountry"
+                    ).value =
+                        p.issuingCountry || "";
+
+                    document.getElementById(
+                        "placeOfBirth"
+                    ).value =
+                        p.placeOfBirth || "";
+
+                    document.getElementById(
+                        "countryOfBirth"
+                    ).value =
+                        p.countryOfBirth || "";
+
+                    status.style.color = "green";
+                    status.innerText =
+                        "✓ Passport scanned successfully";
+
+                } catch (err) {
+
+                    console.error(err);
+
+                    status.style.color = "red";
+                    status.innerText =
+                        "✗ Passport scan failed";
+
+                }
+
+            }
+        );
 
         document
             .getElementById("memberForm")
