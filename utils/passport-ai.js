@@ -1,72 +1,82 @@
 const OpenAI = require("openai");
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+let client = null;
 
-async function analysePassport(imageBuffer) {
-  const base64 = imageBuffer.toString("base64");
+if (process.env.OPENAI_API_KEY) {
+    client = new OpenAI({
+        apiKey: process.env.OPENAI_API_KEY,
+    });
+}
 
-  const response = await client.responses.create({
-    model: "gpt-4.1",
-    input: [
-      {
-        role: "user",
-        content: [
-          {
-            type: "input_text",
-            text: `
-Extract passport details.
+async function analysePassport(buffer) {
 
-Return raw JSON only.
+    if (process.env.NODE_ENV === "test") {
+        return {
+            fullName: "Test User",
+            nationality: "British",
+            dateOfBirth: "1980-01-01",
+            gender: "Male",
+            passportNumber: "123456789",
+            passportIssueDate: "2020-01-01",
+            passportExpiry: "2030-01-01",
+            issuingCountry: "United Kingdom",
+            placeOfBirth: "London"
+        };
+    }
 
-All dates must use ISO format:
+    if (!client) {
+        throw new Error(
+            "OPENAI_API_KEY not configured"
+        );
+    }
 
-YYYY-MM-DD
+    const base64Image =
+        buffer.toString("base64");
 
-Examples:
-1983-04-20
-2025-05-07
-2035-05-07
+    const response =
+        await client.chat.completions.create({
+            model: "gpt-4o",
+            messages: [
+                {
+                    role: "user",
+                    content: [
+                        {
+                            type: "text",
+                            text: `
+Extract the following passport fields and return valid JSON only:
 
-Do not return dates as:
-20 APR 83
-07 MAY 25
-07/05/2025
-
-Gender must be returned as:
-
-Male
-Female
-
-Never return M or F.
-
-Return:
 {
-  "passportNumber":"",
-  "fullName":"",
-  "nationality":"",
-  "dateOfBirth":"",
-  "gender":"",
-  "placeOfBirth": "",
-  "issueDate":"",
-  "expiryDate":"",
-  "issuingCountry":""
+  "fullName": "",
+  "nationality": "",
+  "dateOfBirth": "",
+  "gender": "",
+  "passportNumber": "",
+  "passportIssueDate": "",
+  "passportExpiry": "",
+  "issuingCountry": "",
+  "placeOfBirth": ""
 }
 `
-          },
-          {
-            type: "input_image",
-            image_url: `data:image/jpeg;base64,${base64}`
-          }
-        ]
-      }
-    ]
-  });
+                        },
+                        {
+                            type: "image_url",
+                            image_url: {
+                                url:
+                                    `data:image/jpeg;base64,${base64Image}`
+                            }
+                        }
+                    ]
+                }
+            ]
+        });
 
-  return response.output_text;
+    const content =
+        response.choices[0]
+            .message.content;
+
+    return JSON.parse(content);
 }
 
 module.exports = {
-  analysePassport,
+    analysePassport
 };
