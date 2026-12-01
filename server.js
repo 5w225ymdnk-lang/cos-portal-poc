@@ -678,48 +678,66 @@ app.delete(
     }
 );
 
-app.post("/api/login", async (req, res) => {
+app.post(
+    "/api/login",
+    async (req, res) => {
 
-    const {
-        username,
-        password
-    } = req.body;
+        const {
+            username,
+            password
+        } = req.body;
 
-    if (
-        username !== ADMIN_USERNAME
-    ) {
-        return res
-            .status(401)
-            .json(
-                failure(
-                    "Invalid credentials"
-                )
-            );
-    }
-
-    const valid =
-        await bcrypt.compare(
-            password,
-            ADMIN_PASSWORD_HASH
+        console.log(
+            "ADMIN_USERNAME =",
+            ADMIN_USERNAME
         );
 
-    if (!valid) {
-        return res
-            .status(401)
-            .json(
-                failure(
-                    "Invalid credentials"
-                )
+        console.log(
+            "HASH EXISTS =",
+            !!ADMIN_PASSWORD_HASH
+        );
+
+        if (
+            username !== ADMIN_USERNAME
+        ) {
+            return res
+                .status(401)
+                .json(
+                    failure(
+                        "Invalid credentials"
+                    )
+                );
+        }
+
+        const valid =
+            await bcrypt.compare(
+                password,
+                ADMIN_PASSWORD_HASH
             );
+
+        console.log(
+            "PASSWORD VALID =",
+            valid
+        );
+
+        if (!valid) {
+            return res
+                .status(401)
+                .json(
+                    failure(
+                        "Invalid credentials"
+                    )
+                );
+        }
+
+        req.session.isAdmin = true;
+
+        res.json(
+            success()
+        );
+
     }
-
-    req.session.isAdmin = true;
-
-    res.json(
-        success()
-    );
-
-});
+);
 
 app.get("/api/auth/me", (req, res) => {
 

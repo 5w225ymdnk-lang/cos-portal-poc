@@ -139,7 +139,6 @@
 
 ### Suggested S3 Structure
 
-```text
 applications/
 
 └── Band Name/
@@ -151,7 +150,6 @@ applications/
     └── exports/
         ├── application.xlsx
         └── application.pdf
-```
 
 ### Image Optimisation
 - Compress uploaded passport images ⬜
@@ -172,10 +170,10 @@ applications/
 - Document disaster recovery process ⬜
 
 ### Security Hardening
-- Replace hardcoded admin credentials ⬜
-- Hash and salt administrator passwords ⬜
-- Secure session cookies ⬜
-- Configure secure session secret management ⬜
+- Replace hardcoded admin credentials ✅
+- Hash and salt administrator passwords ✅
+- Secure session cookies ✅
+- Configure secure session secret management ✅
 - Secure S3 bucket policies ⬜
 - Enforce least-privilege IAM permissions ⬜
 - Review file upload security ⬜
