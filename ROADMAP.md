@@ -235,30 +235,37 @@ Save Member
 - Applicant submission workflow tests ✅
 - Regression testing ✅
 
-### Remaining Work
-
 #### Member Edit Workflow
-- Display passport scan timestamp ⬜
-- Display passport verification status ⬜
+- Display passport scan timestamp ✅
+- Display passport verification status ✅
 
 #### AI Metadata
-- Extraction success/failure status ⬜
+- Extraction success/failure status ✅
 
 ---
 
-## Phase 3 - Passport Verification
+## Phase 3 - Passport Review & Compliance
 
-### Comparison Engine
-- Passport vs member comparison ⬜
-- Name mismatch detection ⬜
-- Nationality mismatch detection ⬜
-- Date of birth mismatch detection ⬜
+### Expiry Monitoring
 - Passport expiry warnings ⬜
+- Expired passport alerts ⬜
+- Dashboard expiry indicators ⬜
+
+### Administrative Review
+- Passport review status ⬜
+- Mark passport accepted ⬜
+- Mark passport requires review ⬜
+- Review notes ⬜
 
 ### Dashboard
-- Verification badges ⬜
-- AI extraction status ⬜
+- Passport status badges ⬜
+- Expiring passport warnings ⬜
 - Review queue ⬜
+
+### Data Quality
+- Missing passport fields warning ⬜
+- Missing travel information warning ⬜
+- Missing engagement information warning ⬜
 
 ---
 
