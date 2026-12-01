@@ -244,6 +244,11 @@
                 id="jobTitle"
                 name="jobTitle"
                 required>
+            
+            <input
+                type="hidden"
+                id="passportScannedAt"
+                name="passportScannedAt">
 
             <br><br>
 
@@ -461,6 +466,10 @@
                     status.style.color = "green";
                     status.innerText =
                         "✓ Passport scanned successfully";
+
+                    document.getElementById(
+                        "passportScannedAt"
+                    ).value = new Date().toISOString();
 
                 } catch (err) {
 

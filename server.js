@@ -414,13 +414,15 @@ app.post(
                 passportExpiry,
                 issuingCountry,
 
+                passportScannedAt,
+
                 passportFile,
 
                 createdAt,
                 updatedAt
             )
             VALUES
-            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             `,
             [
                 req.body.applicationId,
@@ -455,6 +457,8 @@ app.post(
                 req.body.passportIssueDate,
                 req.body.passportExpiry,
                 req.body.issuingCountry,
+
+                req.body.passportScannedAt || null,
 
                 req.file?.filename || null,
 

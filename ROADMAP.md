@@ -179,7 +179,7 @@ Save Member
 - Place of birth ✅
 
 #### Manual Entry
-- Country of birth ⬜
+- Country of birth ✅
 
 #### Editable After Scan
 - Full name ✅
@@ -209,7 +209,7 @@ Save Member
 - Automatic scan on upload ✅
 - Passport analysis endpoint ✅
 - Structured passport response ✅
-- passportScannedAt timestamp ⬜
+- passportScannedAt timestamp ✅
 - Extraction success/failure status ⬜
 
 ### Remaining Work

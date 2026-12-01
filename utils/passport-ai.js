@@ -48,7 +48,7 @@ Return:
   "nationality":"",
   "dateOfBirth":"",
   "gender":"",
-  "placeOfBirth": ""
+  "placeOfBirth": "",
   "issueDate":"",
   "expiryDate":"",
   "issuingCountry":""
