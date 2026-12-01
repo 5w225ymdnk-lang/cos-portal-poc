@@ -197,6 +197,22 @@
                                     EXPIRED PASSPORT
                                 </span>
                             `
+                            : (
+                                (app.passportReviewSummary
+                                    ?.reviewRequiredPassports || 0) > 0
+                            )
+                            ? `
+                                <span style="
+                                    background:#ffc107;
+                                    color:black;
+                                    padding:4px 8px;
+                                    border-radius:4px;
+                                    font-size:12px;
+                                    margin-left:10px;
+                                ">
+                                    REVIEW REQUIRED
+                                </span>
+                            `
                             : ""
                         }
                     </h3>
@@ -282,6 +298,42 @@
                         background:#f5f5f5;
                         border-radius:4px;
                     ">
+                    <div style="
+                        margin-top:10px;
+                        padding:10px;
+                        background:#eef5ff;
+                        border-radius:4px;
+                    ">
+                        <strong>
+                            Passport Review
+                        </strong>
+
+                        <br><br>
+
+                        ✅ Accepted:
+                        ${
+                            app.passportReviewSummary
+                                ?.acceptedPassports || 0
+                        }
+
+                        <br>
+
+                        ⏳ Pending:
+                        ${
+                            app.passportReviewSummary
+                                ?.pendingPassports || 0
+                        }
+
+                        <br>
+
+                        ⚠ Requires Review:
+                        ${
+                            app.passportReviewSummary
+                                ?.reviewRequiredPassports || 0
+                        }
+                    </div>
+
+                    <br>
                         <strong>
                             Passport Health
                         </strong>

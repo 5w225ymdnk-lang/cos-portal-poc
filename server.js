@@ -1025,6 +1025,10 @@ app.get(
                                 let criticalPassports = 0;
                                 let expiredPassports = 0;
 
+                                let acceptedPassports = 0;
+                                let pendingPassports = 0;
+                                let reviewRequiredPassports = 0;
+
                                 members.forEach(member => {
 
                                     const expiry =
@@ -1058,6 +1062,28 @@ app.get(
                                         expiredPassports++;
                                     }
 
+                                    if (
+                                        member.passportVerificationStatus ===
+                                        "Accepted"
+                                    ) {
+                                        acceptedPassports++;
+                                    }
+
+                                    if (
+                                        member.passportVerificationStatus ===
+                                        "Requires Review"
+                                    ) {
+                                        reviewRequiredPassports++;
+                                    }
+
+                                    if (
+                                        !member.passportVerificationStatus ||
+                                        member.passportVerificationStatus ===
+                                        "Pending"
+                                    ) {
+                                        pendingPassports++;
+                                    }
+
                                 });
 
                                 results.push({
@@ -1067,11 +1093,17 @@ app.get(
                                         members.length,
 
                                     passportSummary: {
-                                        validPassports,
-                                        warningPassports,
-                                        criticalPassports,
-                                        expiredPassports
-                                    }
+                                    validPassports,
+                                    warningPassports,
+                                    criticalPassports,
+                                    expiredPassports
+                                },
+
+                                passportReviewSummary: {
+                                    acceptedPassports,
+                                    pendingPassports,
+                                    reviewRequiredPassports
+                                }
                                 });
 
                                 pending--;

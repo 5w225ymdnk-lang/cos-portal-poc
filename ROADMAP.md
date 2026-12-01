@@ -1,250 +1,92 @@
-# CoS Portal Roadmap
+# COS Portal Roadmap
 
-## Current Status
+## Sprint 1 - Core Application Creation ✅
 
-### Sprint 1 ✅ Foundation
-
-#### Admin
-- Application creation ✅
-- Application search ✅
+### Application Management
+- Create application workflow ✅
+- Generate applicant magic links ✅
+- Application dashboard ✅
+- Application progress tracking ✅
 - Application deletion ✅
-- Admin dashboard ✅
 
-#### Applications
-- Application records ✅
-- Application IDs ✅
-- Application tracking ✅
-
-#### Members
-- Member CRUD ✅
-- Progress calculations ✅
-
----
-
-### Sprint 2 ✅ Applicant Access
-
-#### Security
-- Applicant access tokens ✅
-- Private application links ✅
-- Admin authentication ✅
-
-#### Applicant Experience
+### Applicant Workflow
 - Applicant dashboard ✅
-- Member submission workflow ✅
-- Progress tracking ✅
-- Auto-submit when application is complete ✅
+- Add member workflow ✅
+- Edit member workflow ✅
+- Member deletion ✅
 
 ---
 
-### Sprint 3 ✅ Workflow Tracking
+## Sprint 2 - Validation & Data Quality ✅
 
-#### Statuses
-- Draft ✅
-- In Progress ✅
-- Submitted ✅
-
-#### Tracking
-- createdAt timestamps ✅
-- updatedAt timestamps ✅
-
-#### Dashboard
-- Member counts ✅
-- Progress percentages ✅
-
----
-
-### Sprint 4 ✅ Validation & Data Quality
-
-#### Application Validation
-- Required fields ✅
-- Email validation ✅
+### Application Validation
+- Required application fields ✅
 - Member count validation ✅
+- Contact validation ✅
 
-#### Member Validation
-- Travel validation ✅
-- Earnings validation ✅
-- Country of birth validation ✅
-- Identity field validation ✅
-- Home address validation ✅
-- Job information validation ✅
-- Show count validation ✅
+### Member Validation
+- Required member fields ✅
+- Travel information validation ✅
+- Engagement information validation ✅
+- Passport information validation ✅
 
-#### Upload Validation
-- PDF uploads ✅
-- JPG uploads ✅
-- PNG uploads ✅
-- MIME validation ✅
-- File size limits ✅
-
-#### Error Handling
-- Human-readable error messages ✅
-- Consistent API responses ✅
-
-#### Frontend Compatibility
-- Applicant dashboard updated ✅
-- Application form updated ✅
-- Member edit page updated ✅
-- Dashboard updated ✅
-- Authentication updated ✅
+### Testing
+- Validation test coverage ✅
+- Shared test fixtures ✅
 
 ---
 
-# Sprint 5 ✅ Quality & Testing
+## Sprint 3 - Passport Upload & AI Extraction ✅
 
-## Unit Testing
-- Application validation ✅
-- Member validation ✅
-- Progress calculations ✅
-- Status transition logic ✅
-- API response helpers ✅
+### Passport Upload
+- Passport file upload ✅
+- File type validation ✅
+- File size validation ✅
+- Passport file viewing ✅
 
-## Integration Testing
-- Application creation workflow ✅
-- Applicant submission workflow ✅
-- Dashboard workflow ✅
-- Authentication workflow ✅
+### AI Processing
+- Passport OCR extraction ✅
+- Automatic field population ✅
+- Scan error handling ✅
+- Scan status tracking ✅
 
-## Testing Infrastructure
-- Jest configured ✅
-- Supertest configured ✅
-- Express app export for testing ✅
-- Test database isolation ✅
-- Upload isolation ✅
-
-## CI / Automation
-- Automated test execution ✅
-- GitHub Actions CI ✅
+### Metadata
+- Passport scan timestamp ✅
+- Passport scan status ✅
+- Passport scan error logging ✅
 
 ---
 
-# Sprint 6 🚧 AI Passport Processing (Current Sprint)
+## Sprint 4 - Member Management Improvements ✅
 
-## Phase 1 - Passport Analysis API ✅
+### Member Editing
+- Full edit workflow ✅
+- Created timestamp ✅
+- Updated timestamp ✅
 
-### OpenAI Vision Integration
-- OpenAI API setup ✅
-- Environment variable configuration ✅
-- OpenAI service module ✅
-
-### Passport Extraction
-- Passport number extraction ✅
-- Full name extraction ✅
-- Nationality extraction ✅
-- Date of birth extraction ✅
-- Gender extraction ✅
-- Issue date extraction ✅
-- Expiry date extraction ✅
-- Issuing country extraction ✅
-
-### API Endpoint
-- POST /api/passport/analyse ✅
-- Upload validation reuse ✅
-- Structured JSON response ✅
-- Error handling ✅
-
-### Verification
-- Real passport successfully analysed ✅
-- OpenAI integration verified ✅
+### Passport Management
+- Passport metadata display ✅
+- Passport upload visibility ✅
 
 ---
 
-## Phase 2 - Smart Member Creation ✅
+## Sprint 5 - Application Status Workflow ✅
 
-### Workflow
+### Status Management
+- Draft status ✅
+- In Progress status ✅
+- Submitted status ✅
+- Under Review status ✅
+- Approved status ✅
+- Closed status ✅
 
-```text
-Create Member
-        ↓
-Upload Passport
-        ↓
-Automatic AI Scan
-        ↓
-Identity Details Auto-Populated
-        ↓
-User Reviews / Edits
-        ↓
-User Completes Travel Information
-        ↓
-User Completes Engagement Information
-        ↓
-Save Member
-```
-
-### Passport Identity Autofill
-
-#### Auto-populated From Passport
-- Full name ✅
-- Nationality ✅
-- Date of birth ✅
-- Gender ✅
-- Passport number ✅
-- Passport issue date ✅
-- Passport expiry date ✅
-- Issuing country ✅
-- Place of birth ✅
-
-#### Manual Entry
-- Country of birth ✅
-
-#### Editable After Scan
-- Full name ✅
-- Nationality ✅
-- Date of birth ✅
-- Gender ✅
-- Passport details ✅
-
-### User Entered Information
-
-#### Home Address
-- Home address ✅
-
-#### Travel Information
-- First entry date ✅
-- Final exit date ✅
-- Travelling from Ireland ✅
-- Re-entering UK ✅
-- Travel notes ✅
-
-#### Engagement Information
-- Job title ✅
-- Number of UK shows ✅
-- Earnings ✅
-
-### Validation & Data Quality
-- Country of birth required ✅
-- Identity details required ✅
-- Home address required ✅
-- Travel information required ✅
-- Engagement information required ✅
-- Frontend validation ✅
-- Server-side validation ✅
-
-### AI Metadata
-- Automatic scan on upload ✅
-- Passport analysis endpoint ✅
-- Structured passport response ✅
-- passportScannedAt timestamp ✅
-- Passport scan audit trail ✅
-- Extraction success/failure status ⬜
-
-### Test Coverage
-- Member validation tests ✅
-- Member API tests ✅
-- Status workflow tests ✅
-- Dashboard workflow tests ✅
-- Applicant submission workflow tests ✅
-- Regression testing ✅
-
-#### Member Edit Workflow
-- Display passport scan timestamp ✅
-- Display passport verification status ✅
-
-#### AI Metadata
-- Extraction success/failure status ✅
+### Status Controls
+- Status transitions ✅
+- Status validation ✅
 
 ---
 
-## Phase 3 - Passport Review & Compliance ✅
+## Sprint 6 - Passport Review & Compliance ✅
 
 ### Expiry Monitoring
 - Passport expiry classification ✅
@@ -260,193 +102,60 @@ Save Member
 - Mark passport requires review ✅
 
 ### Dashboard
-- Passport status badges ⬜
+- Passport health summary ✅
+- Passport status badges ✅
+
+### Quality Assurance
+- Full end-to-end compliance testing ✅
 
 ---
 
-## Phase 4 - AWS Infrastructure Migration & Production Readiness
-
-### Storage Migration
-
-#### Amazon S3
-- Design document storage architecture ⬜
-- Replace local uploads with S3 ⬜
-- Passport uploads stored in S3 ⬜
-- Supporting evidence uploads stored in S3 ⬜
-- Additional documents stored in S3 ⬜
-- Secure file access strategy ⬜
-- Signed URL downloads ⬜
-- S3 lifecycle policies ⬜
-
-### Database Migration
-
-#### Amazon DynamoDB
-- DynamoDB schema design ⬜
-- Application data model ⬜
-- Member data model ⬜
-- Status history model ⬜
-- Passport metadata model ⬜
-- Database abstraction layer ⬜
-- Migration strategy from SQLite ⬜
-- DynamoDB implementation ⬜
-- Migration testing ⬜
-
-### Production Readiness
-
-#### Infrastructure
-- Environment separation ⬜
-- Development environment ⬜
-- Production environment ⬜
-- Secrets management ⬜
-- Monitoring & logging ⬜
-- Backup & recovery strategy ⬜
-
-### Architecture Decisions
-
-- OpenAI Vision as passport extraction engine ✅
-- Amazon S3 as document storage ⬜
-- Amazon DynamoDB as primary database ⬜
-
----
-
-# Sprint 7 🚧 AWS Platform Migration
-
-## Migration Execution
-
-### S3 Rollout
-- Migrate existing uploads ⬜
-- Update upload APIs ⬜
-- Update document viewing APIs ⬜
-- Update document download APIs ⬜
-- Regression testing ⬜
-
-### DynamoDB Rollout
-- Implement repository layer ⬜
-- Replace SQLite queries ⬜
-- Application migration testing ⬜
-- Member migration testing ⬜
-- Performance validation ⬜
+## Sprint 7 - Infrastructure & Production Readiness ⬜
 
 ### Deployment
-- AWS deployment pipeline ⬜
-- Environment configuration ⬜
-- Production readiness review ⬜
+- Deploy application to Heroku (or similar platform) ⬜
+- Configure production environment variables ⬜
+- Configure production domain ⬜
+- Enable HTTPS ⬜
 
----
+### CI/CD
+- Automated test execution on push ⬜
+- Automated deployment pipeline ⬜
+- Continuous deployment to Heroku ⬜
+- Deployment rollback strategy ⬜
 
-# Sprint 8 🚧 End-to-End Testing & UX
+### AWS Storage
+- S3 passport storage ⬜
+- Secure file delivery ⬜
+- Remove local file storage dependency ⬜
 
-## Playwright
-- Playwright setup ⬜
-- Login smoke test ⬜
-- Application creation test ⬜
-- Applicant submission test ⬜
-- Passport AI workflow test ⬜
-- Dashboard test ⬜
+### Database
+- Production database strategy ⬜
+- Migration strategy ⬜
+- Backup and restore process ⬜
 
-## UI Improvements
-- Loading indicators ⬜
-- Better validation feedback ⬜
-- Empty states ⬜
-- Dashboard polish ⬜
-- Mobile responsiveness review ⬜
-
----
-
-# Sprint 9 🚧 Review Workflow
-
-## Status Flow
-- Under Review ✅
-- Approved ✅
-- Closed ✅
-- Rejected ⬜
-- Amendments Required ⬜
-
-## Review Features
-- Internal notes ⬜
-- Review comments ⬜
-- Decision history ⬜
-- Audit trail ⬜
-
----
-
-# Sprint 10 🚧 Document Centre
-
-## Documents
-- Passport uploads ✅
-- Passport viewing ✅
-- Passport replacement ⬜
-- Supporting evidence uploads ⬜
-- Additional documents ⬜
-
-## Admin
-- Download documents ⬜
-- Audit history ⬜
-
----
-
-# Sprint 11 🚧 Security Hardening
-
-## Credentials
-- Environment variables ✅
-- Remove hard-coded admin credentials ⬜
-
-## Authentication
-- Password hashing ⬜
+### Security
+- Environment variable review ⬜
+- Secrets management ⬜
 - Session hardening ⬜
 
-## Authorisation
+### Monitoring
+- Error logging ⬜
+- Health checks ⬜
+- Operational monitoring ⬜
+
+---
+
+## Future Enhancements
+
+### Passport Compliance
+- Review notes ⬜
+- Review audit history ⬜
+
+### Reporting
+- Compliance reporting ⬜
+- Export workflows ⬜
+
+### User Management
+- Multiple administrator accounts ⬜
 - Role-based permissions ⬜
-
-## Upload Security
-- Virus scanning ⬜
-- Secure document storage ⬜
-
----
-
-# Future Enhancements
-
-## Reporting
-- PDF export
-- Excel export
-- CSV export
-
-## Operations
-- Home Office preparation workflow
-- Venue management
-- Sponsor management
-
-## Platform
-- Multi-user support
-
----
-
-# Immediate Next Task
-
-## Sprint 6 Phase 2
-
-### Goal
-
-Complete the AI-assisted member workflow and passport metadata visibility.
-
-### Next Priorities
-
-1. Extraction success/failure status
-2. Display passport scan timestamp
-3. Display passport verification status
-
-### Success Criteria
-
-- AI scan triggered automatically on upload
-- Validation enforced on all mandatory fields
-- Passport scan timestamp visible to admins
-- Extraction status tracked and displayed
-- Verification status visible to admins
-- Single streamlined passport workflow
-
-### After Sprint 6
-
-1. Amazon S3 migration
-2. Amazon DynamoDB migration
-3. Production infrastructure foundation
-4. End-to-end Playwright testing
