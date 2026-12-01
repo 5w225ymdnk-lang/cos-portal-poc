@@ -238,9 +238,9 @@ Save Member
 ### Remaining Work
 
 #### UX Cleanup
-- Remove legacy "Scan Passport With AI" button ⬜
-- Remove redundant manual passport scan workflow ⬜
-- Passport upload becomes the only scan trigger ⬜
+- Remove legacy "Scan Passport With AI" button ✅
+- Remove redundant manual passport scan workflow ✅
+- Passport upload becomes the only scan trigger ✅
 
 #### Member Edit Workflow
 - Display passport scan timestamp ⬜

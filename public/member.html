@@ -148,21 +148,6 @@
             View Uploaded Passport
         </a>
 
-        <button
-            type="button"
-            id="scanPassportButton"
-        >
-            Scan Passport With AI
-        </button>
-
-        <span
-            id="scanStatus"
-            style="
-                margin-left:10px;
-                font-weight:bold;
-            "
-        ></span>
-
         <br><br>
 
         <button type="submit">
@@ -566,71 +551,6 @@
                 }
             );
         
-        document
-        .getElementById(
-            "scanPassportButton"
-        )
-        .addEventListener(
-            "click",
-            async () => {
-
-                const status =
-                    document.getElementById(
-                        "scanStatus"
-                    );
-
-                status.innerText =
-                    "Scanning passport...";
-
-                try {
-
-                    const response =
-                        await fetch(
-                            "/api/member/" +
-                            memberId +
-                            "/scan-passport",
-                            {
-                                method: "POST"
-                            }
-                        );
-
-                    const result =
-                        await response.json();
-
-                    if (
-                        !response.ok ||
-                        !result.success
-                    ) {
-
-                        status.innerText =
-                            "Scan failed";
-
-                        return;
-                    }
-
-                    status.style.color =
-                        "green";
-
-                    status.innerText =
-                        "✓ Passport scanned successfully";
-
-                    await loadMember();
-
-                } catch (err) {
-
-                    console.error(err);
-
-                    status.style.color =
-                        "red";
-
-                    status.innerText =
-                        "✗ Passport scan failed";
-
-                }
-
-            }
-        );
-
         loadMember();
 
     </script>
