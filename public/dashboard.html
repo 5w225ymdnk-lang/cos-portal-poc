@@ -250,6 +250,51 @@
                         ${app.memberCount}
                     </p>
 
+                    <div style="
+                        margin-top:10px;
+                        padding:10px;
+                        background:#f5f5f5;
+                        border-radius:4px;
+                    ">
+                        <strong>
+                            Passport Health
+                        </strong>
+
+                        <br><br>
+
+                        ✅ Valid:
+                        ${
+                            app.passportSummary
+                                ?.validPassports || 0
+                        }
+
+                        <br>
+
+                        ⚠ 12 Month Warning:
+                        ${
+                            app.passportSummary
+                                ?.warningPassports || 0
+                        }
+
+                        <br>
+
+                        🚨 6 Month Warning:
+                        ${
+                            app.passportSummary
+                                ?.criticalPassports || 0
+                        }
+
+                        <br>
+
+                        ❌ Expired:
+                        ${
+                            app.passportSummary
+                                ?.expiredPassports || 0
+                        }
+                    </div>
+
+                    <br>
+
                     <div class="progress">
 
                         <div

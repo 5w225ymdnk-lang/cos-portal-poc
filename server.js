@@ -24,6 +24,12 @@ const {
 } = require("./utils/status");
 
 const {
+    getPassportExpiryStatus
+} = require(
+    "./utils/passportExpiry"
+);
+
+const {
     success,
     failure
 } = require("./utils/apiResponse");
@@ -612,8 +618,17 @@ app.get(
                         });
                 }
 
+                const passportExpiry =
+                    getPassportExpiryStatus(
+                        row.passportExpiry
+                    );
+
                 res.json(
-                    success(row)
+                    success({
+                        ...row,
+                        passportExpiryStatus:
+                            passportExpiry
+                    })
                 );
 
             }
@@ -947,11 +962,58 @@ app.get(
                                         )
                                     );
 
+                                let validPassports = 0;
+                                let warningPassports = 0;
+                                let criticalPassports = 0;
+                                let expiredPassports = 0;
+
+                                members.forEach(member => {
+
+                                    const expiry =
+                                        getPassportExpiryStatus(
+                                            member.passportExpiry
+                                        );
+
+                                    if (
+                                        expiry.status === "Valid"
+                                    ) {
+                                        validPassports++;
+                                    }
+
+                                    if (
+                                        expiry.status ===
+                                        "Expires Within 12 Months"
+                                    ) {
+                                        warningPassports++;
+                                    }
+
+                                    if (
+                                        expiry.status ===
+                                        "Expires Within 6 Months"
+                                    ) {
+                                        criticalPassports++;
+                                    }
+
+                                    if (
+                                        expiry.status === "Expired"
+                                    ) {
+                                        expiredPassports++;
+                                    }
+
+                                });
+
                                 results.push({
                                     ...application,
                                     progress,
                                     addedMembers:
-                                        members.length
+                                        members.length,
+
+                                    passportSummary: {
+                                        validPassports,
+                                        warningPassports,
+                                        criticalPassports,
+                                        expiredPassports
+                                    }
                                 });
 
                                 pending--;

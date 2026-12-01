@@ -245,6 +245,16 @@
                 <br>
 
                 <strong>Passport Verification:</strong>
+                <strong>Passport Expiry:</strong>
+                <span style="
+                    color:${member.passportExpiryStatus?.colour || 'grey'}
+                ">
+                    ${
+                        member.passportExpiryStatus?.status ||
+                        'Unknown'
+                    }
+                </span>
+                <br>
                 ${member.passportVerificationStatus || "Pending"}
                 <br>
 
