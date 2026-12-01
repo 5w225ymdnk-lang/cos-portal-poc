@@ -16,6 +16,22 @@
 
     <div id="passportMetadata"></div>
 
+    <div id="passportReviewActions">
+        <button
+            type="button"
+            id="approvePassportButton">
+            ✅ Accept Passport
+        </button>
+
+        <button
+            type="button"
+            id="reviewPassportButton">
+            ⚠ Requires Review
+        </button>
+    </div>
+
+    <br>
+
     <br>
 
     <div id="error"></div>
@@ -245,17 +261,18 @@
                 <br>
 
                 <strong>Passport Verification:</strong>
+                ${member.passportVerificationStatus || "Pending"}
+                <br>
+
                 <strong>Passport Expiry:</strong>
                 <span style="
-                    color:${member.passportExpiryStatus?.colour || 'grey'}
+                    color:${member.passportExpiryStatus?.colour || "grey"}
                 ">
                     ${
                         member.passportExpiryStatus?.status ||
-                        'Unknown'
+                        "Unknown"
                     }
                 </span>
-                <br>
-                ${member.passportVerificationStatus || "Pending"}
                 <br>
 
                 <strong>Passport Scanned:</strong>
@@ -592,6 +609,80 @@
                         "/applicant.html?token=" +
                         token;
 
+                }
+            );
+        
+        document
+            .getElementById(
+                "approvePassportButton"
+            )
+            .addEventListener(
+                "click",
+                async () => {
+
+                    const response =
+                        await fetch(
+                            "/api/member/" +
+                            memberId +
+                            "/passport-status",
+                            {
+                                method: "PUT",
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+                                body: JSON.stringify({
+                                    passportVerificationStatus:
+                                        "Accepted"
+                                })
+                            }
+                        );
+
+                    if (!response.ok) {
+                        alert(
+                            "Unable to update passport status"
+                        );
+                        return;
+                    }
+
+                    loadMember();
+                }
+            );
+
+        document
+            .getElementById(
+                "reviewPassportButton"
+            )
+            .addEventListener(
+                "click",
+                async () => {
+
+                    const response =
+                        await fetch(
+                            "/api/member/" +
+                            memberId +
+                            "/passport-status",
+                            {
+                                method: "PUT",
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+                                body: JSON.stringify({
+                                    passportVerificationStatus:
+                                        "Requires Review"
+                                })
+                            }
+                        );
+
+                    if (!response.ok) {
+                        alert(
+                            "Unable to update passport status"
+                        );
+                        return;
+                    }
+
+                    loadMember();
                 }
             );
         

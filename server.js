@@ -888,6 +888,64 @@ app.post(
     }
 );
 
+app.put(
+    "/api/member/:id/passport-status",
+    requireAdmin,
+    (req, res) => {
+
+        const {
+            passportVerificationStatus
+        } = req.body;
+
+        const validStatuses = [
+            "Pending",
+            "Accepted",
+            "Requires Review"
+        ];
+
+        if (
+            !validStatuses.includes(
+                passportVerificationStatus
+            )
+        ) {
+            return res.status(400).json(
+                failure(
+                    "Invalid passport verification status"
+                )
+            );
+        }
+
+        db.run(
+            `
+            UPDATE members
+            SET
+                passportVerificationStatus = ?,
+                updatedAt = ?
+            WHERE id = ?
+            `,
+            [
+                passportVerificationStatus,
+                new Date().toISOString(),
+                req.params.id
+            ],
+            err => {
+
+                if (err) {
+                    return res.status(500).json(
+                        failure(err.message)
+                    );
+                }
+
+                res.json(
+                    success()
+                );
+
+            }
+        );
+
+    }
+);
+
 
 /* ==========================
    DASHBOARD
