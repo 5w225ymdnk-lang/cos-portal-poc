@@ -247,9 +247,9 @@ Save Member
 ## Phase 3 - Passport Review & Compliance
 
 ### Expiry Monitoring
-- Passport expiry warnings ⬜
+- Passport expiry warnings ✅
 - Expired passport alerts ⬜
-- Dashboard expiry indicators ⬜
+- Dashboard expiry indicators ✅
 
 ### Administrative Review
 - Passport review status ⬜
