@@ -415,6 +415,8 @@ app.post(
                 issuingCountry,
 
                 passportScannedAt,
+                passportScanStatus,
+                passportScanError,
 
                 passportFile,
 
@@ -422,7 +424,7 @@ app.post(
                 updatedAt
             )
             VALUES
-            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             `,
             [
                 req.body.applicationId,
@@ -459,6 +461,8 @@ app.post(
                 req.body.issuingCountry,
 
                 req.body.passportScannedAt || null,
+                req.body.passportScanStatus || null,
+                req.body.passportScanError || null,
 
                 req.file?.filename || null,
 
@@ -797,12 +801,8 @@ app.post(
                             passportData.issuingCountry || null,
 
                             new Date().toISOString(),
-                            new Date().toISOString(),
                             "Success",
                             null,
-                            new Date().toISOString(),
-                            member.id,
-
                             new Date().toISOString(),
 
                             member.id

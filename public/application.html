@@ -258,6 +258,16 @@
                 type="hidden"
                 id="passportScannedAt"
                 name="passportScannedAt">
+            
+            <input
+                type="hidden"
+                id="passportScanStatus"
+                name="passportScanStatus">
+
+            <input
+                type="hidden"
+                id="passportScanError"
+                name="passportScanError">
 
             <br><br>
 
@@ -480,9 +490,29 @@
                         "passportScannedAt"
                     ).value = new Date().toISOString();
 
+                    document.getElementById(
+                        "passportScanStatus"
+                    ).value = "Success";
+
+                    document.getElementById(
+                        "passportScanError"
+                    ).value = "";
+
                 } catch (err) {
 
                     console.error(err);
+
+                    document.getElementById(
+                        "passportScanStatus"
+                    ).value = "Failed";
+
+                    document.getElementById(
+                        "passportScanError"
+                    ).value = err.message;
+
+                    document.getElementById(
+                        "passportScannedAt"
+                    ).value = "";
 
                     status.style.color = "red";
                     status.innerText =
