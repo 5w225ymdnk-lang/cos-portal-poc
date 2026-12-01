@@ -4,9 +4,11 @@ const db = require("./db");
 const multer = require("multer");
 const session = require("express-session");
 const crypto = require("crypto");
-const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "admin";
 require("dotenv").config();
+const ADMIN_USERNAME =
+    process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD_HASH =
+    process.env.ADMIN_PASSWORD_HASH;
 const passportRoutes = require("./routes/passport");
 const fs = require("fs");
 const { analysePassport } = require("./utils/passport-ai");
@@ -29,6 +31,8 @@ const {
     "./utils/passportExpiry"
 );
 
+const bcrypt = require("bcrypt");
+
 const {
     success,
     failure
@@ -40,11 +44,17 @@ app.use("/api/passport", passportRoutes);
 
 app.use(
     session({
-        secret: "change-this-secret",
+        secret:
+            process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
         cookie: {
-            maxAge: 24 * 60 * 60 * 1000
+            maxAge: 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            secure:
+                process.env.NODE_ENV ===
+                "production",
+            sameSite: "strict"
         }
     })
 );
@@ -668,7 +678,7 @@ app.delete(
     }
 );
 
-app.post("/api/login", (req, res) => {
+app.post("/api/login", async (req, res) => {
 
     const {
         username,
@@ -676,21 +686,38 @@ app.post("/api/login", (req, res) => {
     } = req.body;
 
     if (
-        username === ADMIN_USERNAME &&
-        password === ADMIN_PASSWORD
+        username !== ADMIN_USERNAME
     ) {
-
-        req.session.isAdmin = true;
-
-        return res.json(
-            success()
-        );
-
+        return res
+            .status(401)
+            .json(
+                failure(
+                    "Invalid credentials"
+                )
+            );
     }
 
-    res.status(401).json({
-        error: "Invalid credentials"
-    });
+    const valid =
+        await bcrypt.compare(
+            password,
+            ADMIN_PASSWORD_HASH
+        );
+
+    if (!valid) {
+        return res
+            .status(401)
+            .json(
+                failure(
+                    "Invalid credentials"
+                )
+            );
+    }
+
+    req.session.isAdmin = true;
+
+    res.json(
+        success()
+    );
 
 });
 
