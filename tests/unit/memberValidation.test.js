@@ -7,9 +7,31 @@ describe("validateMember", () => {
     const validData = {
         fullName: "John Smith",
         nationality: "British",
-        earnings: 1000,
+
+        dateOfBirth: "1980-01-01",
+        gender: "Male",
+
+        passportNumber: "123456789",
+        passportIssueDate: "2020-01-01",
+        passportExpiry: "2030-01-01",
+        issuingCountry: "United Kingdom",
+
+        placeOfBirth: "London",
+        countryOfBirth: "United Kingdom",
+
+        homeAddress: "1 Test Street",
+
+        firstEntryDate: "2027-01-01",
+        finalExitDate: "2027-02-01",
+
+        travellingFromIreland: "No",
         reEnteringUk: "No",
-        travelNotes: ""
+        travelNotes: "",
+
+        showCount: 1,
+        earnings: 1000,
+
+        jobTitle: "Guitarist"
     };
 
     const validFile = {

@@ -2,6 +2,37 @@ const request = require("supertest");
 const path = require("path");
 const app = require("../../server");
 
+function addValidMember(requestBuilder, name = "Member One") {
+    return requestBuilder
+        .field("fullName", name)
+        .field("nationality", "British")
+
+        .field("dateOfBirth", "1980-01-01")
+        .field("gender", "Male")
+
+        .field("passportNumber", "123456789")
+        .field("passportIssueDate", "2020-01-01")
+        .field("passportExpiry", "2030-01-01")
+        .field("issuingCountry", "United Kingdom")
+
+        .field("placeOfBirth", "London")
+        .field("countryOfBirth", "United Kingdom")
+
+        .field("homeAddress", "1 Test Street")
+
+        .field("firstEntryDate", "2027-01-01")
+        .field("finalExitDate", "2027-02-01")
+
+        .field("travellingFromIreland", "No")
+        .field("reEnteringUk", "No")
+        .field("travelNotes", "")
+
+        .field("showCount", "1")
+        .field("earnings", "100")
+
+        .field("jobTitle", "Guitarist");
+}
+
 describe("Applicant Submission Workflow", () => {
 
     test(
@@ -35,35 +66,26 @@ describe("Applicant Submission Workflow", () => {
                 application.body.data.status
             ).toBe("Draft");
 
-            await request(app)
-                .post("/api/member")
-                .field(
-                    "applicationId",
-                    applicationId
-                )
-                .field(
-                    "fullName",
+            const memberOneResponse =
+                await addValidMember(
+                    request(app)
+                        .post("/api/member")
+                        .field(
+                            "applicationId",
+                            applicationId
+                        ),
                     "Member One"
                 )
-                .field(
-                    "nationality",
-                    "British"
-                )
-                .field(
-                    "earnings",
-                    "100"
-                )
-                .field(
-                    "reEnteringUk",
-                    "No"
-                )
-                .attach(
-                    "passport",
-                    path.resolve(
-                        __dirname,
-                        "../fixtures/test-passport.png"
-                    )
-                );
+                    .attach(
+                        "passport",
+                        path.resolve(
+                            __dirname,
+                            "../fixtures/test-passport.png"
+                        )
+                    );
+
+            expect(memberOneResponse.statusCode)
+                .toBe(200);
 
             application =
                 await request(app)
@@ -75,35 +97,26 @@ describe("Applicant Submission Workflow", () => {
                 application.body.data.status
             ).toBe("In Progress");
 
-            await request(app)
-                .post("/api/member")
-                .field(
-                    "applicationId",
-                    applicationId
-                )
-                .field(
-                    "fullName",
+            const memberTwoResponse =
+                await addValidMember(
+                    request(app)
+                        .post("/api/member")
+                        .field(
+                            "applicationId",
+                            applicationId
+                        ),
                     "Member Two"
                 )
-                .field(
-                    "nationality",
-                    "British"
-                )
-                .field(
-                    "earnings",
-                    "100"
-                )
-                .field(
-                    "reEnteringUk",
-                    "No"
-                )
-                .attach(
-                    "passport",
-                    path.resolve(
-                        __dirname,
-                        "../fixtures/test-passport.png"
-                    )
-                );
+                    .attach(
+                        "passport",
+                        path.resolve(
+                            __dirname,
+                            "../fixtures/test-passport.png"
+                        )
+                    );
+
+            expect(memberTwoResponse.statusCode)
+                .toBe(200);
 
             application =
                 await request(app)

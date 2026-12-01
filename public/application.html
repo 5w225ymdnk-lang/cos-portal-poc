@@ -74,44 +74,52 @@
             <input
                 id="dateOfBirth"
                 name="dateOfBirth"
-                type="date">
+                type="date"
+                required>
 
             <label>Gender</label>
             <input
                 id="gender"
-                name="gender">
+                name="gender"
+                required>
 
             <label>Passport Number</label>
             <input
                 id="passportNumber"
-                name="passportNumber">
+                name="passportNumber"
+                required>
 
             <label>Passport Issue Date</label>
             <input
                 id="passportIssueDate"
                 name="passportIssueDate"
-                type="date">
+                type="date"
+                required>
 
             <label>Passport Expiry Date</label>
             <input
                 id="passportExpiry"
                 name="passportExpiry"
-                type="date">
+                type="date"
+                required>
 
             <label>Issuing Country</label>
             <input
                 id="issuingCountry"
-                name="issuingCountry">
+                name="issuingCountry"
+                required>
 
             <label>Place Of Birth</label>
             <input
                 id="placeOfBirth"
-                name="placeOfBirth">
+                name="placeOfBirth"
+                required>
 
             <label>Country Of Birth</label>
             <input
                 id="countryOfBirth"
-                name="countryOfBirth">
+                name="countryOfBirth"
+                required>
 
             <label for="homeAddress">
                 Full home address, including postcode
@@ -149,7 +157,8 @@
                 <input
                     id="finalExitDate"
                     type="date"
-                    name="finalExitDate">
+                    name="finalExitDate"
+                    required>
 
                 <label for="travellingFromIreland">
                     Will you be travelling into the UK from Ireland on your first entry date?
@@ -550,6 +559,17 @@
 
                         errorElement.innerText =
                             "Nationality is required";
+
+                        return;
+                    }
+
+                    const countryOfBirth =
+                        form.get("countryOfBirth")?.trim();
+
+                    if (!countryOfBirth) {
+
+                        errorElement.innerText =
+                            "Country of birth is required";
 
                         return;
                     }

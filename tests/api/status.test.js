@@ -2,6 +2,37 @@ const request = require("supertest");
 const path = require("path");
 const app = require("../../server");
 
+function addValidMember(requestBuilder) {
+    return requestBuilder
+        .field("fullName", "Member One")
+        .field("nationality", "British")
+
+        .field("dateOfBirth", "1980-01-01")
+        .field("gender", "Male")
+
+        .field("passportNumber", "123456789")
+        .field("passportIssueDate", "2020-01-01")
+        .field("passportExpiry", "2030-01-01")
+        .field("issuingCountry", "United Kingdom")
+
+        .field("placeOfBirth", "London")
+        .field("countryOfBirth", "United Kingdom")
+
+        .field("homeAddress", "1 Test Street")
+
+        .field("firstEntryDate", "2027-01-01")
+        .field("finalExitDate", "2027-02-01")
+
+        .field("travellingFromIreland", "No")
+        .field("reEnteringUk", "No")
+        .field("travelNotes", "")
+
+        .field("showCount", "1")
+        .field("earnings", "100")
+
+        .field("jobTitle", "Guitarist");
+}
+
 describe("Application Status Updates", () => {
 
     test("application moves from Draft to In Progress", async () => {
@@ -25,13 +56,11 @@ describe("Application Status Updates", () => {
         expect(application.body.data.status)
             .toBe("Draft");
 
-        await request(app)
-            .post("/api/member")
-            .field("applicationId", applicationId)
-            .field("fullName", "Member One")
-            .field("nationality", "British")
-            .field("earnings", "100")
-            .field("reEnteringUk", "No")
+        const memberResponse = await addValidMember(
+            request(app)
+                .post("/api/member")
+                .field("applicationId", applicationId)
+        )
             .attach(
                 "passport",
                 path.resolve(
@@ -39,6 +68,9 @@ describe("Application Status Updates", () => {
                     "../fixtures/test-passport.png"
                 )
             );
+
+        expect(memberResponse.statusCode)
+            .toBe(200);
 
         application = await request(app)
             .get(`/api/application/${applicationId}`);
@@ -63,13 +95,11 @@ describe("Application Status Updates", () => {
         const applicationId =
             applicationResponse.body.data.applicationId;
 
-        await request(app)
-            .post("/api/member")
-            .field("applicationId", applicationId)
-            .field("fullName", "Member One")
-            .field("nationality", "British")
-            .field("earnings", "100")
-            .field("reEnteringUk", "No")
+        const memberResponse = await addValidMember(
+            request(app)
+                .post("/api/member")
+                .field("applicationId", applicationId)
+        )
             .attach(
                 "passport",
                 path.resolve(
@@ -77,6 +107,9 @@ describe("Application Status Updates", () => {
                     "../fixtures/test-passport.png"
                 )
             );
+
+        expect(memberResponse.statusCode)
+            .toBe(200);
 
         const application = await request(app)
             .get(`/api/application/${applicationId}`);

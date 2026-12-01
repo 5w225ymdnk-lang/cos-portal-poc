@@ -20,7 +20,6 @@ router.post("/analyse", upload.single("passport"), async (req, res) => {
     const result = await analysePassport(req.file.buffer);
 
     console.log("RAW AI RESPONSE:");
-    console.log(result);
 
     const cleaned = result
       .replace("```json", "")

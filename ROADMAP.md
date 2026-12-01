@@ -5,10 +5,10 @@
 ### Sprint 1 ✅ Foundation
 
 #### Admin
-- Admin dashboard ✅
 - Application creation ✅
 - Application search ✅
 - Application deletion ✅
+- Admin dashboard ✅
 
 #### Applications
 - Application records ✅
@@ -63,6 +63,11 @@
 #### Member Validation
 - Travel validation ✅
 - Earnings validation ✅
+- Country of birth validation ✅
+- Identity field validation ✅
+- Home address validation ✅
+- Job information validation ✅
+- Show count validation ✅
 
 #### Upload Validation
 - PDF uploads ✅
@@ -143,9 +148,9 @@
 
 ---
 
-## Phase 2 - Smart Member Creation 🚧 In Progress
+## Phase 2 - Smart Member Creation ✅
 
-### New Workflow
+### Workflow
 
 ```text
 Create Member
@@ -167,7 +172,7 @@ Save Member
 
 ### Passport Identity Autofill
 
-#### Auto-populated from Passport
+#### Auto-populated From Passport
 - Full name ✅
 - Nationality ✅
 - Date of birth ✅
@@ -205,18 +210,32 @@ Save Member
 - Number of UK shows ✅
 - Earnings ✅
 
+### Validation & Data Quality
+- Country of birth required ✅
+- Identity details required ✅
+- Home address required ✅
+- Travel information required ✅
+- Engagement information required ✅
+- Frontend validation ✅
+- Server-side validation ✅
+
 ### AI Metadata
 - Automatic scan on upload ✅
 - Passport analysis endpoint ✅
 - Structured passport response ✅
 - passportScannedAt timestamp ✅
+- Passport scan audit trail ✅
 - Extraction success/failure status ⬜
 
-### Remaining Work
+### Test Coverage
+- Member validation tests ✅
+- Member API tests ✅
+- Status workflow tests ✅
+- Dashboard workflow tests ✅
+- Applicant submission workflow tests ✅
+- Regression testing ✅
 
-#### Validation
-- Country of birth required validation ⬜
-- Prevent member submission without country of birth ⬜
+### Remaining Work
 
 #### UX Cleanup
 - Remove legacy "Scan Passport With AI" button ⬜
@@ -226,6 +245,9 @@ Save Member
 #### Member Edit Workflow
 - Display passport scan timestamp ⬜
 - Display passport verification status ⬜
+
+#### AI Metadata
+- Extraction success/failure status ⬜
 
 ---
 
@@ -360,31 +382,20 @@ Save Member
 
 ### Goal
 
-Implement automatic passport scanning during member creation.
+Complete the AI-assisted member workflow and passport metadata visibility.
 
-### Target Workflow
+### Next Priorities
 
-```text
-Upload Passport
-       ↓
-AI Scan
-       ↓
-Populate Identity Fields
-       ↓
-User Reviews Data
-       ↓
-User Completes Travel Information
-       ↓
-User Completes Engagement Information
-       ↓
-Save Member
-```
+1. Extraction success/failure status
+2. Display passport scan timestamp
+3. Display passport verification status
+4. Remove legacy passport scan workflow
+5. Make passport upload the only scan trigger
 
 ### Success Criteria
 
-- Passport uploads trigger AI analysis automatically.
-- Identity fields are completed automatically.
-- User can amend extracted values.
-- Travel information remains mandatory.
-- Engagement information remains mandatory.
-- Member record is saved with both AI and user-supplied data.
+- AI scan triggered automatically on upload
+- Validation enforced on all mandatory fields
+- Passport scan timestamp visible to admins
+- Extraction status tracked and displayed
+- Single streamlined passport workflow
