@@ -1234,6 +1234,55 @@ app.put(
                         );
                 }
 
+                if (req.body.status === "Approved") {
+
+                    return db.all(
+                        `
+                        SELECT passportExpiry
+                        FROM members
+                        WHERE applicationId = ?
+                        `,
+                        [req.params.id],
+                        (err, members) => {
+
+                            if (err) {
+                                return res.status(500).json(
+                                    failure(err.message)
+                                );
+                            }
+
+                            const hasExpiredPassport =
+                                members.some(member => {
+
+                                    const expiry =
+                                        getPassportExpiryStatus(
+                                            member.passportExpiry
+                                        );
+
+                                    return (
+                                        expiry.status ===
+                                        "Expired"
+                                    );
+
+                                });
+
+                            if (hasExpiredPassport) {
+
+                                return res.status(400).json(
+                                    failure(
+                                        "Application contains expired passports and cannot be approved."
+                                    )
+                                );
+
+                            }
+
+                            updateApplicationStatus();
+
+                        }
+                    );
+
+                }
+
                 db.run(
                     `
                     UPDATE applications
