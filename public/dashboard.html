@@ -502,7 +502,11 @@
 
             if (!response.ok) {
 
+                const error =
+                    await response.json();
+
                 alert(
+                    error.error ||
                     "Unable to update status"
                 );
 

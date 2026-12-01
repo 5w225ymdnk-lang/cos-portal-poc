@@ -1276,7 +1276,30 @@ app.put(
 
                             }
 
-                            updateApplicationStatus();
+                            db.run(
+                                `
+                                UPDATE applications
+                                SET status = ?
+                                WHERE applicationId = ?
+                                `,
+                                [
+                                    req.body.status,
+                                    req.params.id
+                                ],
+                                err => {
+
+                                    if (err) {
+                                        return res.status(500).json(
+                                            failure(err.message)
+                                        );
+                                    }
+
+                                    res.json(
+                                        success()
+                                    );
+
+                                }
+                            );
 
                         }
                     );
