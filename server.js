@@ -782,6 +782,8 @@ app.post(
                             passportExpiry = ?,
                             issuingCountry = ?,
                             passportScannedAt = ?,
+                            passportScanStatus = ?,
+                            passportScanError = ?,
                             updatedAt = ?
                         WHERE id = ?
                         `,
@@ -795,6 +797,12 @@ app.post(
                             passportData.issuingCountry || null,
 
                             new Date().toISOString(),
+                            new Date().toISOString(),
+                            "Success",
+                            null,
+                            new Date().toISOString(),
+                            member.id,
+
                             new Date().toISOString(),
 
                             member.id
@@ -838,6 +846,23 @@ app.post(
         } catch (error) {
 
             console.error(error);
+
+            db.run(
+                `
+                UPDATE members
+                SET
+                    passportScanStatus = ?,
+                    passportScanError = ?,
+                    updatedAt = ?
+                WHERE id = ?
+                `,
+                [
+                    "Failed",
+                    error.message,
+                    new Date().toISOString(),
+                    req.params.id
+                ]
+            );
 
             res.status(500).json(
                 failure("Passport scan failed")

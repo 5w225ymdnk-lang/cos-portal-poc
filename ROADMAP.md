@@ -237,11 +237,6 @@ Save Member
 
 ### Remaining Work
 
-#### UX Cleanup
-- Remove legacy "Scan Passport With AI" button ✅
-- Remove redundant manual passport scan workflow ✅
-- Passport upload becomes the only scan trigger ✅
-
 #### Member Edit Workflow
 - Display passport scan timestamp ⬜
 - Display passport verification status ⬜
@@ -267,28 +262,77 @@ Save Member
 
 ---
 
-## Phase 4 - AWS Evaluation & Production Readiness
+## Phase 4 - AWS Infrastructure Migration & Production Readiness
 
-### Textract AnalyzeID Investigation
-- Research AWS Textract AnalyzeID for passports ⬜
-- Compare OpenAI Vision vs Textract accuracy ⬜
-- Compare API costs ⬜
-- Compare response structures ⬜
-- Evaluate confidence scoring ⬜
-- Proof-of-concept with sample passports ⬜
+### Storage Migration
 
-### Future Architecture
-- OpenAI-only extraction strategy ⬜
-- Textract-only extraction strategy ⬜
-- Hybrid Textract + OpenAI validation strategy ⬜
-- AWS deployment architecture review ⬜
+#### Amazon S3
+- Design document storage architecture ⬜
+- Replace local uploads with S3 ⬜
+- Passport uploads stored in S3 ⬜
+- Supporting evidence uploads stored in S3 ⬜
+- Additional documents stored in S3 ⬜
+- Secure file access strategy ⬜
+- Signed URL downloads ⬜
+- S3 lifecycle policies ⬜
 
-### Decision
-- Select long-term passport extraction engine ⬜
+### Database Migration
+
+#### Amazon DynamoDB
+- DynamoDB schema design ⬜
+- Application data model ⬜
+- Member data model ⬜
+- Status history model ⬜
+- Passport metadata model ⬜
+- Database abstraction layer ⬜
+- Migration strategy from SQLite ⬜
+- DynamoDB implementation ⬜
+- Migration testing ⬜
+
+### Production Readiness
+
+#### Infrastructure
+- Environment separation ⬜
+- Development environment ⬜
+- Production environment ⬜
+- Secrets management ⬜
+- Monitoring & logging ⬜
+- Backup & recovery strategy ⬜
+
+### Architecture Decisions
+
+- OpenAI Vision as passport extraction engine ✅
+- Amazon S3 as document storage ⬜
+- Amazon DynamoDB as primary database ⬜
 
 ---
 
-# Sprint 7 🚧 End-to-End Testing & UX
+# Sprint 7 🚧 AWS Platform Migration
+
+## Migration Execution
+
+### S3 Rollout
+- Migrate existing uploads ⬜
+- Update upload APIs ⬜
+- Update document viewing APIs ⬜
+- Update document download APIs ⬜
+- Regression testing ⬜
+
+### DynamoDB Rollout
+- Implement repository layer ⬜
+- Replace SQLite queries ⬜
+- Application migration testing ⬜
+- Member migration testing ⬜
+- Performance validation ⬜
+
+### Deployment
+- AWS deployment pipeline ⬜
+- Environment configuration ⬜
+- Production readiness review ⬜
+
+---
+
+# Sprint 8 🚧 End-to-End Testing & UX
 
 ## Playwright
 - Playwright setup ⬜
@@ -307,7 +351,7 @@ Save Member
 
 ---
 
-# Sprint 8 🚧 Review Workflow
+# Sprint 9 🚧 Review Workflow
 
 ## Status Flow
 - Under Review ✅
@@ -324,7 +368,7 @@ Save Member
 
 ---
 
-# Sprint 9 🚧 Document Centre
+# Sprint 10 🚧 Document Centre
 
 ## Documents
 - Passport uploads ✅
@@ -339,7 +383,7 @@ Save Member
 
 ---
 
-# Sprint 10 🚧 Security Hardening
+# Sprint 11 🚧 Security Hardening
 
 ## Credentials
 - Environment variables ✅
@@ -372,7 +416,6 @@ Save Member
 
 ## Platform
 - Multi-user support
-- AWS migration
 
 ---
 
@@ -389,8 +432,6 @@ Complete the AI-assisted member workflow and passport metadata visibility.
 1. Extraction success/failure status
 2. Display passport scan timestamp
 3. Display passport verification status
-4. Remove legacy passport scan workflow
-5. Make passport upload the only scan trigger
 
 ### Success Criteria
 
@@ -398,4 +439,12 @@ Complete the AI-assisted member workflow and passport metadata visibility.
 - Validation enforced on all mandatory fields
 - Passport scan timestamp visible to admins
 - Extraction status tracked and displayed
+- Verification status visible to admins
 - Single streamlined passport workflow
+
+### After Sprint 6
+
+1. Amazon S3 migration
+2. Amazon DynamoDB migration
+3. Production infrastructure foundation
+4. End-to-end Playwright testing

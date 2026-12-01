@@ -75,6 +75,9 @@ db.serialize(() => {
             passportVerified INTEGER DEFAULT 0,
             passportVerificationStatus TEXT DEFAULT 'Pending',
 
+            passportScanStatus TEXT DEFAULT 'Not Scanned',
+            passportScanError TEXT,
+
             createdAt TEXT,
             updatedAt TEXT
         )
@@ -83,6 +86,19 @@ db.serialize(() => {
     db.run(
     `ALTER TABLE members ADD COLUMN passportScannedAt TEXT`,
     () => {}
+    );
+
+    db.run(
+        `ALTER TABLE members
+        ADD COLUMN passportScanStatus TEXT
+        DEFAULT 'Not Scanned'`,
+        () => {}
+    );
+
+    db.run(
+        `ALTER TABLE members
+        ADD COLUMN passportScanError TEXT`,
+        () => {}
     );
 
 });
