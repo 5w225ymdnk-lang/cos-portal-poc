@@ -42,10 +42,26 @@ const app = express();
 
 app.use("/api/passport", passportRoutes);
 
+const SESSION_SECRET =
+    process.env.NODE_ENV === "test"
+        ? (
+            process.env.SESSION_SECRET ||
+            "test-session-secret"
+        )
+        : process.env.SESSION_SECRET;
+
+if (
+    process.env.NODE_ENV !== "test" &&
+    !SESSION_SECRET
+) {
+    throw new Error(
+        "SESSION_SECRET environment variable is required"
+    );
+}
+
 app.use(
     session({
-        secret:
-            process.env.SESSION_SECRET,
+        secret: SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
         cookie: {
