@@ -21,7 +21,9 @@ const ADMIN_PASSWORD_HASH =
             : undefined
     );
 const passportRoutes = require("./routes/passport");
-const fs = require("fs");
+const storage = require(
+    "./utils/storage"
+);
 const { analysePassport } = require("./utils/passport-ai");
 
 const {
@@ -110,7 +112,7 @@ const uploadDirectory =
         ? "./test-uploads"
         : "./uploads";
 
-const storage = multer.diskStorage({
+const multerStorage = multer.diskStorage({
     destination: uploadDirectory,
     filename: (req, file, cb) => {
         cb(
@@ -121,7 +123,7 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({
-    storage,
+    storage: multerStorage,
 
     limits: {
         fileSize: 5 * 1024 * 1024
@@ -714,16 +716,6 @@ app.post(
             password
         } = req.body;
 
-        console.log(
-            "ADMIN_USERNAME =",
-            ADMIN_USERNAME
-        );
-
-        console.log(
-            "HASH EXISTS =",
-            !!ADMIN_PASSWORD_HASH
-        );
-
         if (
             username !== ADMIN_USERNAME
         ) {
@@ -741,11 +733,6 @@ app.post(
                 password,
                 ADMIN_PASSWORD_HASH
             );
-
-        console.log(
-            "PASSWORD VALID =",
-            valid
-        );
 
         if (!valid) {
             return res
@@ -824,19 +811,11 @@ app.post(
                         );
                     }
 
-                    const uploadDirectory =
-                        process.env.NODE_ENV === "test"
-                            ? "test-uploads"
-                            : "uploads";
-
-                    const passportPath =
-                        path.join(
-                            __dirname,
-                            uploadDirectory,
+                    if (
+                        !(await storage.fileExists(
                             member.passportFile
-                        );
-
-                    if (!fs.existsSync(passportPath)) {
+                        ))
+                    ) {
                         return res.status(404).json(
                             failure(
                                 "Passport file does not exist"
@@ -845,7 +824,9 @@ app.post(
                     }
 
                     const imageBuffer =
-                        fs.readFileSync(passportPath);
+                    await storage.readFile(
+                        member.passportFile
+                    );
 
                     const result =
                         await analysePassport(

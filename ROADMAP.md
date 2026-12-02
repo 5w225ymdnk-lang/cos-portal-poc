@@ -133,9 +133,19 @@ Reasons:
 - No AWS operational overhead
 - Easy future migration if required
 
+### Storage Abstraction
+
+- Create storage abstraction layer ✅
+- Refactor passport scan workflow to use storage abstraction ✅
+- Decouple application code from local filesystem ✅
+- Prepare application for cloud storage migration ✅
+
 ### Application File Structure
 
-Store all uploaded files within an application folder.
+- One cloud folder per application ⬜
+- Generate stable storage key from application ID ⬜
+- Store cloud object path in database ⬜
+- Support future supporting documents ⬜
 
 Example:
 
@@ -143,39 +153,22 @@ COS-123456-Test-Band/
 ├── application.xlsx
 ├── passport-member-001.jpg
 ├── passport-member-002.jpg
-├── passport-member-003.jpg
+└── passport-member-003.jpg
 
-Rules:
+### Passport Optimisation
 
-- One cloud folder per application ⬜
-- Generate stable storage key from application ID ⬜
-- Store cloud object path in database ⬜
-- Support future supporting documents ⬜
+- Automatically convert uploaded files to standard format ⬜
+- Resize oversized passport images ⬜
+- Standardise images to 72 DPI ⬜
+- Strip image metadata ⬜
+- Reduce AI processing payload size ⬜
 
 ### Passport Storage
 
 - Replace uploads directory with Cloudflare R2 ⬜
-- Upload passport files directly to cloud storage ⬜
-- Store object key instead of local filename ⬜
-- Ensure passport scan workflow works from cloud files ⬜
-- Verify existing member edit workflow continues to function ⬜
-
-### Passport Optimisation
-
-Before upload:
-
-- Convert oversized images to JPEG ⬜
-- Standardise images to 72 DPI ⬜
-- Strip metadata from uploads ⬜
-- Compress images for storage efficiency ⬜
-- Reduce AI processing payload size ⬜
-
-Goals:
-
-- Lower storage costs
-- Faster uploads
-- Faster passport AI processing
-- Consistent file quality
+- Upload passport files through storage abstraction ⬜
+- Store object keys instead of local filenames ⬜
+- Verify passport scan workflow from cloud storage ⬜
 
 ### Admin Document Access
 
@@ -184,24 +177,6 @@ Goals:
 - Open files directly from admin portal ⬜
 - Show storage status for uploaded documents ⬜
 - Handle missing files gracefully ⬜
-
-Example:
-
-Application:
-- application.xlsx
-
-Members:
-- passport-member-001.jpg
-- passport-member-002.jpg
-- passport-member-003.jpg
-
-### Configuration & Secrets
-
-- Remove dependency on local .env for hosted deployment ⬜
-- Configure secrets in Render ⬜
-- Configure OpenAI API key in Render ⬜
-- Configure storage credentials in Render ⬜
-- Verify deployment with no local configuration ⬜
 
 ### Email Foundations
 
@@ -212,8 +187,7 @@ Preparation only:
 
 - Create email service abstraction ⬜
 - Define notification events ⬜
-- Define application submission email workflow ⬜
-- Define approval/rejection email workflow ⬜
+- Define approval/rejection workflows ⬜
 
 ### Success Criteria
 
@@ -224,8 +198,6 @@ Preparation only:
 - Admin can view application documents ⬜
 - Passport AI workflow operational in hosted environment ⬜
 - No dependency on persistent local filesystem ⬜
-
-
 
 ---
 
