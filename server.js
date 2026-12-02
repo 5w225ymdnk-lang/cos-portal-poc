@@ -47,6 +47,12 @@ const {
 const bcrypt = require("bcrypt");
 
 const {
+    optimisePassport
+} = require(
+    "./utils/imageOptimiser"
+);
+
+const {
     success,
     failure
 } = require("./utils/apiResponse");
@@ -406,8 +412,27 @@ app.delete(
 app.post(
     "/api/member",
     upload.single("passport"),
-    (req, res) => {
+    async (req, res) => {
 
+        if (req.file) {
+
+            try {
+
+                await optimisePassport(
+                    req.file.path
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Passport optimisation failed:",
+                    error
+                );
+
+            }
+
+        }
+        
         const validationError =
             validateMember(
                 req.body,

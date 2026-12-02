@@ -157,11 +157,12 @@ COS-123456-Test-Band/
 
 ### Passport Optimisation
 
-- Automatically convert uploaded files to standard format ⬜
-- Resize oversized passport images ⬜
-- Standardise images to 72 DPI ⬜
-- Strip image metadata ⬜
-- Reduce AI processing payload size ⬜
+- Introduce upload optimisation pipeline ✅
+- Automatically convert uploaded files to standard format ✅
+- Resize oversized passport images ✅
+- Standardise images to 72 DPI ✅
+- Strip image metadata ✅
+- Reduce AI processing payload size ✅
 
 ### Passport Storage
 
