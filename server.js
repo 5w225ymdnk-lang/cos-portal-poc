@@ -6,9 +6,20 @@ const session = require("express-session");
 const crypto = require("crypto");
 require("dotenv").config();
 const ADMIN_USERNAME =
-    process.env.ADMIN_USERNAME;
+    process.env.ADMIN_USERNAME ||
+    (
+        process.env.NODE_ENV === "test"
+            ? "admin"
+            : undefined
+    );
+
 const ADMIN_PASSWORD_HASH =
-    process.env.ADMIN_PASSWORD_HASH;
+    process.env.ADMIN_PASSWORD_HASH ||
+    (
+        process.env.NODE_ENV === "test"
+            ? "$2b$12$HpOO/2E5rQ.5Lxbam4FQseXDE9R/KAamJ3QhKyJVPnoOCf3wtPznW"
+            : undefined
+    );
 const passportRoutes = require("./routes/passport");
 const fs = require("fs");
 const { analysePassport } = require("./utils/passport-ai");
