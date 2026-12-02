@@ -110,91 +110,122 @@
 
 ---
 
-## Sprint 7 - Infrastructure & Production Readiness ⬜
+## Sprint 7 - Hosted MVP & Cloud Storage
 
-### Deployment
-- Deploy application to Heroku (or similar platform) ⬜
-- Configure production environment variables ⬜
-- Configure production domain ⬜
-- Enable HTTPS ⬜
+### Hosting
 
-### CI/CD
-- Automated test execution on push ⬜
-- Automated deployment pipeline ⬜
-- Continuous deployment to Heroku ⬜
-- Deployment rollback strategy ⬜
+- Create Render account ⬜
+- Connect GitHub repository to Render ⬜
+- Configure automatic deployment from main branch ⬜
+- Configure environment variables ⬜
+- Verify passport scan workflow in hosted environment ⬜
+- Verify all automated tests pass in hosted environment ⬜
 
-### AWS Storage Architecture
-- Create S3 application storage bucket ⬜
-- Replace local passport storage with S3 ⬜
-- Secure passport file access ⬜
-- Store passports by application folder ⬜
-- Store generated application exports in S3 ⬜
+### Cloud Storage
 
-### Application Export Package
-- Generate application spreadsheet export ⬜
-- Generate application submission package ⬜
-- Upload generated exports to S3 ⬜
-- Store passports and application export together ⬜
+Decision:
+- Cloudflare R2 for all uploaded files ✅
 
-### Suggested S3 Structure
+Reasons:
+- S3-compatible API
+- Simple setup
+- Generous free tier
+- No AWS operational overhead
+- Easy future migration if required
 
-applications/
+### Application File Structure
 
-└── Band Name/
-    ├── passports/
-    │   ├── member-1.jpg
-    │   ├── member-2.jpg
-    │   └── ...
-    │
-    └── exports/
-        ├── application.xlsx
-        └── application.pdf
+Store all uploaded files within an application folder.
 
-### Image Optimisation
-- Compress uploaded passport images ⬜
-- Optimise image dimensions for storage ⬜
-- Reduce storage footprint while preserving readability ⬜
+Example:
 
-### Secrets & Configuration
-- Move OpenAI API key to AWS Secrets Manager ⬜
-- Centralise production secrets management ⬜
-- Remove production secrets from local configuration ⬜
-- Rotate secrets and access keys ⬜
+COS-123456-Test-Band/
+├── application.xlsx
+├── passport-member-001.jpg
+├── passport-member-002.jpg
+├── passport-member-003.jpg
 
-### Database
-- Evaluate PostgreSQL vs DynamoDB ⬜
-- Select production database platform ⬜
-- Implement production database migration ⬜
-- Backup and restore process ⬜
-- Document disaster recovery process ⬜
+Rules:
 
-### Security Hardening
-- Replace hardcoded admin credentials ✅
-- Hash and salt administrator passwords ✅
-- Secure session cookies ✅
-- Configure secure session secret management ✅
-- Secure S3 bucket policies ⬜
-- Enforce least-privilege IAM permissions ⬜
-- Review file upload security ⬜
-- Review authentication and authorisation model ⬜
-- Add audit logging for administrative actions ⬜
-- Security review before production launch ⬜
+- One cloud folder per application ⬜
+- Generate stable storage key from application ID ⬜
+- Store cloud object path in database ⬜
+- Support future supporting documents ⬜
 
-### Monitoring & Operations
-- Application error logging ⬜
-- Centralised log collection ⬜
-- Health check endpoint ⬜
-- Operational monitoring ⬜
-- Uptime monitoring ⬜
-- Alerting strategy ⬜
+### Passport Storage
 
-### Cost Control
-- Remain within AWS Free Tier ⬜
-- Estimate monthly storage costs ⬜
-- Estimate monthly request costs ⬜
-- Estimate monthly database costs ⬜
-- Estimate monthly AI processing costs ⬜
+- Replace uploads directory with Cloudflare R2 ⬜
+- Upload passport files directly to cloud storage ⬜
+- Store object key instead of local filename ⬜
+- Ensure passport scan workflow works from cloud files ⬜
+- Verify existing member edit workflow continues to function ⬜
+
+### Passport Optimisation
+
+Before upload:
+
+- Convert oversized images to JPEG ⬜
+- Standardise images to 72 DPI ⬜
+- Strip metadata from uploads ⬜
+- Compress images for storage efficiency ⬜
+- Reduce AI processing payload size ⬜
+
+Goals:
+
+- Lower storage costs
+- Faster uploads
+- Faster passport AI processing
+- Consistent file quality
+
+### Admin Document Access
+
+- Display passport file links from dashboard ⬜
+- Display uploaded application file links ⬜
+- Open files directly from admin portal ⬜
+- Show storage status for uploaded documents ⬜
+- Handle missing files gracefully ⬜
+
+Example:
+
+Application:
+- application.xlsx
+
+Members:
+- passport-member-001.jpg
+- passport-member-002.jpg
+- passport-member-003.jpg
+
+### Configuration & Secrets
+
+- Remove dependency on local .env for hosted deployment ⬜
+- Configure secrets in Render ⬜
+- Configure OpenAI API key in Render ⬜
+- Configure storage credentials in Render ⬜
+- Verify deployment with no local configuration ⬜
+
+### Email Foundations
+
+Decision:
+- Resend for future email capability ✅
+
+Preparation only:
+
+- Create email service abstraction ⬜
+- Define notification events ⬜
+- Define application submission email workflow ⬜
+- Define approval/rejection email workflow ⬜
+
+### Success Criteria
+
+- Application available via public URL ⬜
+- Passport uploads stored in cloud storage ⬜
+- Files survive redeployment ⬜
+- Admin can view passport documents ⬜
+- Admin can view application documents ⬜
+- Passport AI workflow operational in hosted environment ⬜
+- No dependency on persistent local filesystem ⬜
+
+
 
 ---
 
