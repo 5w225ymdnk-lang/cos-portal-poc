@@ -126,12 +126,17 @@
 Decision:
 - Cloudflare R2 for all uploaded files ✅
 
-Reasons:
-- S3-compatible API
-- Simple setup
-- Generous free tier
-- No AWS operational overhead
-- Easy future migration if required
+Infrastructure:
+
+- Create Cloudflare account ✅
+- Create Cloudflare R2 bucket ✅
+- Configure R2 API credentials ⬜
+- Configure development environment variables ⬜
+- Verify connectivity from application ⬜
+
+Bucket:
+
+- cos-portal-poc-bucket ✅
 
 ### Storage Abstraction
 
